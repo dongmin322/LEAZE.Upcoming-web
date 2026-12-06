@@ -1,0 +1,109 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+
+export const routes = {
+  recipe: "/recipe-page",
+  herb: "/herb-page",
+  community: "/community-page",
+  library: "/library-page",
+};
+
+export const navItems = [
+  ["레시피", routes.recipe],
+  ["식물 도감", routes.herb],
+  ["커뮤니티", routes.community],
+  ["이야기", `${routes.community}#stories`],
+  ["나의 서재", routes.library],
+] as const;
+
+const iconPaths = {
+  arrow: "M3.5 12h16m-6-6 6 6-6 6",
+  search: "M21 21l-4.4-4.4M18.3 10.5a7.8 7.8 0 1 1-15.6 0 7.8 7.8 0 0 1 15.6 0Z",
+  profile:
+    "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm3 8a6 6 0 0 0-12 0",
+  menu: "M4 6h16M4 12h16M4 18h16",
+  close: "m6 6 12 12M18 6 6 18",
+  plus: "M5 12h14M12 5v14",
+  chevron: "m9 5 7 7-7 7",
+  image:
+    "M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm-1 12 5-5 4 4 3-3 6 6M16 9a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z",
+  heart:
+    "M20.3 5.7a5 5 0 0 0-7.1 0L12 6.9l-1.2-1.2a5 5 0 0 0-7.1 7.1l1.2 1.2L12 21l7.1-7 1.2-1.2a5 5 0 0 0 0-7.1Z",
+  message: "M20.5 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-3.8-.8L4 20l.8-4.2A8.5 8.5 0 1 1 20.5 11.5Z",
+};
+
+export function Icon({ name, size = 18 }: { name: keyof typeof iconPaths; size?: number }) {
+  return (
+    <svg
+      aria-hidden="true"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d={iconPaths[name]} />
+    </svg>
+  );
+}
+
+export function Wordmark() {
+  return (
+    <Link className="wordmark" href="/" aria-label="Herba & Recipe 홈">
+      Herba <em>&amp;</em> Recipe
+    </Link>
+  );
+}
+
+export function ImagePlaceholder({ label, className = "" }: { label: string; className?: string }) {
+  return (
+    <div className={`image-placeholder ${className}`}>
+      <span>
+        <Icon name="image" size={19} />
+        {label}
+      </span>
+    </div>
+  );
+}
+
+export function TextLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <Link href={href} className="text-link">
+      {children}
+      <Icon name="arrow" size={15} />
+    </Link>
+  );
+}
+
+export function SectionIntro({
+  id,
+  number,
+  title,
+  children,
+  href,
+  action,
+}: {
+  id: string;
+  number: string;
+  title: ReactNode;
+  children: ReactNode;
+  href: string;
+  action: string;
+}) {
+  return (
+    <div className="section-intro">
+      <p className="eyebrow" lang="en">
+        {number}
+      </p>
+      <h2 id={id}>{title}</h2>
+      <p className="section-description">{children}</p>
+      <Link className="primary-link" href={href}>
+        {action}
+        <Icon name="arrow" size={17} />
+      </Link>
+    </div>
+  );
+}
