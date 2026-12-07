@@ -7,6 +7,21 @@ import { navItems, routes, Wordmark } from "./ui";
 
 export const metadata: Metadata = { title: "Herba & Recipe" };
 
+// Next's static export inlines its bootstrap scripts, so script-src needs 'unsafe-inline';
+// the policy still blocks scripts, frames, plugins and requests from any other origin.
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self' https://fonts.gstatic.com",
+  "img-src 'self' data: blob:",
+  "connect-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "upgrade-insecure-requests",
+].join("; ");
+
 function Footer() {
   return (
     <footer className="site-footer">
@@ -56,6 +71,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="ko">
       <head>
+        {/* GitHub Pages cannot send security headers, so the policy ships as meta tags.
+            Adding a new outside origin (fonts, images, APIs) means adding it here too. */}
+        <meta httpEquiv="Content-Security-Policy" content={contentSecurityPolicy} />
+        <meta name="referrer" content="strict-origin-when-cross-origin" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
