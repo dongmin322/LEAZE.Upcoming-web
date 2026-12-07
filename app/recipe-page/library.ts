@@ -15,10 +15,33 @@ const storageKey = "herba-blend-library";
 const noteLimit = 30;
 const photoEdge = 960;
 
+const isStringList = (value: unknown): value is string[] =>
+  Array.isArray(value) && value.every((item) => typeof item === "string");
+
+// Stored data can be edited by anyone with the browser open, so keep only
+// well-formed notes and only photos this page produced (JPEG data URLs).
+function isNote(value: unknown): value is LibraryNote {
+  if (!value || typeof value !== "object") return false;
+  const note = value as Record<string, unknown>;
+  return (
+    typeof note.id === "string" &&
+    typeof note.title === "string" &&
+    typeof note.key === "string" &&
+    isStringList(note.plantIds) &&
+    (note.presetId === null || typeof note.presetId === "string") &&
+    typeof note.saved === "boolean" &&
+    ["original", "color", "photo"].includes(note.coverMode as string) &&
+    (note.photo === null ||
+      (typeof note.photo === "string" && note.photo.startsWith("data:image/jpeg;base64,"))) &&
+    Array.isArray(note.amounts) &&
+    note.amounts.every((amount) => typeof amount === "number" && Number.isFinite(amount))
+  );
+}
+
 export function loadNotes(): LibraryNote[] {
   try {
     const value: unknown = JSON.parse(localStorage.getItem(storageKey) ?? "[]");
-    return Array.isArray(value) ? (value as LibraryNote[]) : [];
+    return Array.isArray(value) ? value.filter(isNote).slice(0, noteLimit) : [];
   } catch {
     return [];
   }

@@ -3,3 +3,12 @@ node_modules
 next-env.d.ts
 *.tsbuildinfo
 out
+
+# Never commit secrets: this repository and its site are public.
+.env*
+*.pem
+*.key
+*.p12
+*.pfx
+.vercel
+.DS_Store

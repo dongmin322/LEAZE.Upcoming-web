@@ -1456,3 +1456,47 @@
     max-width: 285px;
   }
 }
+
+/* 404 and coming-soon pages */
+@layer components {
+  .status-page {
+    border-top: 1px solid var(--rule);
+    background: var(--paper);
+  }
+  .status-inner {
+    display: grid;
+    justify-items: center;
+    padding-block: clamp(64px, 10vw, 120px);
+    text-align: center;
+  }
+  .status-inner h1 {
+    margin-top: 14px;
+    font: 500 clamp(26px, 3vw, 38px) / 1.35 var(--font-serif);
+    letter-spacing: -0.05em;
+    word-break: keep-all;
+  }
+  .status-description {
+    max-width: 440px;
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+    word-break: keep-all;
+  }
+  .status-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 18px;
+    margin-top: 26px;
+    font-size: 12px;
+  }
+  .status-links a {
+    color: #594d3c;
+    border-bottom: 1px solid #bfb19b;
+  }
+  .status-links a:hover {
+    color: var(--leaf);
+    border-color: var(--leaf);
+  }
+}
