@@ -33,12 +33,30 @@ const iconPaths = {
   pen: "M4 20h4L19 9l-4-4L4 16v4Zm9-13 4 4",
   more: "M5 12h.01M12 12h.01M19 12h.01",
   leaf: "M4.8 20C9.6 14.4 13.6 10.4 19.2 4M9.6 14.4C3.2 14.4 3.2 8 4 4.8c5.6.8 8.8 4 7.2 8.8m2.4-2.4c.8-5.6 4-8 8.8-8.8 0 5.6-2.4 9.6-8 10.4",
+  back: "M21 12H4m6-6-6 6 6 6",
+  shuffle:
+    "M3 6h3c5.5 0 6.5 12 12 12h3m-3-3 3 3-3 3M3 18h3c2 0 3.4-1.6 4.5-3.5m3-5C14.6 7.5 16 6 18 6h3m-3-3 3 3-3 3",
+  check: "m5 12 4 4L19 6",
+  bookmark: "M6 3h12v18l-6-4-6 4V3Z",
+  camera: "M3 7h4l2-3h6l2 3h4v13H3V7Zm13 6a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z",
+  drop: "M12 2.5s-6.7 8.1-6.7 12.3a6.7 6.7 0 1 0 13.4 0c0-4.2-6.7-12.3-6.7-12.3Z",
 };
 
-export function Icon({ name, size = 18 }: { name: keyof typeof iconPaths; size?: number }) {
+export type IconName = keyof typeof iconPaths;
+
+export function Icon({
+  name,
+  size = 18,
+  className,
+}: {
+  name: IconName;
+  size?: number;
+  className?: string;
+}) {
   return (
     <svg
       aria-hidden="true"
+      className={className}
       width={size}
       height={size}
       viewBox="0 0 24 24"

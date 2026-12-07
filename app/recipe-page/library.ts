@@ -1,0 +1,105 @@
+// "나의 서재" storage. The Figma Make prototype saved notes through a server
+// API; GitHub Pages is static, so notes live in this browser's localStorage.
+
+import {
+  blendKey,
+  blendTitle,
+  distributeAmounts,
+  maximumBlendAmount,
+  type LibraryNote,
+  type PlantCard,
+  type PresetCard,
+} from "./blending";
+
+const storageKey = "herba-blend-library";
+const noteLimit = 30;
+const photoEdge = 960;
+
+export function loadNotes(): LibraryNote[] {
+  try {
+    const value: unknown = JSON.parse(localStorage.getItem(storageKey) ?? "[]");
+    return Array.isArray(value) ? (value as LibraryNote[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+function storeNotes(notes: LibraryNote[]) {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(notes));
+  } catch {
+    throw new Error("브라우저 저장 공간이 부족해 저장하지 못했습니다.");
+  }
+}
+
+// Downscale the photo so several covers fit in localStorage.
+export async function readPhoto(file: File) {
+  const bitmap = await createImageBitmap(file).catch(() => null);
+  if (!bitmap) throw new Error("사진 파일 형식을 확인해 주세요.");
+  const scale = Math.min(1, photoEdge / Math.max(bitmap.width, bitmap.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(bitmap.width * scale);
+  canvas.height = Math.round(bitmap.height * scale);
+  canvas.getContext("2d")?.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  bitmap.close();
+  return canvas.toDataURL("image/jpeg", 0.82);
+}
+
+type Change =
+  | { action: "save"; saved: boolean; amounts: number[] }
+  | { action: "cover"; mode: LibraryNote["coverMode"]; photo?: string };
+
+// Mirrors the prototype API: returns the updated list, or throws a message.
+export function applyChange(
+  notes: LibraryNote[],
+  plants: PlantCard[],
+  preset: PresetCard | null,
+  plantIds: string[],
+  change: Change,
+) {
+  const ids = preset ? preset.plantIds : plantIds;
+  if (!ids.length || ids.some((id) => !plants.some((plant) => plant.id === id)))
+    throw new Error("선택한 식물 중 일부를 찾지 못했습니다.");
+  const key = blendKey(ids, preset?.id);
+  const note = notes.find((item) => item.key === key);
+  const rest = notes.filter((item) => item.key !== key);
+
+  if (change.action === "save") {
+    const total = change.amounts.reduce((sum, amount) => sum + amount, 0);
+    if (change.amounts.length !== ids.length || total > maximumBlendAmount + 1e-9)
+      throw new Error("원물 양은 0.1g 단위, 합계 5.0g 이하로 입력해 주세요.");
+    if (change.saved && ids.length < 2)
+      throw new Error("레시피는 원물 2종 이상일 때 저장할 수 있어요.");
+    if (!change.saved && note && !note.photo && note.coverMode !== "color") {
+      storeNotes(rest);
+      return rest;
+    }
+  }
+  if (!note && notes.length >= noteLimit)
+    throw new Error("서재에 저장할 수 있는 레시피 수를 초과했습니다.");
+  if (change.action === "cover" && change.mode === "photo" && !change.photo && !note?.photo)
+    throw new Error("표지로 사용할 사진을 선택해 주세요.");
+
+  const selected = ids.flatMap((id) => plants.find((plant) => plant.id === id) ?? []);
+  const next: LibraryNote = {
+    id: note?.id ?? crypto.randomUUID(),
+    key,
+    title: preset?.title ?? blendTitle(selected),
+    plantIds: ids,
+    presetId: preset?.id ?? null,
+    saved: note?.saved ?? false,
+    coverMode: note?.coverMode ?? "original",
+    photo: note?.photo ?? null,
+    amounts: note?.amounts ?? distributeAmounts(ids.length),
+  };
+  if (change.action === "save") {
+    next.saved = change.saved;
+    next.amounts = change.amounts;
+  } else {
+    next.coverMode = change.mode;
+    if (change.photo) next.photo = change.photo;
+  }
+  const updated = [next, ...rest];
+  storeNotes(updated);
+  return updated;
+}
