@@ -3,7 +3,7 @@
 // Exits non-zero (which stops the GitHub Pages deploy) when the exported site
 //  1. contains files that must never be public (source maps, env files, keys, source code),
 //  2. contains text that looks like a credential,
-//  3. has a page without the Content-Security-Policy meta tag,
+//  3. has a page without the Content-Security-Policy meta tag or with the old brand name,
 //  4. loads a script from another origin or uses a javascript: URL, or
 //  5. links to an internal address that has no page (a 404 for visitors).
 
@@ -51,6 +51,8 @@ const secretPatterns = [
   [/\bAIza[0-9A-Za-z_-]{35}\b/, "Google API key"],
 ];
 const textFile = /\.(html|js|css|txt|json|xml|svg|webmanifest)$/i;
+// The site was renamed to LEAZE; the old name must not come back on any page.
+const retiredBrandNames = ["Herba &amp; Recipe", "Herba & Recipe", "Herba <em>"];
 
 function resolveLink(value, page) {
   const url = value.replace(/&amp;/g, "&").split(/[?#]/)[0];
@@ -76,6 +78,9 @@ for (const file of files.filter((name) => textFile.test(name))) {
   }
   if (!file.endsWith(".html")) continue;
 
+  for (const name of retiredBrandNames) {
+    if (text.includes(name)) problems.push(`${file}: old brand name "${name}" (use brand from app/ui.tsx)`);
+  }
   if (!/<meta[^>]+http-equiv="Content-Security-Policy"/i.test(text))
     problems.push(`${file}: missing Content-Security-Policy meta tag`);
   for (const [tag] of text.matchAll(/<script\b[^>]*\bsrc="(?:https?:)?\/\/[^"]*"[^>]*>/gi))

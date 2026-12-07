@@ -20,6 +20,7 @@ AI 활용 및 트러블슈팅 기록
 
 **새 페이지 추가**
 - `app/<주소>/page.tsx`를 만들고, 메뉴에 넣을 경우 `app/ui.tsx`의 `routes`·`navItems`에 등록합니다.
+- 브랜드명은 `app/ui.tsx`의 `brand`(LEAZE)만 사용합니다. 페이지 제목은 `title: "레시피"`처럼 페이지 이름만 쓰면 ` · LEAZE`가 자동으로 붙습니다.
 - 화면이 아직 없으면 `ComingSoon`(`app/status-page.tsx`)으로 먼저 만들어 메뉴가 404가 되지 않게 합니다.
 - 없는 주소로 들어오면 `app/not-found.tsx`가 404 페이지로 표시됩니다.
 

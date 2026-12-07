@@ -3,9 +3,11 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import "./globals.css";
 import Header from "./header";
-import { navItems, routes, Wordmark } from "./ui";
+import { brand, navItems, routes, Wordmark } from "./ui";
 
-export const metadata: Metadata = { title: "Herba & Recipe" };
+export const metadata: Metadata = {
+  title: { default: brand, template: `%s · ${brand}` },
+};
 
 // Next's static export inlines its bootstrap scripts, so script-src needs 'unsafe-inline';
 // the policy still blocks scripts, frames, plugins and requests from any other origin.
@@ -53,14 +55,14 @@ function Footer() {
           </div>
           <div>
             <h2>회사 소개</h2>
-            <Link href="/">Herba &amp; Recipe</Link>
+            <Link href="/">{brand}</Link>
             <Link href={`${routes.community}#stories`}>Our Story</Link>
             <p>이용약관</p>
             <p>개인정보처리방침</p>
           </div>
         </div>
         <p className="copyright" lang="en">
-          © 2024 Herba &amp; Recipe. All rights reserved.
+          © 2024 {brand}. All rights reserved.
         </p>
       </div>
     </footer>

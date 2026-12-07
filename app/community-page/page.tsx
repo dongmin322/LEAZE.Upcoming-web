@@ -3,7 +3,7 @@ import { Icon, ImagePlaceholder } from "../ui";
 import CommunityFeed from "./community-feed";
 import { SideTitle } from "./parts";
 
-export const metadata: Metadata = { title: "커뮤니티 · Herba & Recipe" };
+export const metadata: Metadata = { title: "커뮤니티" };
 
 const conversations = [
   ["허브 키우기에 좋은 계절은 언제인가요?", 24],

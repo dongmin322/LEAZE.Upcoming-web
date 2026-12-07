@@ -18,7 +18,7 @@ type Props = { params: Promise<{ postId: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = getPost((await params).postId);
   return post
-    ? { title: `${post.title} · 커뮤니티 · Herba & Recipe`, description: post.excerpt }
+    ? { title: `${post.title} · 커뮤니티`, description: post.excerpt }
     : {};
 }
 

@@ -3,7 +3,7 @@ import StatusPage from "./status-page";
 
 // Exported as 404.html, which GitHub Pages serves for any unknown address.
 export const metadata: Metadata = {
-  title: "페이지를 찾을 수 없어요 · Herba & Recipe",
+  title: "페이지를 찾을 수 없어요",
   robots: { index: false },
 };
 

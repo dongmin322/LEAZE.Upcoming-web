@@ -1,6 +1,9 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+// Brand name for every page. Page titles get " · LEAZE" from the template in app/layout.tsx.
+export const brand = "LEAZE";
+
 export const routes = {
   recipe: "/recipe-page",
   herb: "/herb-page",
@@ -72,8 +75,8 @@ export function Icon({
 
 export function Wordmark() {
   return (
-    <Link className="wordmark" href="/" aria-label="Herba & Recipe 홈">
-      Herba <em>&amp;</em> Recipe
+    <Link className="wordmark" href="/" aria-label={`${brand} 홈`}>
+      {brand}
     </Link>
   );
 }

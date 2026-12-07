@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ComingSoon } from "../status-page";
 
 export const metadata: Metadata = {
-  title: "식물 도감 · Herba & Recipe",
+  title: "식물 도감",
   robots: { index: false },
 };
 
