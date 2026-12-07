@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;500;600&display=swap");
+/* Web fonts are loaded with <link> tags in app/layout.tsx: the build drops a CSS @import url(). */
 @import "tailwindcss";
 
 @theme {
