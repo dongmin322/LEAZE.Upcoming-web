@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { Icon } from "../ui";
 
@@ -51,7 +52,7 @@ export function SideTitle({
         <Icon name="leaf" size={20} />
         {children}
       </h2>
-      {more && <a href={more}>더보기 ›</a>}
+      {more && <Link href={more}>더보기 ›</Link>}
     </div>
   );
 }
