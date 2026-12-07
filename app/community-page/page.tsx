@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
 import { Icon, ImagePlaceholder } from "../ui";
 import CommunityFeed from "./community-feed";
+import { SideTitle } from "./parts";
 
 export const metadata: Metadata = { title: "커뮤니티 · Herba & Recipe" };
 
@@ -16,18 +16,6 @@ const neighbors = [
   ["오후의찻잔", "허브티와 느린 일상이 좋아요", "9개월"],
   ["숲의기록", "작은 식물들에게 배우는 것들", "8개월"],
 ] as const;
-
-function SideTitle({ id, children, more }: { id: string; children: ReactNode; more?: boolean }) {
-  return (
-    <div className="cm-side-title">
-      <h2 id={id}>
-        <Icon name="leaf" size={20} />
-        {children}
-      </h2>
-      {more && <a href={`#${id}`}>더보기 ›</a>}
-    </div>
-  );
-}
 
 export default function CommunityPage() {
   return (
@@ -71,7 +59,7 @@ export default function CommunityPage() {
           </section>
 
           <section className="cm-side-card" aria-labelledby="talk-title">
-            <SideTitle id="talk-title" more>
+            <SideTitle id="talk-title" more="#talk-title">
               지금 나누는 이야기
             </SideTitle>
             <ul className="cm-conversations">
@@ -88,7 +76,7 @@ export default function CommunityPage() {
           </section>
 
           <section className="cm-side-card" aria-labelledby="neighbor-title">
-            <SideTitle id="neighbor-title" more>
+            <SideTitle id="neighbor-title" more="#neighbor-title">
               이달의 초록 이웃
             </SideTitle>
             <ul className="cm-neighbors">
