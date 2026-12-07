@@ -2,22 +2,23 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
-import { plants } from "./catalog";
+import { useEffect, useState } from "react";
+import { runSearch, searchScope } from "./search";
 import { Icon, navItems, routes, Wordmark } from "./ui";
 
 export default function Header() {
   const [panel, setPanel] = useState<"search" | "menu" | null>(null);
   const [query, setQuery] = useState("");
   const pathname = usePathname();
-  const term = query.trim().toLowerCase();
-  const results = term
-    ? plants
-        .filter(({ name, english, tags }) =>
-          `${name} ${english} ${tags.join(" ")}`.toLowerCase().includes(term),
-        )
-        .slice(0, 5)
-    : [];
+  const scope = searchScope(pathname);
+  const typed = query.trim().length > 0;
+  const results = runSearch(scope, query);
+
+  // Each page searches different content, so start fresh after navigating.
+  useEffect(() => {
+    setQuery("");
+    setPanel(null);
+  }, [pathname]);
   const navigation = navItems.map(([label, href]) => (
     <Link
       key={href}
@@ -44,7 +45,7 @@ export default function Header() {
         <div className="header-actions">
           <button
             type="button"
-            aria-label={panel === "search" ? "검색 닫기" : "식물 검색"}
+            aria-label={panel === "search" ? "검색 닫기" : scope.label}
             aria-expanded={panel === "search"}
             aria-controls="header-search"
             className="icon-button"
@@ -72,29 +73,25 @@ export default function Header() {
           </button>
         </div>
         <div className="header-panel search-panel" id="header-search" hidden={panel !== "search"}>
-          <label htmlFor="plant-search">식물 검색</label>
+          <label htmlFor="site-search">{scope.label}</label>
           <input
-            id="plant-search"
+            id="site-search"
             type="search"
             value={query}
-            placeholder="이름 또는 분류를 입력하세요"
+            placeholder={scope.placeholder}
             onChange={(event) => setQuery(event.target.value)}
           />
-          {term && (
+          {(typed || results.length > 0) && (
             <div className="search-results" aria-live="polite">
               {results.length ? (
-                results.map((plant) => (
-                  <Link
-                    key={plant.id}
-                    href={`${routes.herb}?plant=${plant.id}`}
-                    onClick={() => setPanel(null)}
-                  >
-                    {plant.name}
-                    <span lang="en">{plant.english}</span>
+                results.map((result) => (
+                  <Link key={result.key} href={result.href} onClick={() => setPanel(null)}>
+                    <b>{result.title}</b>
+                    <span>{result.detail}</span>
                   </Link>
                 ))
               ) : (
-                <p>일치하는 식물이 없습니다.</p>
+                <p>{scope.empty}</p>
               )}
             </div>
           )}
