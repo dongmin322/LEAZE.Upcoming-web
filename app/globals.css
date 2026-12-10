@@ -1761,12 +1761,6 @@
 
 /* Plant encyclopedia (/herb-page) and library (/library-page) reuse the community layout (cm-*). */
 @layer components {
-  .hb-count,
-  .lb-heading {
-    color: var(--muted);
-    font-size: 12px;
-  }
-  .hb-count b,
   .lb-heading b {
     color: var(--leaf);
     font-weight: 700;
@@ -1945,21 +1939,5 @@
       display: block;
       scroll-margin-top: 12px;
     }
-  }
-  @media (max-width: 560px) {
-    /* The filters scroll sideways here; keep their wrapper from growing past the screen. */
-    .hb-tools {
-      width: 100%;
-      min-width: 0;
-    }
-  }
-}
-
-@layer components {
-  .hb-tools {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px 14px;
   }
 }

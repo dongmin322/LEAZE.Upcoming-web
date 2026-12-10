@@ -27,32 +27,30 @@ export default function HerbBrowser() {
   return (
     <div className="shell cm-content hb-content" id="plants">
       <div className="cm-toolbar">
-        <div className="hb-tools">
-          <label className="cm-search">
-            <span className="sr-only">식물 검색</span>
-            <input
-              type="search"
-              value={query}
-              placeholder="식물 이름, 향과 맛 검색..."
-              onChange={(event) => setQuery(event.target.value)}
-            />
-            <Icon name="search" size={16} />
-          </label>
-          <div className="filters" role="group" aria-label="식물 분류">
-            {categories.map((value) => (
-              <button
-                key={value}
-                type="button"
-                aria-pressed={category === value}
-                onClick={() => setCategory(value)}
-              >
-                {value}
-              </button>
-            ))}
-          </div>
+        <div className="filters" role="group" aria-label="식물 분류">
+          {categories.map((value) => (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={category === value}
+              onClick={() => setCategory(value)}
+            >
+              {value}
+            </button>
+          ))}
         </div>
-        <p className="hb-count" role="status">
-          {category} 식물 <b>{visible.length}</b>종
+        <label className="cm-search">
+          <span className="sr-only">식물 검색</span>
+          <input
+            type="search"
+            value={query}
+            placeholder="식물 이름, 향과 맛 검색..."
+            onChange={(event) => setQuery(event.target.value)}
+          />
+          <Icon name="search" size={16} />
+        </label>
+        <p className="sr-only" role="status">
+          {category} 식물 {visible.length}종
         </p>
       </div>
 
