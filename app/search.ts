@@ -52,10 +52,10 @@ const menuEntries = [
   },
   {
     key: "library",
-    title: "나의 서재",
+    title: "서재",
     href: routes.library,
-    detail: "저장한 레시피와 기록을 모아보는 공간",
-    keywords: "나의 서재 저장 보관 즐겨찾기 내 레시피 북마크",
+    detail: "나와 이웃이 저장한 레시피를 모아보는 공간",
+    keywords: "서재 저장 보관 즐겨찾기 내 레시피 이웃 레시피 북마크",
   },
 ];
 

@@ -15,7 +15,7 @@ export const navItems = [
   ["레시피", routes.recipe],
   ["식물 도감", routes.herb],
   ["커뮤니티", routes.community],
-  ["나의 서재", routes.library],
+  ["서재", routes.library],
 ] as const;
 
 const iconPaths = {

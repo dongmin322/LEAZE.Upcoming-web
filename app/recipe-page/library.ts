@@ -1,4 +1,4 @@
-// "나의 서재" storage. The Figma Make prototype saved notes through a server
+// "서재" storage. The Figma Make prototype saved notes through a server
 // API; GitHub Pages is static, so notes live in this browser's localStorage.
 
 import {

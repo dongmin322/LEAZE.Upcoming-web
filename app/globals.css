@@ -1761,15 +1761,6 @@
 
 /* Plant encyclopedia (/herb-page) and library (/library-page) reuse the community layout (cm-*). */
 @layer components {
-  .lb-heading b {
-    color: var(--leaf);
-    font-weight: 700;
-  }
-  .lb-heading {
-    font: 500 18px / 1.4 var(--font-serif);
-    color: var(--ink);
-    letter-spacing: -0.03em;
-  }
   .hb-grid {
     grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
     align-content: start;
@@ -1873,6 +1864,7 @@
     gap: 12px;
   }
   .lb-cover {
+    position: relative;
     aspect-ratio: 4 / 3;
     overflow: hidden;
   }
@@ -1896,11 +1888,42 @@
     color: var(--muted);
     font-size: 11px;
   }
+  .lb-owner {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    padding: 2px 8px;
+    border-radius: 3px;
+    background: #f7f1e5e6;
+    color: #6f665c;
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .lb-owner[data-mine] {
+    background: var(--leaf);
+    color: #fffaf0;
+  }
+  .lb-card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 8px;
+  }
+  .lb-likes {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: #766c60;
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+  }
+  .lb-likes svg {
+    color: #d9573f;
+  }
   .lb-amount {
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    margin-top: 8px;
     color: #718044;
     font-size: 11px;
     font-variant-numeric: tabular-nums;

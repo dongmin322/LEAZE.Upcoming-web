@@ -4,73 +4,89 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { SideTitle } from "../community-page/parts";
 import { plants } from "../recipe-page/blend-data";
-import { blendColor, type LibraryNote } from "../recipe-page/blending";
+import { blendColor } from "../recipe-page/blending";
 import { loadNotes } from "../recipe-page/library";
 import { Icon, ImagePlaceholder, routes } from "../ui";
+import { sharedRecipes } from "./shared-recipes";
+
+const tabs = ["전체", "내 레시피", "이웃의 레시피"] as const;
+type Tab = (typeof tabs)[number];
+
+type ShelfItem = {
+  id: string;
+  title: string;
+  author: string | null; // null = saved in this browser by the visitor
+  plantIds: string[];
+  amounts: number[];
+  cover: { photo: string } | { color: true } | null;
+  likes?: number;
+};
 
 export default function LibraryShelf() {
-  // Notes live in this browser's localStorage (see recipe-page/library.ts), so read them after mount.
-  const [notes, setNotes] = useState<LibraryNote[] | null>(null);
-  useEffect(() => setNotes(loadNotes().filter((note) => note.saved)), []);
+  const [tab, setTab] = useState<Tab>("전체");
+  // Own notes live in this browser's localStorage (see recipe-page/library.ts), so read them after mount.
+  const [mine, setMine] = useState<ShelfItem[] | null>(null);
+  useEffect(
+    () =>
+      setMine(
+        loadNotes()
+          .filter((note) => note.saved)
+          .map((note) => ({
+            id: note.id,
+            title: note.title,
+            author: null,
+            plantIds: note.plantIds,
+            amounts: note.amounts,
+            cover:
+              note.coverMode === "photo" && note.photo
+                ? { photo: note.photo }
+                : note.coverMode === "color"
+                  ? { color: true }
+                  : null,
+          })),
+      ),
+    [],
+  );
+  const shared: ShelfItem[] = sharedRecipes.map((recipe) => ({ ...recipe, cover: null }));
 
-  const usedPlants = new Set(notes?.flatMap((note) => note.plantIds));
-  const favorite = [...usedPlants]
-    .map((id) => ({ id, count: notes!.filter((note) => note.plantIds.includes(id)).length }))
-    .sort((a, b) => b.count - a.count)[0];
-  const favoriteName = plants.find((plant) => plant.id === favorite?.id)?.name;
+  const all = [...(mine ?? []), ...shared];
+  const visible = tab === "내 레시피" ? (mine ?? []) : tab === "이웃의 레시피" ? shared : all;
+
+  const counts = new Map<string, number>();
+  for (const id of all.flatMap((item) => item.plantIds)) counts.set(id, (counts.get(id) ?? 0) + 1);
+  const favoriteId = [...counts].sort((a, b) => b[1] - a[1])[0]?.[0];
+  const favoriteName = plants.find((plant) => plant.id === favoriteId)?.name;
 
   return (
     <div className="shell cm-content lb-content" id="shelf">
       <div className="cm-toolbar">
-        <h2 className="lb-heading">
-          저장한 레시피 <b>{notes?.length ?? 0}</b>
-        </h2>
+        <div className="filters" role="group" aria-label="레시피 보기">
+          {tabs.map((value) => (
+            <button key={value} type="button" aria-pressed={tab === value} onClick={() => setTab(value)}>
+              {value}
+            </button>
+          ))}
+        </div>
         <Link href={routes.recipe} className="cm-write">
-          <Icon name="plus" size={15} />
-          새 레시피
+          <Icon name="plus" size={15} />새 레시피
         </Link>
+        <p className="sr-only" role="status">
+          {tab} {visible.length}개
+        </p>
       </div>
 
       <div className="cm-grid-main">
-        {notes === null ? null : notes.length ? (
+        {mine === null && tab === "내 레시피" ? null : visible.length ? (
           <ul className="lb-grid">
-            {notes.map((note) => {
-              const recipePlants = note.plantIds.flatMap((id) => plants.find((plant) => plant.id === id) ?? []);
-              const total = note.amounts.reduce((sum, amount) => sum + amount, 0);
-              return (
-                <li key={note.id} className="plant-card lb-card">
-                  <div className="lb-cover">
-                    {note.coverMode === "photo" && note.photo ? (
-                      // Covers are JPEG data URLs the recipe page made; next/image cannot optimise them.
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={note.photo} alt={`${note.title} 표지`} />
-                    ) : note.coverMode === "color" ? (
-                      <span
-                        className="lb-color"
-                        style={{ background: blendColor(recipePlants, note.amounts) }}
-                        aria-hidden="true"
-                      />
-                    ) : (
-                      <ImagePlaceholder label="레시피 표지" />
-                    )}
-                  </div>
-                  <div className="lb-card-copy">
-                    <h3>{note.title}</h3>
-                    <p>{recipePlants.map(({ name }) => name).join(" · ")}</p>
-                    <span className="lb-amount">
-                      <Icon name="drop" size={12} />
-                      {total.toFixed(1)}g · {recipePlants.length}종
-                    </span>
-                  </div>
-                </li>
-              );
-            })}
+            {visible.map((item) => (
+              <ShelfCard key={`${item.author ?? "me"}-${item.id}`} item={item} />
+            ))}
           </ul>
         ) : (
           <div className="lb-empty">
             <Icon name="bookmark" size={26} />
             <p>
-              아직 서재에 담긴 레시피가 없어요.
+              아직 서재에 담은 내 레시피가 없어요.
               <br />
               레시피 페이지에서 블렌딩을 만들고 저장해 보세요.
             </p>
@@ -87,15 +103,15 @@ export default function LibraryShelf() {
           <SideTitle id="library-summary-title">서재 한눈에 보기</SideTitle>
           <dl className="lb-stats">
             <div>
-              <dt>저장한 레시피</dt>
-              <dd>{notes?.length ?? 0}</dd>
+              <dt>내 레시피</dt>
+              <dd>{mine?.length ?? 0}</dd>
             </div>
             <div>
-              <dt>함께한 식물</dt>
-              <dd>{usedPlants.size}</dd>
+              <dt>이웃의 레시피</dt>
+              <dd>{shared.length}</dd>
             </div>
             <div>
-              <dt>자주 고른 식물</dt>
+              <dt>가장 많이 쓰인 식물</dt>
               <dd>{favoriteName ?? "—"}</dd>
             </div>
           </dl>
@@ -105,14 +121,58 @@ export default function LibraryShelf() {
           <SideTitle id="library-note-title">서재 안내</SideTitle>
           <ImagePlaceholder label="안내 이미지" className="cm-challenge-photo" />
           <p>
-            레시피는 이 브라우저에 저장돼요.
+            내 레시피는 이 브라우저에 저장돼요.
             <br />
             표지와 비율은 레시피 페이지의
             <br />
-            ‘나의 서재’에서 바꿀 수 있어요.
+            ‘서재’에서 바꿀 수 있어요.
           </p>
         </section>
       </aside>
     </div>
+  );
+}
+
+function ShelfCard({ item }: { item: ShelfItem }) {
+  const recipePlants = item.plantIds.flatMap((id) => plants.find((plant) => plant.id === id) ?? []);
+  const total = item.amounts.reduce((sum, amount) => sum + amount, 0);
+  return (
+    <li className="plant-card lb-card">
+      <div className="lb-cover">
+        {item.cover && "photo" in item.cover ? (
+          // Covers are JPEG data URLs the recipe page made; next/image cannot optimise them.
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={item.cover.photo} alt={`${item.title} 표지`} />
+        ) : item.cover ? (
+          <span
+            className="lb-color"
+            style={{ background: blendColor(recipePlants, item.amounts) }}
+            aria-hidden="true"
+          />
+        ) : (
+          <ImagePlaceholder label="레시피 표지" />
+        )}
+        <span className="lb-owner" data-mine={item.author === null || undefined}>
+          {item.author ?? "내 레시피"}
+        </span>
+      </div>
+      <div className="lb-card-copy">
+        <h3>{item.title}</h3>
+        <p>{recipePlants.map(({ name }) => name).join(" · ")}</p>
+        <div className="lb-card-meta">
+          <span className="lb-amount">
+            <Icon name="drop" size={12} />
+            {total.toFixed(1)}g · {recipePlants.length}종
+          </span>
+          {item.likes !== undefined && (
+            <span className="lb-likes">
+              <Icon name="heart" size={12} />
+              <span className="sr-only">좋아요 </span>
+              {item.likes}
+            </span>
+          )}
+        </div>
+      </div>
+    </li>
   );
 }

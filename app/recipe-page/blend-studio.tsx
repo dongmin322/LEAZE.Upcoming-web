@@ -244,7 +244,7 @@ export default function BlendStudio({
   ) {
     persist(
       () => applyChange(notes, plants, preset, ids, { action: "save", saved, amounts: recipeAmounts }),
-      saved ? "나의 서재에 레시피를 저장했어요." : "서재에서 레시피를 제거했어요.",
+      saved ? "서재에 레시피를 저장했어요." : "서재에서 레시피를 제거했어요.",
     );
   }
 
@@ -597,7 +597,7 @@ export default function BlendStudio({
                 onClick={() => setLibraryOpen(true)}
                 className="flex items-center gap-1.5 rounded-full border border-[#b3a286] px-3.5 py-2 text-[11px] hover:bg-[#e6d9c1]"
               >
-                <Icon name="bookmark" size={13} /> 나의 서재
+                <Icon name="bookmark" size={13} /> 서재
               </button>
               <button
                 type="button"
@@ -898,7 +898,7 @@ export default function BlendStudio({
       )}
 
       {libraryOpen && (
-        <Modal label="My library" title="나의 서재" onClose={() => setLibraryOpen(false)}>
+        <Modal label="My library" title="서재" onClose={() => setLibraryOpen(false)}>
           <p className="mb-4 text-xs leading-relaxed text-muted">
             이 브라우저에서 저장한 레시피를 다시 확인할 수 있어요.
           </p>
