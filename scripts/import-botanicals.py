@@ -1,11 +1,12 @@
 """Build the plant encyclopedia data and images from the botanical source pack.
 
-    python scripts/import-botanicals.py <Plant-Stories.md> <JPG folder>
+    python scripts/import-botanicals.py <Plant-Stories.md> <JPG folder> <원물별_주의사항.csv>
 
 Writes app/botanicals.json (one entry per plant, in the file's order) and
 public/botanicals/<id>.jpg (downscaled for the web). Re-run it when the source changes.
 """
 
+import csv
 import json
 import re
 import sys
@@ -65,11 +66,29 @@ def parse(markdown: str) -> list[dict]:
     return plants
 
 
+def attach_cautions(plants: list[dict], csv_path: Path) -> None:
+    """Add each plant's caution row (or None). Rows match by Korean name, then scientific name."""
+    for plant in plants:
+        plant["caution"] = None
+    with csv_path.open(encoding="utf-8-sig", newline="") as file:
+        for row in csv.DictReader(file):
+            match = next((p for p in plants if p["name"] == row["원물"].strip()), None) or next(
+                (p for p in plants if p["scientific"] == row["그림에 적용한 학명"].strip()), None
+            )
+            assert match, f"caution row matches no plant: {row['원물']}"
+            match["caution"] = {
+                "note": row["주의·구분 사항"].strip(),
+                "remark": row["비고"].strip() or None,
+                "source": row["참고 자료"].strip() or None,
+            }
+
+
 def main() -> None:
-    source_md, source_jpg = Path(sys.argv[1]), Path(sys.argv[2])
+    source_md, source_jpg, source_csv = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
     plants = parse(source_md.read_text(encoding="utf-8"))
     ids = [plant["id"] for plant in plants]
     assert len(set(ids)) == len(ids), "duplicate plant ids"
+    attach_cautions(plants, source_csv)
 
     out_dir = ROOT / "public" / "botanicals"
     out_dir.mkdir(parents=True, exist_ok=True)

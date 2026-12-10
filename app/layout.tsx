@@ -57,9 +57,9 @@ function Footer() {
           <div>
             <h2>회사 소개</h2>
             <Link href="/">{brand}</Link>
-            <Link href={`${routes.community}#stories`}>Our Story</Link>
-            <p>이용약관</p>
-            <p>개인정보처리방침</p>
+            <Link href={routes.about}>Our Story</Link>
+            <Link href={routes.terms}>이용약관</Link>
+            <Link href={routes.privacy}>개인정보처리방침</Link>
           </div>
         </div>
         <p className="copyright" lang="en">

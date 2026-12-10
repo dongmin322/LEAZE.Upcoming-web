@@ -28,7 +28,8 @@
    "bitterness": 11,
    "astringency": 0,
    "body": 33
-  }
+  },
+  "caution": null
  },
  {
   "id": "sweet-osmanthus",
@@ -59,7 +60,8 @@
    "bitterness": 0,
    "astringency": 0,
    "body": 11
-  }
+  },
+  "caution": null
  },
  {
   "id": "elderflower",
@@ -90,7 +92,8 @@
    "bitterness": 0,
    "astringency": 0,
    "body": 11
-  }
+  },
+  "caution": null
  },
  {
   "id": "rosehip",
@@ -121,7 +124,8 @@
    "bitterness": 11,
    "astringency": 22,
    "body": 33
-  }
+  },
+  "caution": null
  },
  {
   "id": "yuzu",
@@ -152,7 +156,8 @@
    "bitterness": 33,
    "astringency": 11,
    "body": 11
-  }
+  },
+  "caution": null
  },
  {
   "id": "honeybush",
@@ -183,7 +188,8 @@
    "bitterness": 11,
    "astringency": 0,
    "body": 33
-  }
+  },
+  "caution": null
  },
  {
   "id": "brown-rice",
@@ -214,7 +220,8 @@
    "bitterness": 11,
    "astringency": 0,
    "body": 33
-  }
+  },
+  "caution": null
  },
  {
   "id": "corn",
@@ -245,7 +252,8 @@
    "bitterness": 11,
    "astringency": 0,
    "body": 44
-  }
+  },
+  "caution": null
  },
  {
   "id": "mulberry-leaf",
@@ -276,7 +284,8 @@
    "bitterness": 22,
    "astringency": 11,
    "body": 22
-  }
+  },
+  "caution": null
  },
  {
   "id": "persimmon-leaf",
@@ -307,7 +316,8 @@
    "bitterness": 22,
    "astringency": 33,
    "body": 33
-  }
+  },
+  "caution": null
  },
  {
   "id": "lotus-leaf",
@@ -338,7 +348,8 @@
    "bitterness": 33,
    "astringency": 22,
    "body": 22
-  }
+  },
+  "caution": null
  },
  {
   "id": "damask-rose",
@@ -369,7 +380,8 @@
    "bitterness": 11,
    "astringency": 22,
    "body": 11
-  }
+  },
+  "caution": null
  },
  {
   "id": "lavender",
@@ -400,7 +412,8 @@
    "bitterness": 33,
    "astringency": 11,
    "body": 22
-  }
+  },
+  "caution": null
  },
  {
   "id": "lemon-balm",
@@ -431,7 +444,8 @@
    "bitterness": 22,
    "astringency": 11,
    "body": 11
-  }
+  },
+  "caution": null
  },
  {
   "id": "lemon-verbena",
@@ -462,7 +476,8 @@
    "bitterness": 11,
    "astringency": 11,
    "body": 11
-  }
+  },
+  "caution": null
  },
  {
   "id": "lemon-myrtle",
@@ -493,7 +508,8 @@
    "bitterness": 22,
    "astringency": 11,
    "body": 22
-  }
+  },
+  "caution": null
  },
  {
   "id": "apple",
@@ -524,7 +540,8 @@
    "bitterness": 0,
    "astringency": 0,
    "body": 22
-  }
+  },
+  "caution": null
  },
  {
   "id": "european-pear",
@@ -555,7 +572,8 @@
    "bitterness": 0,
    "astringency": 0,
    "body": 22
-  }
+  },
+  "caution": null
  },
  {
   "id": "strawberry",
@@ -586,7 +604,8 @@
    "bitterness": 0,
    "astringency": 0,
    "body": 22
-  }
+  },
+  "caution": null
  },
  {
   "id": "raspberry",
@@ -617,7 +636,8 @@
    "bitterness": 0,
    "astringency": 11,
    "body": 22
-  }
+  },
+  "caution": null
  },
  {
   "id": "blackberry",
@@ -648,7 +668,8 @@
    "bitterness": 11,
    "astringency": 33,
    "body": 33
-  }
+  },
+  "caution": null
  },
  {
   "id": "blueberry",
@@ -679,7 +700,8 @@
    "bitterness": 0,
    "astringency": 11,
    "body": 22
-  }
+  },
+  "caution": null
  },
  {
   "id": "blackcurrant",
@@ -710,7 +732,8 @@
    "bitterness": 11,
    "astringency": 33,
    "body": 33
-  }
+  },
+  "caution": null
  },
  {
   "id": "pineapple",
@@ -741,7 +764,8 @@
    "bitterness": 0,
    "astringency": 0,
    "body": 22
-  }
+  },
+  "caution": null
  },
  {
   "id": "mango",
@@ -772,7 +796,8 @@
    "bitterness": 0,
    "astringency": 0,
    "body": 33
-  }
+  },
+  "caution": null
  },
  {
   "id": "lemon",
@@ -803,7 +828,8 @@
    "bitterness": 33,
    "astringency": 11,
    "body": 11
-  }
+  },
+  "caution": null
  },
  {
   "id": "sweet-orange",
@@ -834,7 +860,8 @@
    "bitterness": 33,
    "astringency": 11,
    "body": 22
-  }
+  },
+  "caution": null
  },
  {
   "id": "ginger",
@@ -865,7 +892,8 @@
    "bitterness": 22,
    "astringency": 0,
    "body": 33
-  }
+  },
+  "caution": null
  },
  {
   "id": "green-cardamom",
@@ -896,7 +924,8 @@
    "bitterness": 22,
    "astringency": 11,
    "body": 22
-  }
+  },
+  "caution": null
  },
  {
   "id": "vanilla",
@@ -927,7 +956,8 @@
    "bitterness": 11,
    "astringency": 0,
    "body": 33
-  }
+  },
+  "caution": null
  },
  {
   "id": "chicory",
@@ -958,7 +988,8 @@
    "bitterness": 56,
    "astringency": 11,
    "body": 56
-  }
+  },
+  "caution": null
  },
  {
   "id": "carob",
@@ -989,7 +1020,8 @@
    "bitterness": 22,
    "astringency": 0,
    "body": 44
-  }
+  },
+  "caution": null
  },
  {
   "id": "tea-plant",
@@ -1020,7 +1052,8 @@
    "bitterness": 56,
    "astringency": 67,
    "body": 56
-  }
+  },
+  "caution": null
  },
  {
   "id": "hibiscus",
@@ -1051,7 +1084,8 @@
    "bitterness": 5,
    "astringency": 25,
    "body": 25
-  }
+  },
+  "caution": null
  },
  {
   "id": "german-chamomile",
@@ -1082,7 +1116,8 @@
    "bitterness": 22,
    "astringency": 0,
    "body": 22
-  }
+  },
+  "caution": null
  },
  {
   "id": "grapefruit",
@@ -1113,7 +1148,8 @@
    "bitterness": 67,
    "astringency": 22,
    "body": 22
-  }
+  },
+  "caution": null
  },
  {
   "id": "lemongrass",
@@ -1144,7 +1180,8 @@
    "bitterness": 11,
    "astringency": 11,
    "body": 11
-  }
+  },
+  "caution": null
  },
  {
   "id": "spearmint",
@@ -1175,7 +1212,8 @@
    "bitterness": 11,
    "astringency": 11,
    "body": 11
-  }
+  },
+  "caution": null
  },
  {
   "id": "ceylon-cinnamon",
@@ -1206,7 +1244,8 @@
    "bitterness": 22,
    "astringency": 11,
    "body": 33
-  }
+  },
+  "caution": null
  },
  {
   "id": "yerba-mate",
@@ -1237,6 +1276,11 @@
    "bitterness": 78,
    "astringency": 44,
    "body": 44
+  },
+  "caution": {
+   "note": "카페인 함유",
+   "remark": null,
+   "source": null
   }
  },
  {
@@ -1268,6 +1312,11 @@
    "bitterness": 33,
    "astringency": 22,
    "body": 33
+  },
+  "caution": {
+   "note": "카페인 함유",
+   "remark": null,
+   "source": null
   }
  },
  {
@@ -1299,6 +1348,11 @@
    "bitterness": 22,
    "astringency": 0,
    "body": 33
+  },
+  "caution": {
+   "note": "글루텐 함유",
+   "remark": null,
+   "source": null
   }
  },
  {
@@ -1330,6 +1384,11 @@
    "bitterness": 22,
    "astringency": 11,
    "body": 11
+  },
+  "caution": {
+   "note": "식용 꽃 확인",
+   "remark": null,
+   "source": null
   }
  },
  {
@@ -1361,6 +1420,11 @@
    "bitterness": 11,
    "astringency": 0,
    "body": 22
+  },
+  "caution": {
+   "note": "대표종 확인",
+   "remark": null,
+   "source": null
   }
  },
  {
@@ -1392,6 +1456,11 @@
    "bitterness": 44,
    "astringency": 22,
    "body": 22
+  },
+  "caution": {
+   "note": "식용 종 확인",
+   "remark": null,
+   "source": null
   }
  },
  {
@@ -1423,6 +1492,11 @@
    "bitterness": 33,
    "astringency": 11,
    "body": 11
+  },
+  "caution": {
+   "note": "식용 꽃 확인",
+   "remark": null,
+   "source": null
   }
  },
  {
@@ -1454,6 +1528,11 @@
    "bitterness": 11,
    "astringency": 0,
    "body": 11
+  },
+  "caution": {
+   "note": "식용 꽃 확인",
+   "remark": null,
+   "source": null
   }
  },
  {
@@ -1485,6 +1564,11 @@
    "bitterness": 11,
    "astringency": 0,
    "body": 33
+  },
+  "caution": {
+   "note": "식용 꽃 확인",
+   "remark": null,
+   "source": null
   }
  },
  {
@@ -1516,6 +1600,11 @@
    "bitterness": 22,
    "astringency": 11,
    "body": 11
+  },
+  "caution": {
+   "note": "사용 부위 확인",
+   "remark": null,
+   "source": null
   }
  },
  {
@@ -1547,6 +1636,11 @@
    "bitterness": 22,
    "astringency": 11,
    "body": 11
+  },
+  "caution": {
+   "note": "사용 부위 확인",
+   "remark": null,
+   "source": null
   }
  },
  {
@@ -1578,6 +1672,11 @@
    "bitterness": 44,
    "astringency": 0,
    "body": 22
+  },
+  "caution": {
+   "note": "기본 블렌드 제외·사용량 검토",
+   "remark": "기존 기획의 기본 블렌드 제외 항목",
+   "source": "https://thie-online.eu/files/thie/docs/2023-06-22_PU_THIE%20Inventory%20List_2023_final.pdf"
   }
  },
  {
@@ -1609,6 +1708,11 @@
    "bitterness": 22,
    "astringency": 11,
    "body": 11
+  },
+  "caution": {
+   "note": "스피어민트와 종 구분",
+   "remark": null,
+   "source": null
   }
  },
  {
@@ -1640,6 +1744,11 @@
    "bitterness": 56,
    "astringency": 22,
    "body": 33
+  },
+  "caution": {
+   "note": "잎 원료 확인",
+   "remark": null,
+   "source": null
   }
  },
  {
@@ -1671,6 +1780,11 @@
    "bitterness": 44,
    "astringency": 11,
    "body": 22
+  },
+  "caution": {
+   "note": "종 확인",
+   "remark": null,
+   "source": null
   }
  },
  {
@@ -1702,6 +1816,11 @@
    "bitterness": 67,
    "astringency": 33,
    "body": 33
+  },
+  "caution": {
+   "note": "기본 블렌드 제외·투존 검토",
+   "remark": "기존 기획의 기본 블렌드 제외 항목",
+   "source": "https://www.ema.europa.eu/en/documents/herbal-report/final-assessment-report-salvia-officinalis-l-folium-and-salvia-officinalis-l-aetheroleum-revision-1_en.pdf"
   }
  },
  {
@@ -1733,6 +1852,11 @@
    "bitterness": 22,
    "astringency": 11,
    "body": 11
+  },
+  "caution": {
+   "note": "식용 잎 확인",
+   "remark": null,
+   "source": null
   }
  },
  {
@@ -1764,6 +1888,11 @@
    "bitterness": 33,
    "astringency": 11,
    "body": 22
+  },
+  "caution": {
+   "note": "스위트바질과 종 구분",
+   "remark": null,
+   "source": null
   }
  },
  {
@@ -1795,6 +1924,11 @@
    "bitterness": 11,
    "astringency": 11,
    "body": 11
+  },
+  "caution": {
+   "note": "잎 원료 확인",
+   "remark": null,
+   "source": null
   }
  },
  {
@@ -1826,6 +1960,11 @@
    "bitterness": 22,
    "astringency": 11,
    "body": 22
+  },
+  "caution": {
+   "note": "사용 부위 확인",
+   "remark": null,
+   "source": null
   }
  },
  {
@@ -1857,6 +1996,11 @@
    "bitterness": 11,
    "astringency": 0,
    "body": 22
+  },
+  "caution": {
+   "note": "식용 종 확인",
+   "remark": null,
+   "source": null
   }
  },
  {
@@ -1888,6 +2032,11 @@
    "bitterness": 33,
    "astringency": 11,
    "body": 11
+  },
+  "caution": {
+   "note": "사용 부위 확인",
+   "remark": null,
+   "source": null
   }
  },
  {
@@ -1919,6 +2068,11 @@
    "bitterness": 22,
    "astringency": 0,
    "body": 22
+  },
+  "caution": {
+   "note": "잎과 열매 구분",
+   "remark": null,
+   "source": null
   }
  },
  {
@@ -1950,6 +2104,11 @@
    "bitterness": 22,
    "astringency": 11,
    "body": 11
+  },
+  "caution": {
+   "note": "사용 부위 확인",
+   "remark": null,
+   "source": null
   }
  },
  {
@@ -1981,6 +2140,11 @@
    "bitterness": 22,
    "astringency": 11,
    "body": 22
+  },
+  "caution": {
+   "note": "종 확인",
+   "remark": null,
+   "source": null
   }
  },
  {
@@ -2012,6 +2176,11 @@
    "bitterness": 22,
    "astringency": 11,
    "body": 11
+  },
+  "caution": {
+   "note": "종 확인",
+   "remark": null,
+   "source": null
   }
  },
  {
@@ -2043,6 +2212,11 @@
    "bitterness": 44,
    "astringency": 22,
    "body": 22
+  },
+  "caution": {
+   "note": "식용 월계수 종 확인",
+   "remark": null,
+   "source": null
   }
  },
  {
@@ -2074,6 +2248,11 @@
    "bitterness": 11,
    "astringency": 44,
    "body": 22
+  },
+  "caution": {
+   "note": "국내 모과와 종 구분",
+   "remark": null,
+   "source": null
   }
  },
  {
@@ -2105,6 +2284,11 @@
    "bitterness": 0,
    "astringency": 0,
    "body": 44
+  },
+  "caution": {
+   "note": "씨 제거",
+   "remark": null,
+   "source": null
   }
  },
  {
@@ -2136,6 +2320,11 @@
    "bitterness": 0,
    "astringency": 0,
    "body": 22
+  },
+  "caution": {
+   "note": "씨 제거",
+   "remark": null,
+   "source": null
   }
  },
  {
@@ -2167,6 +2356,11 @@
    "bitterness": 0,
    "astringency": 0,
    "body": 33
+  },
+  "caution": {
+   "note": "씨 제거",
+   "remark": null,
+   "source": null
   }
  },
  {
@@ -2198,6 +2392,11 @@
    "bitterness": 0,
    "astringency": 11,
    "body": 33
+  },
+  "caution": {
+   "note": "씨 제거",
+   "remark": null,
+   "source": null
   }
  },
  {
@@ -2229,6 +2428,11 @@
    "bitterness": 0,
    "astringency": 11,
    "body": 22
+  },
+  "caution": {
+   "note": "씨 제거",
+   "remark": null,
+   "source": null
   }
  },
  {
@@ -2260,6 +2464,11 @@
    "bitterness": 0,
    "astringency": 22,
    "body": 22
+  },
+  "caution": {
+   "note": "사용 부위 확인",
+   "remark": null,
+   "source": null
   }
  },
  {
@@ -2291,6 +2500,11 @@
    "bitterness": 11,
    "astringency": 33,
    "body": 22
+  },
+  "caution": {
+   "note": "종 확인",
+   "remark": null,
+   "source": null
   }
  },
  {
@@ -2322,6 +2536,11 @@
    "bitterness": 33,
    "astringency": 78,
    "body": 44
+  },
+  "caution": {
+   "note": "종 확인",
+   "remark": null,
+   "source": null
   }
  },
  {
@@ -2353,6 +2572,11 @@
    "bitterness": 33,
    "astringency": 33,
    "body": 33
+  },
+  "caution": {
+   "note": "기본 블렌드 제외·사용량 검토",
+   "remark": "기존 기획의 기본 블렌드 제외 항목",
+   "source": "https://thie-online.eu/files/thie/docs/2023-06-22_PU_THIE%20Inventory%20List_2023_final.pdf"
   }
  },
  {
@@ -2384,6 +2608,11 @@
    "bitterness": 0,
    "astringency": 11,
    "body": 22
+  },
+  "caution": {
+   "note": "사용 부위 확인",
+   "remark": null,
+   "source": null
   }
  },
  {
@@ -2415,6 +2644,11 @@
    "bitterness": 33,
    "astringency": 11,
    "body": 22
+  },
+  "caution": {
+   "note": "식용 껍질 확인",
+   "remark": null,
+   "source": null
   }
  },
  {
@@ -2446,6 +2680,11 @@
    "bitterness": 22,
    "astringency": 11,
    "body": 11
+  },
+  "caution": {
+   "note": "종 확인",
+   "remark": null,
+   "source": null
   }
  },
  {
@@ -2477,6 +2716,11 @@
    "bitterness": 0,
    "astringency": 0,
    "body": 22
+  },
+  "caution": {
+   "note": "사용 부위 확인",
+   "remark": null,
+   "source": null
   }
  },
  {
@@ -2508,6 +2752,11 @@
    "bitterness": 0,
    "astringency": 0,
    "body": 22
+  },
+  "caution": {
+   "note": "껍질과 씨 제거",
+   "remark": null,
+   "source": null
   }
  },
  {
@@ -2539,6 +2788,11 @@
    "bitterness": 0,
    "astringency": 0,
    "body": 33
+  },
+  "caution": {
+   "note": "사용 부위 확인",
+   "remark": null,
+   "source": null
   }
  },
  {
@@ -2570,6 +2824,11 @@
    "bitterness": 56,
    "astringency": 11,
    "body": 33
+  },
+  "caution": {
+   "note": "사용 부위 확인",
+   "remark": null,
+   "source": null
   }
  },
  {
@@ -2601,6 +2860,11 @@
    "bitterness": 33,
    "astringency": 0,
    "body": 22
+  },
+  "caution": {
+   "note": "기본 블렌드 제외·사용량 검토",
+   "remark": "기존 기획의 기본 블렌드 제외 항목",
+   "source": "https://thie-online.eu/files/thie/docs/2023-06-22_PU_THIE%20Inventory%20List_2023_final.pdf"
   }
  },
  {
@@ -2632,6 +2896,11 @@
    "bitterness": 44,
    "astringency": 22,
    "body": 44
+  },
+  "caution": {
+   "note": "꽃봉오리 확인",
+   "remark": null,
+   "source": null
   }
  },
  {
@@ -2663,6 +2932,11 @@
    "bitterness": 33,
    "astringency": 11,
    "body": 22
+  },
+  "caution": {
+   "note": "열매 원료 확인",
+   "remark": null,
+   "source": null
   }
  },
  {
@@ -2694,6 +2968,11 @@
    "bitterness": 33,
    "astringency": 11,
    "body": 33
+  },
+  "caution": {
+   "note": "종 확인",
+   "remark": null,
+   "source": null
   }
  },
  {
@@ -2725,6 +3004,11 @@
    "bitterness": 11,
    "astringency": 0,
    "body": 22
+  },
+  "caution": {
+   "note": "기본 블렌드 제외·에스트라골 검토",
+   "remark": "기존 기획의 기본 블렌드 제외 항목",
+   "source": null
   }
  },
  {
@@ -2756,6 +3040,11 @@
    "bitterness": 11,
    "astringency": 0,
    "body": 22
+  },
+  "caution": {
+   "note": "팔각과 종 구분",
+   "remark": null,
+   "source": null
   }
  },
  {
@@ -2787,6 +3076,11 @@
    "bitterness": 22,
    "astringency": 11,
    "body": 33
+  },
+  "caution": {
+   "note": "식용 종·공급처 확인 필수",
+   "remark": null,
+   "source": "https://www.canada.ca/en/news/archive/2004/06/health-canada-advises-consumers-not-ingest-teas-health-products-containing-star-anise-unless-identified-chinese-star-anise.html"
   }
  },
  {
@@ -2818,6 +3112,11 @@
    "bitterness": 33,
    "astringency": 11,
    "body": 22
+  },
+  "caution": {
+   "note": "종 확인",
+   "remark": null,
+   "source": null
   }
  },
  {
@@ -2849,6 +3148,11 @@
    "bitterness": 33,
    "astringency": 11,
    "body": 33
+  },
+  "caution": {
+   "note": "기본 블렌드 제외·사용량 검토",
+   "remark": "기존 기획의 기본 블렌드 제외 항목",
+   "source": "https://thie-online.eu/files/thie/docs/2023-06-22_PU_THIE%20Inventory%20List_2023_final.pdf"
   }
  },
  {
@@ -2880,6 +3184,11 @@
    "bitterness": 22,
    "astringency": 11,
    "body": 11
+  },
+  "caution": {
+   "note": "초피나무와 종 구분",
+   "remark": null,
+   "source": null
   }
  },
  {
@@ -2911,6 +3220,11 @@
    "bitterness": 67,
    "astringency": 11,
    "body": 44
+  },
+  "caution": {
+   "note": "기본 블렌드 제외·사용량 검토",
+   "remark": "기존 기획의 기본 블렌드 제외 항목",
+   "source": "https://thie-online.eu/files/thie/docs/2023-06-22_PU_THIE%20Inventory%20List_2023_final.pdf"
   }
  },
  {
@@ -2942,6 +3256,11 @@
    "bitterness": 22,
    "astringency": 11,
    "body": 33
+  },
+  "caution": {
+   "note": "기본 블렌드 제외·사용량 검토",
+   "remark": "기존 기획의 기본 블렌드 제외 항목",
+   "source": "https://thie-online.eu/files/thie/docs/2023-06-22_PU_THIE%20Inventory%20List_2023_final.pdf"
   }
  },
  {
@@ -2973,6 +3292,11 @@
    "bitterness": 67,
    "astringency": 33,
    "body": 44
+  },
+  "caution": {
+   "note": "카페인 함유",
+   "remark": null,
+   "source": "https://www.efsa.europa.eu/en/topics/topic/caffeine"
   }
  },
  {
@@ -3004,6 +3328,11 @@
    "bitterness": 11,
    "astringency": 0,
    "body": 33
+  },
+  "caution": {
+   "note": "메밀 알레르기 주의",
+   "remark": null,
+   "source": null
   }
  },
  {
@@ -3035,6 +3364,11 @@
    "bitterness": 11,
    "astringency": 0,
    "body": 44
+  },
+  "caution": {
+   "note": "글루텐 교차접촉 확인",
+   "remark": null,
+   "source": null
   }
  },
  {
@@ -3066,6 +3400,11 @@
    "bitterness": 11,
    "astringency": 0,
    "body": 44
+  },
+  "caution": {
+   "note": "대두 알레르기 주의",
+   "remark": null,
+   "source": null
   }
  },
  {
@@ -3097,6 +3436,11 @@
    "bitterness": 67,
    "astringency": 22,
    "body": 56
+  },
+  "caution": {
+   "note": "카페인 함유",
+   "remark": null,
+   "source": "https://www.efsa.europa.eu/en/topics/topic/caffeine"
   }
  }
 ]

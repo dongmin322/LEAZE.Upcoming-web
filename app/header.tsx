@@ -56,9 +56,9 @@ export default function Header() {
             <Icon name={panel === "search" ? "close" : "search"} size={21} />
           </button>
           <Link
-            href={routes.library}
+            href={routes.member}
             onClick={() => setPanel(null)}
-            aria-label="서재"
+            aria-label="회원 정보"
             className="icon-button profile-link"
           >
             <Icon name="profile" size={23} />

@@ -55,20 +55,20 @@ export default function CommunityFeed() {
             />
             <Icon name="search" size={16} />
           </label>
-          <button type="button" className="cm-write">
+          <Link href={routes.communityWrite} className="cm-write">
             <Icon name="pen" size={16} />
             글쓰기
-          </button>
+          </Link>
         </div>
       </div>
 
       <div className="cm-grid-main">
-        <a className="cm-notice" href="#notice">
+        <Link className="cm-notice" href={routes.communityRules}>
           <Icon name="leaf" size={18} />
           <b>공지</b>
           <span>처음 오셨나요? 함께 지키는 약속</span>
           <Icon name="chevron" size={14} />
-        </a>
+        </Link>
 
         <div className="cm-feed" aria-live="polite">
           {showFeatured && (

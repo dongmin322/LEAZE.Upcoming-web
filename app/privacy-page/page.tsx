@@ -1,0 +1,60 @@
+import type { Metadata } from "next";
+import DocPage, { DocSection, DraftNotice } from "../doc-page";
+import { brand } from "../ui";
+
+export const metadata: Metadata = { title: "개인정보처리방침" };
+
+// Written to match what the static site actually does today: no accounts, no server,
+// notes in localStorage, fonts from Google Fonts. Update it when that changes.
+const sections: [string, string[]][] = [
+  [
+    "1. 수집하는 정보",
+    [
+      `${brand}는 현재 회원 가입을 받지 않으며, 이름·이메일 등 개인을 알아볼 수 있는 정보를 서버로 수집하지 않습니다.`,
+      "문의하기와 글쓰기 양식은 아직 접수 기능이 없어, 입력한 내용은 어디에도 전송되거나 저장되지 않습니다.",
+    ],
+  ],
+  [
+    "2. 브라우저에 저장되는 정보",
+    [
+      "서재에 저장한 레시피, 원물 비율, 표지 사진은 이용자의 브라우저 저장 공간(localStorage)에만 보관됩니다.",
+      "이 정보는 서비스 운영자도 볼 수 없으며, 브라우저 설정에서 사이트 데이터를 지우면 바로 삭제됩니다.",
+    ],
+  ],
+  [
+    "3. 외부 서비스",
+    [
+      "글꼴은 Google Fonts에서 불러옵니다. 이 과정에서 접속 IP 주소 등 기본 접속 정보가 Google에 전달될 수 있습니다.",
+      "사이트는 GitHub Pages로 제공되며, GitHub가 서비스 운영을 위해 접속 기록을 처리할 수 있습니다.",
+    ],
+  ],
+  [
+    "4. 이용자의 권리",
+    ["브라우저에 저장된 정보는 이용자가 언제든 직접 확인하고 삭제할 수 있습니다."],
+  ],
+  [
+    "5. 방침의 변경",
+    ["회원 기능이나 문의 접수처럼 정보를 수집하는 기능이 생기면, 시행 전에 이 방침을 고치고 공지사항으로 알려드립니다."],
+  ],
+];
+
+export default function PrivacyPage() {
+  return (
+    <DocPage
+      eyebrow="Privacy policy"
+      title="개인정보처리방침"
+      description="어떤 정보가 어디에 저장되는지 투명하게 알려드려요."
+    >
+      <DraftNotice updated="2026.12.11" />
+      {sections.map(([title, items], index) => (
+        <DocSection key={title} id={`privacy-${index + 1}`} title={title}>
+          <ul className="doc-clauses">
+            {items.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </DocSection>
+      ))}
+    </DocPage>
+  );
+}

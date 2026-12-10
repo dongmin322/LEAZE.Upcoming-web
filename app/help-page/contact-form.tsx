@@ -42,7 +42,7 @@ export default function ContactForm() {
         <p role="status">
           {sent
             ? "문의 접수 기능을 준비하고 있어요. 그동안은 커뮤니티 ‘질문’ 게시판을 이용해 주세요."
-            : "입력하신 이메일로 답변을 보내드려요."}
+            : "문의 접수 기능을 준비하고 있어요. 입력한 내용은 전송되지 않아요."}
         </p>
         <button type="submit" className="cm-button">
           <Icon name="pen" size={15} />

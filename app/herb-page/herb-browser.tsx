@@ -120,6 +120,22 @@ export default function HerbBrowser() {
             {selected.scientific}
           </p>
 
+          {selected.caution && (
+            <div className="hb-caution" role="note" aria-label="주의 및 구분 사항">
+              <Icon name="drop" size={14} />
+              <div>
+                <b>{selected.caution.note}</b>
+                {selected.caution.remark && <p>{selected.caution.remark}</p>}
+                {selected.caution.source && (
+                  <a href={selected.caution.source} target="_blank" rel="noopener noreferrer">
+                    참고 자료
+                    <span className="sr-only"> (새 창)</span>
+                  </a>
+                )}
+              </div>
+            </div>
+          )}
+
           <dl className="hb-facts">
             {(
               [

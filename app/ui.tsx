@@ -9,7 +9,13 @@ export const routes = {
   herb: "/herb-page",
   community: "/community-page",
   library: "/library-page",
+  member: "/member-page",
   help: "/help-page",
+  about: "/about-page",
+  terms: "/terms-page",
+  privacy: "/privacy-page",
+  communityWrite: "/community-page/write",
+  communityRules: "/community-page/rules",
 };
 
 // Help center sections. Reached only from the footer (not the GNB): the footer opens each

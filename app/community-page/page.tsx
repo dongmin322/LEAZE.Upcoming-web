@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Icon, ImagePlaceholder, PageHero } from "../ui";
+import Link from "next/link";
+import { Icon, ImagePlaceholder, PageHero, routes } from "../ui";
 import CommunityFeed from "./community-feed";
 import { SideTitle } from "./parts";
 
@@ -51,10 +52,10 @@ export default function CommunityPage() {
               <br />
               사진과 이야기로 나눠주세요.
             </p>
-            <button type="button" className="cm-button">
+            <Link href={routes.communityWrite} className="cm-button">
               참여하기
               <Icon name="arrow" size={15} />
-            </button>
+            </Link>
           </section>
 
           <section className="cm-side-card" aria-labelledby="talk-title">
@@ -102,9 +103,9 @@ export default function CommunityPage() {
         <div className="cm-cta-art cm-cta-art-end" aria-hidden="true" />
         <h2 id="community-cta-title">오늘의 작은 발견을 들려주세요</h2>
         <p>식물과 함께하는 당신의 이야기가, 누군가에게는 새로운 영감이 됩니다.</p>
-        <button type="button" className="cm-button">
+        <Link href={routes.communityWrite} className="cm-button">
           <Icon name="pen" size={15} />첫 이야기 쓰기
-        </button>
+        </Link>
       </section>
     </main>
   );
