@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import "./globals.css";
 import Header from "./header";
-import { brand, navItems, routes, Wordmark } from "./ui";
+import { brand, helpItems, navItems, routes, Wordmark } from "./ui";
 
 export const metadata: Metadata = {
   title: { default: brand, template: `%s · ${brand}` },
@@ -48,10 +48,11 @@ function Footer() {
           </nav>
           <div>
             <h2>도움말</h2>
-            <p>공지사항</p>
-            <p>자주 묻는 질문</p>
-            <p>이용 가이드</p>
-            <p>문의하기</p>
+            {helpItems.map(([label, id]) => (
+              <Link key={id} href={`${routes.help}#${id}`}>
+                {label}
+              </Link>
+            ))}
           </div>
           <div>
             <h2>회사 소개</h2>

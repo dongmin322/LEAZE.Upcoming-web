@@ -1964,3 +1964,211 @@
     }
   }
 }
+
+/* Help page (/help-page) */
+@layer components {
+  .hp-main {
+    display: grid;
+    gap: 16px;
+  }
+  .hp-section {
+    padding: 20px 22px 22px;
+    border: 1px solid var(--rule);
+    border-radius: 5px;
+    background: #ffffff2e;
+    scroll-margin-top: 16px;
+  }
+  .hp-head {
+    margin-bottom: 12px;
+  }
+  .hp-head h2 {
+    margin-top: 4px;
+    font: 500 22px / 1.4 var(--font-serif);
+    letter-spacing: -0.04em;
+  }
+  .hp-list {
+    border-top: 1px solid var(--rule);
+  }
+  .hp-list li {
+    border-bottom: 1px solid var(--rule);
+  }
+  .hp-list summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 4px;
+    font-size: 13px;
+    list-style: none;
+    cursor: pointer;
+  }
+  .hp-list summary::-webkit-details-marker {
+    display: none;
+  }
+  .hp-list summary::after {
+    content: "";
+    flex: none;
+    width: 7px;
+    height: 7px;
+    margin: 0 4px 3px 4px;
+    border-right: 1.5px solid #8e857b;
+    border-bottom: 1.5px solid #8e857b;
+    transform: rotate(45deg);
+    transition: transform 140ms ease;
+  }
+  .hp-list details[open] summary::after {
+    margin-bottom: -3px;
+    transform: rotate(-135deg);
+  }
+  .hp-list summary:hover b {
+    color: var(--leaf);
+  }
+  .hp-list b {
+    flex: 1;
+    min-width: 0;
+    font-weight: 500;
+    word-break: keep-all;
+  }
+  .hp-list time {
+    color: #8e857b;
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+  }
+  .hp-list details p {
+    margin: 0 4px 14px;
+    padding: 12px 14px;
+    border-radius: 4px;
+    background: #f4eee3;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+    word-break: keep-all;
+  }
+  .hp-tag {
+    flex: none;
+    padding: 2px 8px;
+    border-radius: 3px;
+    background: #f1eee6;
+    color: #7c756d;
+    font-size: 11px;
+  }
+  .hp-q {
+    flex: none;
+    color: #718044;
+    font: 700 17px / 1 var(--display-latin);
+  }
+  .hp-guide {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 12px;
+  }
+  .hp-guide li {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0 0 16px;
+    overflow: hidden;
+    border: 1px solid #dfd5c4;
+    border-radius: 5px;
+    background: #f9f3e8;
+  }
+  .hp-guide .hp-guide-image {
+    height: 110px;
+    margin-bottom: 12px;
+  }
+  .hp-guide li > :not(.hp-guide-image) {
+    margin-inline: 14px;
+  }
+  .hp-guide h3 {
+    margin-top: 8px;
+    font: 600 15px / 1.45 var(--font-serif);
+    letter-spacing: -0.03em;
+    word-break: keep-all;
+  }
+  .hp-guide p {
+    flex: 1;
+    margin-block: 4px 12px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+    word-break: keep-all;
+  }
+  .hp-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .hp-form label {
+    display: grid;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .hp-form :is(input, select, textarea) {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid #ddd5c6;
+    border-radius: 4px;
+    background: #fffdf8;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 400;
+  }
+  .hp-form :is(input, select, textarea):focus {
+    border-color: #aca087;
+    outline: 0;
+  }
+  .hp-form textarea {
+    resize: vertical;
+  }
+  .hp-form-wide {
+    grid-column: 1 / -1;
+  }
+  .hp-form-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .hp-form-foot p {
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .hp-form-foot .cm-button {
+    height: 40px;
+    padding-inline: 20px;
+  }
+  .hp-side {
+    position: sticky;
+    top: 16px;
+    align-self: start;
+  }
+  .hp-nav a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 2px;
+    border-bottom: 1px dashed var(--rule);
+    font-size: 13px;
+  }
+  .hp-nav a:hover {
+    color: var(--leaf);
+  }
+  .hp-side .cm-challenge .cm-button {
+    width: 100%;
+  }
+
+  @media (max-width: 900px) {
+    .hp-side {
+      position: static;
+    }
+  }
+  @media (max-width: 560px) {
+    .hp-form {
+      grid-template-columns: 1fr;
+    }
+    .hp-section {
+      padding: 16px 14px 18px;
+    }
+  }
+}

@@ -9,7 +9,16 @@ export const routes = {
   herb: "/herb-page",
   community: "/community-page",
   library: "/library-page",
+  help: "/help-page",
 };
+
+// Sections of the help page; the footer links to each one by its anchor.
+export const helpItems = [
+  ["공지사항", "notice"],
+  ["자주 묻는 질문", "faq"],
+  ["이용 가이드", "guide"],
+  ["문의하기", "contact"],
+] as const;
 
 export const navItems = [
   ["레시피", routes.recipe],
