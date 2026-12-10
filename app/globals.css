@@ -1942,6 +1942,15 @@
   @media (max-width: 900px) {
     .hb-detail {
       position: static;
+      display: block;
+      scroll-margin-top: 12px;
+    }
+  }
+  @media (max-width: 560px) {
+    /* The filters scroll sideways here; keep their wrapper from growing past the screen. */
+    .hb-tools {
+      width: 100%;
+      min-width: 0;
     }
   }
 }

@@ -72,6 +72,11 @@ export default function HerbBrowser() {
             <Link
               href={`${routes.herb}?plant=${plant.id}`}
               scroll={false}
+              // On narrow screens the detail panel sits below the grid, so bring it into view.
+              onClick={() => {
+                if (matchMedia("(max-width: 900px)").matches)
+                  document.getElementById("plant-detail")?.scrollIntoView({ behavior: "smooth" });
+              }}
               aria-current={plant.id === selected.id ? "true" : undefined}
               aria-label={`${plant.name} 상세 보기`}
             >
@@ -97,6 +102,7 @@ export default function HerbBrowser() {
       </ul>
 
       <aside
+        id="plant-detail"
         className="cm-sidebar hb-detail"
         aria-labelledby="plant-detail-title"
       >
