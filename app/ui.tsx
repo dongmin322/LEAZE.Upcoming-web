@@ -12,6 +12,7 @@ export const routes = {
   member: "/member-page",
   help: "/help-page",
   about: "/about-page",
+  brand: "/brand-page",
   terms: "/terms-page",
   privacy: "/privacy-page",
   communityWrite: "/community-page/write",

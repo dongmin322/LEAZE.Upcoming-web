@@ -579,7 +579,7 @@
   }
   .footer-main {
     display: grid;
-    grid-template-columns: 1.55fr repeat(3, minmax(0, 1fr));
+    grid-template-columns: 1.55fr repeat(2, minmax(0, 1fr));
     gap: clamp(16px, 4vw, 52px);
   }
   .footer-main .wordmark {
@@ -755,7 +755,7 @@
     aspect-ratio: 1 / 1;
   }
   .footer-main {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 12px;
   }
   .footer-brand {
@@ -2680,5 +2680,66 @@
     .mb-edit {
       margin-left: 0;
     }
+  }
+}
+
+/* Brand page (/brand-page) */
+@layer components {
+  .doc-split .doc-stats {
+    grid-template-columns: 1fr;
+    align-content: start;
+  }
+  .doc-stats dd {
+    word-break: keep-all;
+  }
+  .br-swatches {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .br-swatches li {
+    overflow: hidden;
+    border: 1px solid #dfd5c4;
+    border-radius: 5px;
+    background: #f9f3e8;
+    font-size: 12px;
+  }
+  .br-swatches i {
+    display: block;
+    height: 72px;
+  }
+  .br-swatches b,
+  .br-swatches span {
+    display: block;
+    margin: 8px 12px 0;
+  }
+  .br-swatches span {
+    margin-block: 2px 10px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .br-type {
+    display: grid;
+    gap: 10px;
+  }
+  .br-type li {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--rule);
+  }
+  .br-type li:last-child {
+    border-bottom: 0;
+  }
+  .br-type span {
+    flex: none;
+    width: 150px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .br-type p {
+    font-size: 24px;
+    line-height: 1.3;
   }
 }
