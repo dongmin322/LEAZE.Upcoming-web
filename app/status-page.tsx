@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Icon, navItems } from "./ui";
 
-// Shared body for the 404 page and for menu pages whose screens are not built yet.
+// Body of the 404 page.
 export default function StatusPage({
   eyebrow,
   title,
@@ -36,10 +36,3 @@ export default function StatusPage({
   );
 }
 
-export function ComingSoon({ name }: { name: string }) {
-  return (
-    <StatusPage eyebrow="Coming soon" title={`${name} 페이지를 준비하고 있어요`}>
-      화면을 만드는 중이에요. 준비가 끝나면 이곳에서 바로 만나보실 수 있어요.
-    </StatusPage>
-  );
-}
