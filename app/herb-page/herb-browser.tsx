@@ -5,9 +5,8 @@ import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { categories, filterPlants, plants, type Category } from "../catalog";
 import { SideTitle } from "../community-page/parts";
-import { plants as blendPlants } from "../recipe-page/blend-data";
 import { aromaMetrics, tasteMetrics } from "../recipe-page/blending";
-import { Icon, ImagePlaceholder, routes } from "../ui";
+import { Icon, PlantImage, routes } from "../ui";
 
 export default function HerbBrowser() {
   const [category, setCategory] = useState<Category>("전체");
@@ -15,14 +14,13 @@ export default function HerbBrowser() {
   const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const visible = filterPlants(category).filter((plant) => {
     const text =
-      `${plant.name} ${plant.english} ${plant.tags.join(" ")} ${plant.notes.join(" ")}`.toLowerCase();
+      `${plant.name} ${plant.english} ${plant.scientific} ${plant.category} ${plant.taste} ${plant.aroma} ${plant.notes.join(" ")}`.toLowerCase();
     return terms.every((term) => text.includes(term));
   });
   // Links from the home page and the header search land here as ?plant=<id>.
   const requested = useSearchParams().get("plant");
   const selected =
     plants.find((plant) => plant.id === requested) ?? visible[0] ?? plants[0];
-  const profile = blendPlants.find((plant) => plant.id === selected.id);
 
   return (
     <div className="shell cm-content hb-content" id="plants">
@@ -79,7 +77,7 @@ export default function HerbBrowser() {
               aria-label={`${plant.name} 상세 보기`}
             >
               <div className="plant-media">
-                <ImagePlaceholder label="식물 이미지" />
+                <PlantImage id={plant.id} name={plant.name} />
                 <span className="plant-plus">
                   <Icon name="plus" size={13} />
                 </span>
@@ -106,71 +104,63 @@ export default function HerbBrowser() {
       >
         <section className="cm-side-card">
           <SideTitle id="plant-detail-title">식물 이야기</SideTitle>
-          <ImagePlaceholder
-            label="식물 상세 이미지"
-            className="hb-detail-photo"
-          />
+          <div className="hb-detail-photo">
+            {/* key: show the new picture at once instead of the old one until it loads. */}
+            <PlantImage key={selected.id} id={selected.id} name={selected.name} />
+          </div>
           <ul className="cm-tags hb-tags">
-            {selected.tags.map((tag) => (
-              <li key={tag}>{tag}</li>
-            ))}
+            <li>{selected.category}</li>
+            <li>사용 부위 · {selected.part}</li>
           </ul>
           <h3 className="hb-name">{selected.name}</h3>
           <p className="plant-english" lang="en">
             {selected.english}
           </p>
+          <p className="hb-scientific" lang="la">
+            {selected.scientific}
+          </p>
 
-          {profile ? (
-            <>
-              <dl className="hb-facts">
-                {(
-                  [
-                    ["맛", profile.taste],
-                    ["향", profile.aroma],
-                    ["느낌", profile.nuance],
-                    ["질감", profile.texture],
-                    ["여운", profile.finish],
-                  ] as const
-                ).map(([label, value]) => (
-                  <div key={label}>
-                    <dt>{label}</dt>
-                    <dd>{value}</dd>
-                  </div>
-                ))}
-                <div>
-                  <dt>수색</dt>
-                  <dd>
-                    <span
-                      className="hb-swatch"
-                      style={{ background: profile.color }}
-                      aria-hidden="true"
-                    />
-                    {profile.colorName}
-                  </dd>
-                </div>
-              </dl>
-              <Meters
-                title="향의 결"
-                rows={aromaMetrics.map(({ key, label }) => [
-                  label,
-                  profile.aromaStrengths[key],
-                ])}
-              />
-              <Meters
-                title="맛의 균형"
-                rows={tasteMetrics.map(({ key, label }) => [
-                  label,
-                  profile.tasteStrengths[key],
-                ])}
-              />
-            </>
-          ) : (
-            <p className="hb-pending">
-              {selected.notes.join(" · ")}
-              <br />
-              자세한 향과 맛 정보를 준비하고 있어요.
-            </p>
-          )}
+          <dl className="hb-facts">
+            {(
+              [
+                ["맛", selected.taste],
+                ["향", selected.aroma],
+                ["느낌", selected.nuance],
+                ["질감", selected.texture],
+                ["여운", selected.finish],
+              ] as const
+            ).map(([label, value]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+            <div>
+              <dt>수색</dt>
+              <dd>
+                <span
+                  className="hb-swatch"
+                  style={{ background: selected.color }}
+                  aria-hidden="true"
+                />
+                {selected.colorName}
+              </dd>
+            </div>
+          </dl>
+          <Meters
+            title="향의 결"
+            rows={aromaMetrics.map(({ key, label }) => [
+              label,
+              selected.aromaStrengths[key],
+            ])}
+          />
+          <Meters
+            title="맛의 균형"
+            rows={tasteMetrics.map(({ key, label }) => [
+              label,
+              selected.tasteStrengths[key],
+            ])}
+          />
 
           <Link href={routes.recipe} className="cm-button hb-recipe">
             이 식물로 레시피 만들기

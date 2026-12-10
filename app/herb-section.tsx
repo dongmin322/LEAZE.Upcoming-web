@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { categories, filterPlants, type Category } from "./catalog";
-import { Icon, ImagePlaceholder, routes, SectionIntro, TextLink } from "./ui";
+import { Icon, PlantImage, routes, SectionIntro, TextLink } from "./ui";
 
 export default function HerbSection() {
   const [category, setCategory] = useState<Category>("전체");
@@ -48,7 +48,7 @@ export default function HerbSection() {
               <li key={plant.id} className="plant-card">
                 <Link href={`${routes.herb}?plant=${plant.id}`} aria-label={`${plant.name} 상세 보기`}>
                   <div className="plant-media">
-                    <ImagePlaceholder label="식물 이미지" />
+                    <PlantImage id={plant.id} name={plant.name} />
                     <span className="plant-plus">
                       <Icon name="plus" size={13} />
                     </span>

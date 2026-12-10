@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Icon, ImagePlaceholder, routes } from "../ui";
+import { Icon, PageHero, routes } from "../ui";
 import LibraryShelf from "./library-shelf";
 
 export const metadata: Metadata = { title: "서재", robots: { index: false } };
@@ -8,22 +8,21 @@ export const metadata: Metadata = { title: "서재", robots: { index: false } };
 export default function LibraryPage() {
   return (
     <main className="cm-page">
-      <section className="cm-hero" aria-labelledby="library-hero-title">
-        <div className="shell cm-hero-inner">
-          <div className="cm-hero-copy">
-            <p className="eyebrow" lang="en">
-              Our shared library
-            </p>
-            <h1 id="library-hero-title">
-              함께 채워가는
-              <br />
-              레시피 서재
-            </h1>
-            <p>내가 저장한 블렌딩과 이웃의 레시피를 한 곳에서 만나보세요.</p>
-          </div>
-          <ImagePlaceholder label="히어로 이미지" className="cm-hero-image" />
-        </div>
-      </section>
+      <PageHero
+        id="library-hero-title"
+        tone="library"
+        eyebrow="Our shared library"
+        script="Collected with care"
+        title={
+          <>
+            함께 채워가는
+            <br />
+            레시피 서재
+          </>
+        }
+      >
+        내가 저장한 블렌딩과 이웃의 레시피를 한 곳에서 만나보세요.
+      </PageHero>
 
       <LibraryShelf />
 

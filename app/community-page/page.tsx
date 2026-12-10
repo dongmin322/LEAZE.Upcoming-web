@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Icon, ImagePlaceholder } from "../ui";
+import { Icon, ImagePlaceholder, PageHero } from "../ui";
 import CommunityFeed from "./community-feed";
 import { SideTitle } from "./parts";
 
@@ -20,22 +20,21 @@ const neighbors = [
 export default function CommunityPage() {
   return (
     <main className="cm-page">
-      <section className="cm-hero" aria-labelledby="community-hero-title">
-        <div className="shell cm-hero-inner">
-          <div className="cm-hero-copy">
-            <p className="eyebrow" lang="en">
-              Our green corner
-            </p>
-            <h1 id="community-hero-title">
-              식물 곁에서
-              <br />
-              나누는 이야기
-            </h1>
-            <p>작은 발견과 궁금한 순간을 함께 나눠요.</p>
-          </div>
-          <ImagePlaceholder label="히어로 이미지" className="cm-hero-image" />
-        </div>
-      </section>
+      <PageHero
+        id="community-hero-title"
+        tone="community"
+        eyebrow="Our green corner"
+        script="Share your green days"
+        title={
+          <>
+            식물 곁에서
+            <br />
+            나누는 이야기
+          </>
+        }
+      >
+        작은 발견과 궁금한 순간을 함께 나눠요.
+      </PageHero>
 
       <div className="shell cm-content" id="stories">
         <CommunityFeed />

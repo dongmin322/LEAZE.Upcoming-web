@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { Icon, ImagePlaceholder } from "../ui";
+import { Icon, ImagePlaceholder, PageHero } from "../ui";
 import {
   blendColor,
   blendKey,
@@ -285,44 +285,21 @@ export default function BlendStudio({
 
   return (
     <main className="bg-paper text-ink">
-      <section
-        aria-labelledby="recipe-hero-title"
-        className="relative isolate flex min-h-[440px] items-center overflow-hidden bg-[#262217] text-cream sm:min-h-[466px] xl:min-h-[505px]"
+      <PageHero
+        id="recipe-hero-title"
+        tone="recipe"
+        eyebrow="Blend studio"
+        script="Find your own ratio"
+        title={
+          <>
+            나만의 비율로
+            <br />
+            블렌딩하는 시간
+          </>
+        }
       >
-        <div className="rc-hero-shade absolute inset-0 -z-10" />
-        <div className="mx-auto grid w-full max-w-[1440px] items-center gap-8 px-[6%] py-10 md:grid-cols-[.9fr_1.1fr]">
-          <div>
-            <p className="mb-3 text-[10px] font-medium tracking-[.33em] text-[#efdfc5]" lang="en">
-              PLANTS FOR A CALM DAY
-            </p>
-            <p className="font-script text-[40px] leading-[1.12] text-[#e9cda4] sm:text-[47px]" lang="en">
-              Blend your own story
-            </p>
-            <h1
-              id="recipe-hero-title"
-              className="mt-3 font-serif text-[clamp(33px,4vw,58px)] leading-[1.29] font-medium tracking-[-.06em] text-[#fff8ec]"
-            >
-              식물이 건네는 향으로
-              <br />
-              당신만의 레시피를
-            </h1>
-            <p className="mt-5 text-[13px] leading-[1.85] text-[#f3eadb]/90 sm:text-[14px]">
-              꽃과 허브가 만들어내는 다채로운 향과 맛,
-              <br />
-              오늘의 기분에 어울리는 블렌딩 티를 만들어보세요.
-            </p>
-            <a
-              href="#plants"
-              className="mt-7 inline-flex min-h-11 items-center gap-6 rounded-[4px] bg-[#f4ead9] px-6 py-3 text-[13px] font-medium text-ink transition-colors hover:bg-white"
-            >
-              레시피 만들기 <Icon name="arrow" size={16} />
-            </a>
-          </div>
-          <div className="hidden aspect-[1.65] overflow-hidden rounded-md border border-dashed border-[#d4bd98]/50 md:block">
-            <ImagePlaceholder label="히어로 이미지" className="bg-[#f3e8d5]/8 text-[#d6cab2]" />
-          </div>
-        </div>
-      </section>
+        식물을 고르고 비율을 조절해 오늘의 한 잔을 완성해 보세요.
+      </PageHero>
 
       <section
         id="plants"

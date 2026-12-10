@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { Icon, ImagePlaceholder, routes } from "../ui";
+import { Icon, PageHero, routes } from "../ui";
 import HerbBrowser from "./herb-browser";
 
 export const metadata: Metadata = { title: "식물 도감" };
@@ -9,22 +9,21 @@ export const metadata: Metadata = { title: "식물 도감" };
 export default function HerbPage() {
   return (
     <main className="cm-page">
-      <section className="cm-hero" aria-labelledby="herb-hero-title">
-        <div className="shell cm-hero-inner">
-          <div className="cm-hero-copy">
-            <p className="eyebrow" lang="en">
-              Plant encyclopedia
-            </p>
-            <h1 id="herb-hero-title">
-              향과 맛으로
-              <br />
-              만나는 식물들
-            </h1>
-            <p>꽃과 허브, 열매와 뿌리가 지닌 이야기를 살펴보세요.</p>
-          </div>
-          <ImagePlaceholder label="히어로 이미지" className="cm-hero-image" />
-        </div>
-      </section>
+      <PageHero
+        id="herb-hero-title"
+        tone="herb"
+        eyebrow="Plant encyclopedia"
+        script="Know every leaf"
+        title={
+          <>
+            향과 맛으로
+            <br />
+            만나는 식물들
+          </>
+        }
+      >
+        꽃과 허브, 열매와 뿌리가 지닌 이야기를 살펴보세요.
+      </PageHero>
 
       {/* useSearchParams (?plant=) needs a Suspense boundary in a static export. */}
       <Suspense>

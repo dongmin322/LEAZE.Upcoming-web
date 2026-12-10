@@ -102,14 +102,17 @@ const plantScope: SearchScope = {
   search: (terms) =>
     plants
       .filter((plant) =>
-        matchAll(`${plant.name} ${plant.english} ${plant.tags.join(" ")} ${plant.notes.join(" ")}`, terms),
+        matchAll(
+          `${plant.name} ${plant.english} ${plant.scientific} ${plant.category} ${plant.taste} ${plant.aroma} ${plant.notes.join(" ")}`,
+          terms,
+        ),
       )
       .slice(0, maxResults)
       .map((plant) => ({
         key: plant.id,
         href: `${routes.herb}?plant=${plant.id}`,
         title: `${plant.name} · ${plant.english}`,
-        detail: `${plant.tags.join(", ")} · ${plant.notes.join(" · ")}`,
+        detail: `${plant.category} · ${plant.taste} · ${plant.aroma}`,
       })),
 };
 

@@ -1361,11 +1361,6 @@
 
 /* Recipe page (/recipe-page) */
 @layer components {
-  .rc-hero-shade {
-    background:
-      radial-gradient(circle at 75% 35%, #7b684a20, transparent 35%),
-      linear-gradient(90deg, #18170d70, transparent 64%);
-  }
   .rc-paper {
     --paper-color: var(--color-paper);
     background-color: var(--paper-color);
@@ -2250,4 +2245,80 @@
   .hp-head-link:hover svg {
     transform: translateX(3px);
   }
+}
+
+/* GNB page heroes (PageHero in ui.tsx): the home hero, shorter. Unlayered, like the
+   home hero's own breakpoint rules, so it can override them. */
+.hero-sub .hero-inner {
+  min-height: 400px;
+  padding-block: 44px;
+}
+.hero-sub .hero-image {
+  min-height: 280px;
+  max-height: 310px;
+}
+@media (max-width: 800px) {
+  .hero-sub .hero-inner {
+    min-height: 0;
+  }
+  .hero-sub .hero-image {
+    min-height: 140px;
+  }
+}
+
+/* GNB page hero colors. Each page's brand color (--hero-color) is deepened like the home hero's
+   olive (68% toward #17150f) for the background, glows softly at the top right, and colors the
+   script line. Text stays the home hero's cream (≥5:1 on every background). */
+.hero-sub {
+  --hero-bg: color-mix(in srgb, var(--hero-color), #17150f 68%);
+  background:
+    radial-gradient(ellipse at 82% 18%, color-mix(in srgb, var(--hero-color) 22%, transparent), transparent 60%),
+    var(--hero-bg);
+}
+.hero-sub .hero-script {
+  color: var(--hero-color);
+}
+.hero-sub .hero-copy .eyebrow {
+  color: #e4ddcf;
+}
+.hero-sub .hero-image {
+  border-color: color-mix(in srgb, var(--hero-color) 40%, transparent);
+  background: color-mix(in srgb, var(--hero-bg), #ffffff 7%);
+  color: color-mix(in srgb, var(--hero-color) 55%, #f4ecdc);
+}
+.hero-sub[data-tone="recipe"] {
+  --hero-color: #708a58;
+}
+.hero-sub[data-tone="herb"] {
+  --hero-color: #ffb823;
+}
+.hero-sub[data-tone="community"] {
+  --hero-color: #af8f6f;
+}
+.hero-sub[data-tone="library"] {
+  --hero-color: #f2dcbb;
+}
+
+/* Botanical illustrations (public/botanicals, 3:4 on a cream ground). */
+.plant-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #f3e8d8;
+}
+.plant-media .plant-photo {
+  position: absolute;
+  inset: 0;
+}
+.hb-detail .hb-detail-photo {
+  height: auto;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #f3e8d8;
+}
+.hb-scientific {
+  color: var(--muted);
+  font: italic 500 14px / 1.4 var(--display-latin);
 }

@@ -102,6 +102,25 @@ export function ImagePlaceholder({ label, className = "" }: { label: string; cla
   );
 }
 
+// Path to a file in public/, with the GitHub Pages base path in front.
+export const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH}${path}`;
+
+export function PlantImage({ id, name, className = "" }: { id: string; name: string; className?: string }) {
+  return (
+    // Static export: next/image would not optimise these anyway (images.unoptimized).
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      className={`plant-photo ${className}`}
+      src={asset(`/botanicals/${id}.jpg`)}
+      alt={`${name} 세밀화`}
+      width={480}
+      height={640}
+      loading="lazy"
+      decoding="async"
+    />
+  );
+}
+
 export function TextLink({ href, children }: { href: string; children: ReactNode }) {
   return (
     <Link href={href} className="text-link">
@@ -138,5 +157,41 @@ export function SectionIntro({
         <Icon name="arrow" size={17} />
       </Link>
     </div>
+  );
+}
+
+// Hero for the GNB pages, matching the home page hero (.hero in globals.css) at a shorter height.
+// `tone` picks the page's background color (.hero-sub[data-tone] in globals.css).
+export function PageHero({
+  id,
+  tone,
+  eyebrow,
+  script,
+  title,
+  children,
+}: {
+  id: string;
+  tone: "recipe" | "herb" | "community" | "library";
+  eyebrow: string;
+  script: string;
+  title: ReactNode;
+  children: ReactNode;
+}) {
+  return (
+    <section className="hero hero-sub" data-tone={tone} aria-labelledby={id}>
+      <div className="shell hero-inner">
+        <div className="hero-copy">
+          <p className="eyebrow" lang="en">
+            {eyebrow}
+          </p>
+          <p className="hero-script" lang="en">
+            {script}
+          </p>
+          <h1 id={id}>{title}</h1>
+          <p className="hero-description">{children}</p>
+        </div>
+        <ImagePlaceholder label="히어로 이미지" className="hero-image" />
+      </div>
+    </section>
   );
 }
