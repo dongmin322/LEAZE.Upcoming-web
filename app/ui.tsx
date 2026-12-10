@@ -12,7 +12,8 @@ export const routes = {
   help: "/help-page",
 };
 
-// Sections of the help page; the footer links to each one by its anchor.
+// Help center sections. Reached only from the footer (not the GNB): the footer opens each
+// section on the help page, and its title opens the full screen at ${routes.help}/<slug>.
 export const helpItems = [
   ["공지사항", "notice"],
   ["자주 묻는 질문", "faq"],

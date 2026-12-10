@@ -1969,6 +1969,7 @@
 @layer components {
   .hp-main {
     display: grid;
+    align-content: start;
     gap: 16px;
   }
   .hp-section {
@@ -2170,5 +2171,83 @@
     .hp-section {
       padding: 16px 14px 18px;
     }
+  }
+}
+
+/* Help hub and detail screens */
+@layer components {
+  .hp-hero-title {
+    margin-top: 12px;
+    font: 500 clamp(32px, 3.3vw, 46px) / 1.25 var(--font-serif);
+    letter-spacing: -0.06em;
+    word-break: keep-all;
+  }
+  .hp-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .hp-head h1 {
+    margin-top: 4px;
+    font: 500 26px / 1.4 var(--font-serif);
+    letter-spacing: -0.04em;
+  }
+  .hp-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .hp-steps {
+    display: grid;
+    gap: 10px;
+  }
+  .hp-steps li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font: 500 14px / 1.45 var(--font-serif);
+  }
+  .hp-lead {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  .hp-cta {
+    height: 40px;
+    margin-top: 16px;
+    padding-inline: 20px;
+  }
+  .hp-nav a[aria-current] {
+    padding-inline: 10px;
+    border-bottom-color: transparent;
+    border-radius: 3px;
+    background: var(--leaf);
+    color: #fffaf0;
+    font-weight: 500;
+  }
+  @media (max-width: 700px) {
+    .hp-pair {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+@layer components {
+  .hp-head-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 140ms ease;
+  }
+  .hp-head-link svg {
+    color: #8e857b;
+    transition: transform 140ms ease;
+  }
+  .hp-head-link:hover {
+    color: var(--leaf);
+  }
+  .hp-head-link:hover svg {
+    transform: translateX(3px);
   }
 }

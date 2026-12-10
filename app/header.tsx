@@ -23,7 +23,9 @@ export default function Header() {
     <Link
       key={href}
       href={href}
-      aria-current={pathname.replace(/\/$/, "") === href ? "page" : undefined}
+      aria-current={
+        pathname.replace(/\/$/, "") === href || pathname.startsWith(`${href}/`) ? "page" : undefined
+      }
       onClick={() => setPanel(null)}
     >
       {label}
