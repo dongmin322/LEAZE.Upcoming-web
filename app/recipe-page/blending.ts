@@ -54,6 +54,16 @@ export type LibraryNote = {
   coverMode: "original" | "color" | "photo";
   photo: string | null;
   amounts: number[];
+  // Written in the save popup (save-steps.tsx); absent on notes saved before it existed.
+  memo?: string;
+  survey?: Record<string, string>;
+};
+
+export type RecipeDetails = {
+  title: string;
+  memo: string;
+  survey: Record<string, string>;
+  photo: string | null;
 };
 
 export const maximumPlants = 5;

@@ -19,6 +19,7 @@ import {
   type PresetCard,
 } from "./blending";
 import { applyChange, loadNotes, readPhoto } from "./library";
+import SaveSteps from "./save-steps";
 
 // The encyclopedia's categories, shown in Korean like the plant encyclopedia page.
 const categories = plantCategories.map((name) => ({ id: name === "전체" ? "all" : name, name }));
@@ -160,6 +161,8 @@ export default function BlendStudio({
   const [notice, setNotice] = useState("");
   const [libraryOpen, setLibraryOpen] = useState(false);
   const [editing, setEditing] = useState<PresetCard | null>(null);
+  // The recipe waiting in the save popup (image → content → survey).
+  const [saving, setSaving] = useState<{ ids: string[]; preset: PresetCard | null; amounts: number[] } | null>(null);
   const search = useRef<HTMLInputElement>(null);
   const photo = useRef<HTMLInputElement>(null);
 
@@ -238,6 +241,10 @@ export default function BlendStudio({
     saved: boolean,
     recipeAmounts = ids.map((id) => amounts[id] ?? 0),
   ) {
+    if (saved) {
+      setSaving({ ids, preset, amounts: recipeAmounts });
+      return;
+    }
     persist(
       () => applyChange(notes, plants, preset, ids, { action: "save", saved, amounts: recipeAmounts }),
       saved ? "서재에 레시피를 저장했어요." : "서재에서 레시피를 제거했어요.",
@@ -929,6 +936,29 @@ export default function BlendStudio({
               {notice}
             </p>
           )}
+        </Modal>
+      )}
+
+      {saving && (
+        <Modal label="Save recipe" title="레시피 저장하기" onClose={() => setSaving(null)}>
+          <SaveSteps
+            defaultTitle={saving.preset?.title ?? blendTitle(getPlants(saving.ids))}
+            onCancel={() => setSaving(null)}
+            onSave={(details) => {
+              const done = persist(
+                () =>
+                  applyChange(notes, plants, saving.preset, saving.ids, {
+                    action: "save",
+                    saved: true,
+                    amounts: saving.amounts,
+                    details,
+                  }),
+                "서재에 레시피를 저장했어요.",
+              );
+              if (done) setSaving(null);
+              return done;
+            }}
+          />
         </Modal>
       )}
 

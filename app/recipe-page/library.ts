@@ -9,6 +9,7 @@ import {
   type LibraryNote,
   type PlantCard,
   type PresetCard,
+  type RecipeDetails,
 } from "./blending";
 import { legacyIds } from "./blend-data";
 
@@ -35,7 +36,12 @@ function isNote(value: unknown): value is LibraryNote {
     (note.photo === null ||
       (typeof note.photo === "string" && note.photo.startsWith("data:image/jpeg;base64,"))) &&
     Array.isArray(note.amounts) &&
-    note.amounts.every((amount) => typeof amount === "number" && Number.isFinite(amount))
+    note.amounts.every((amount) => typeof amount === "number" && Number.isFinite(amount)) &&
+    (note.memo === undefined || typeof note.memo === "string") &&
+    (note.survey === undefined ||
+      (typeof note.survey === "object" &&
+        note.survey !== null &&
+        Object.values(note.survey).every((answer) => typeof answer === "string")))
   );
 }
 
@@ -78,7 +84,7 @@ export async function readPhoto(file: File) {
 }
 
 type Change =
-  | { action: "save"; saved: boolean; amounts: number[] }
+  | { action: "save"; saved: boolean; amounts: number[]; details?: RecipeDetails }
   | { action: "cover"; mode: LibraryNote["coverMode"]; photo?: string };
 
 // Mirrors the prototype API: returns the updated list, or throws a message.
@@ -127,6 +133,16 @@ export function applyChange(
   if (change.action === "save") {
     next.saved = change.saved;
     next.amounts = change.amounts;
+    if (change.details) {
+      const { title, memo, survey, photo } = change.details;
+      next.title = title;
+      next.memo = memo;
+      next.survey = survey;
+      if (photo) {
+        next.photo = photo;
+        next.coverMode = "photo";
+      }
+    }
   } else {
     next.coverMode = change.mode;
     if (change.photo) next.photo = change.photo;
