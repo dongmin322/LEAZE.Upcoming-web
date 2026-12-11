@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import DocPage, { DocSection } from "../../doc-page";
 import WriteForm from "./write-form";
 
@@ -18,7 +19,10 @@ export default function CommunityWritePage() {
       description="식물과 함께한 하루, 궁금한 점, 레시피 후기를 자유롭게 남겨 주세요."
     >
       <DocSection id="write-title" title="새 이야기">
-        <WriteForm />
+        {/* useSearchParams (?edit=) needs a Suspense boundary in a static export. */}
+        <Suspense>
+          <WriteForm />
+        </Suspense>
       </DocSection>
     </DocPage>
   );

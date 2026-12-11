@@ -1,13 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Icon, routes } from "../ui";
-import { pageButtons, pageCount, pageRange } from "./pagination";
-import { PostImage, PostMeta, Reactions } from "./parts";
-import { categories, featuredPost as featured, posts, type Category } from "./posts";
+import { loadMyPosts, type MyPost } from "./my-posts";
+import { feedOrder, pageButtons, pageCount, pageRange } from "./pagination";
+import { PostMeta, PostVisual, Reactions } from "./parts";
+import { allPosts, categories, type Category, type Post } from "./posts";
 
-const postHref = (id: string) => `${routes.community}/${id}`;
+// Posts written in this browser open on the single ?id= page that offers edit and delete.
+const postHref = (post: Post) =>
+  "mine" in post ? `${routes.communityMine}?id=${post.id}` : `${routes.community}/${post.id}`;
 
 function matches(category: Category, term: string, postCategory: string, text: string) {
   return (
@@ -20,24 +23,24 @@ export default function CommunityFeed() {
   const [category, setCategory] = useState<Category>("전체");
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
+  // This browser's own posts come from localStorage, so read them after mount.
+  const [mine, setMine] = useState<MyPost[]>([]);
+  useEffect(() => setMine(loadMyPosts()), []);
   const term = query.trim().toLowerCase();
-  const showFeatured = matches(
-    category,
-    term,
-    featured.category,
-    `${featured.title} ${featured.tags.join(" ")}`,
+
+  // Newest first (own posts are always newer than the samples, which are already in order),
+  // then the most-liked post moves to the top as the featured post of page 1.
+  const ordered = feedOrder(
+    [...mine, ...allPosts].filter((post) =>
+      matches(category, term, post.category, `${post.title} ${post.excerpt} ${post.tags.join(" ")}`),
+    ),
   );
-  const matchingPosts = posts.filter((post) =>
-    matches(category, term, post.category, `${post.title} ${post.excerpt}`),
-  );
-  // The featured post (when it matches) is the first item of page 1.
-  const total = matchingPosts.length + (showFeatured ? 1 : 0);
+  const total = ordered.length;
   const pages = pageCount(total);
   const current = Math.min(page, pages);
   const [start, end] = pageRange(current);
-  const offset = showFeatured ? 1 : 0;
-  const featuredHere = showFeatured && start === 0;
-  const visiblePosts = matchingPosts.slice(Math.max(0, start - offset), end - offset);
+  const featured = start === 0 ? ordered[0] : undefined;
+  const visiblePosts = ordered.slice(Math.max(start, featured ? 1 : 0), end);
 
   function goTo(next: number) {
     setPage(next);
@@ -92,7 +95,7 @@ export default function CommunityFeed() {
         </Link>
 
         <div className="cm-feed" id="community-feed" aria-live="polite">
-          {featuredHere && (
+          {featured && (
             <article className="cm-featured">
               <div className="cm-avatar cm-avatar-lg" aria-hidden="true" />
               <div className="cm-featured-body">
@@ -103,24 +106,14 @@ export default function CommunityFeed() {
                   </button>
                 </div>
                 <h2>
-                  <Link className="cm-post-link" href={postHref(featured.id)}>
+                  <Link className="cm-post-link" href={postHref(featured)}>
                     {featured.title}
                   </Link>
                   <Icon name="leaf" size={22} />
                 </h2>
                 <div className="cm-featured-visual">
-                  <PostImage id={featured.id} title={featured.title} />
-                  <p>
-                    지난봄에 심은 로즈마리가
-                    <br />
-                    드디어 새잎을 내주었어요.
-                    <br />
-                    햇살을 받을 때마다 향이 더 진해지는 것 같아
-                    <br />
-                    아침이 기다려집니다.
-                    <br />
-                    작은 화분이지만, 제 하루에 큰 기쁨이에요.
-                  </p>
+                  <PostVisual post={featured} />
+                  <p>{featured.excerpt}</p>
                 </div>
                 <div className="cm-featured-bottom">
                   <ul className="cm-tags" aria-label="태그">
@@ -137,7 +130,7 @@ export default function CommunityFeed() {
           {visiblePosts.map((post) => (
             <article className="cm-row" key={post.id}>
               <div className="cm-avatar" aria-hidden="true" />
-              <PostImage id={post.id} title={post.title} className="cm-row-photo" />
+              <PostVisual post={post} className="cm-row-photo" />
               <div className="cm-row-copy">
                 <div className="cm-post-top">
                   <PostMeta {...post} />
@@ -146,7 +139,7 @@ export default function CommunityFeed() {
                   </button>
                 </div>
                 <h3>
-                  <Link className="cm-post-link" href={postHref(post.id)}>
+                  <Link className="cm-post-link" href={postHref(post)}>
                     {post.title}
                   </Link>
                 </h3>

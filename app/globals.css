@@ -2800,3 +2800,30 @@
 .cmd-photo .post-photo {
   height: 100%;
 }
+
+/* Edit/delete on a post written in this browser (community-page/my). */
+@layer components {
+  .cmd-actions {
+    display: flex;
+    gap: 6px;
+    margin-left: auto;
+  }
+  .cmd-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 12px;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .cmd-action:hover {
+    border-color: #a39b81;
+    color: var(--ink);
+  }
+  .cmd-action-danger:hover {
+    border-color: #c2806f;
+    color: #9a3b2c;
+  }
+}

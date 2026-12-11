@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Icon, routes } from "../../ui";
-import { PostImage, PostMeta, Reactions, SideTitle } from "../parts";
+import { PostArticle, SideTitle } from "../parts";
 import { allPosts, getPost } from "../posts";
 import Comments from "./comments";
 
@@ -41,35 +41,7 @@ export default async function PostPage({ params }: Props) {
           <span>{post.category}</span>
         </nav>
 
-        <article className="cm-side-card cmd-article" aria-labelledby="post-title">
-          <header className="cmd-head">
-            <div className="cm-avatar cm-avatar-lg" aria-hidden="true" />
-            <PostMeta {...post} />
-          </header>
-          <h1 id="post-title">
-            {post.title}
-            <Icon name="leaf" size={24} />
-          </h1>
-          <div className="cmd-photo">
-            <PostImage id={post.id} title={post.title} />
-          </div>
-          <div className="cmd-body">
-            {post.body.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
-          <div className="cm-featured-bottom">
-            <ul className="cm-tags" aria-label="태그">
-              {post.tags.map((tag) => (
-                <li key={tag}>#{tag}</li>
-              ))}
-            </ul>
-            <Reactions likes={post.likes} comments={post.comments} />
-          </div>
-          <p className="cmd-temp-note">
-            임시 페이지예요. 본문과 댓글은 화면 구성을 위한 예시 내용입니다.
-          </p>
-        </article>
+        <PostArticle post={post} />
 
         <Comments postId={post.id} total={post.comments} recent={post.recentComments} />
 
