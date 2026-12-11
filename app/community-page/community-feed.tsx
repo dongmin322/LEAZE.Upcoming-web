@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Icon, routes } from "../ui";
+import { pageButtons, pageCount, pageRange } from "./pagination";
 import { PostImage, PostMeta, Reactions } from "./parts";
 import { categories, featuredPost as featured, posts, type Category } from "./posts";
 
@@ -18,6 +19,7 @@ function matches(category: Category, term: string, postCategory: string, text: s
 export default function CommunityFeed() {
   const [category, setCategory] = useState<Category>("전체");
   const [query, setQuery] = useState("");
+  const [page, setPage] = useState(1);
   const term = query.trim().toLowerCase();
   const showFeatured = matches(
     category,
@@ -25,9 +27,22 @@ export default function CommunityFeed() {
     featured.category,
     `${featured.title} ${featured.tags.join(" ")}`,
   );
-  const visiblePosts = posts.filter((post) =>
+  const matchingPosts = posts.filter((post) =>
     matches(category, term, post.category, `${post.title} ${post.excerpt}`),
   );
+  // The featured post (when it matches) is the first item of page 1.
+  const total = matchingPosts.length + (showFeatured ? 1 : 0);
+  const pages = pageCount(total);
+  const current = Math.min(page, pages);
+  const [start, end] = pageRange(current);
+  const offset = showFeatured ? 1 : 0;
+  const featuredHere = showFeatured && start === 0;
+  const visiblePosts = matchingPosts.slice(Math.max(0, start - offset), end - offset);
+
+  function goTo(next: number) {
+    setPage(next);
+    document.getElementById("community-feed")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 
   return (
     <>
@@ -38,7 +53,10 @@ export default function CommunityFeed() {
               key={value}
               type="button"
               aria-pressed={category === value}
-              onClick={() => setCategory(value)}
+              onClick={() => {
+                setCategory(value);
+                setPage(1);
+              }}
             >
               {value}
             </button>
@@ -51,7 +69,10 @@ export default function CommunityFeed() {
               type="search"
               value={query}
               placeholder="이야기 검색..."
-              onChange={(event) => setQuery(event.target.value)}
+              onChange={(event) => {
+                setQuery(event.target.value);
+                setPage(1);
+              }}
             />
             <Icon name="search" size={16} />
           </label>
@@ -70,8 +91,8 @@ export default function CommunityFeed() {
           <Icon name="chevron" size={14} />
         </Link>
 
-        <div className="cm-feed" aria-live="polite">
-          {showFeatured && (
+        <div className="cm-feed" id="community-feed" aria-live="polite">
+          {featuredHere && (
             <article className="cm-featured">
               <div className="cm-avatar cm-avatar-lg" aria-hidden="true" />
               <div className="cm-featured-body">
@@ -135,21 +156,35 @@ export default function CommunityFeed() {
             </article>
           ))}
 
-          {!showFeatured && visiblePosts.length === 0 && (
+          {total === 0 && (
             <p className="cm-empty">조건에 맞는 이야기가 없습니다.</p>
           )}
         </div>
 
-        <nav className="cm-pagination" aria-label="페이지">
-          <button type="button" aria-current="page">
-            1
-          </button>
-          <button type="button">2</button>
-          <button type="button">3</button>
-          <button type="button" aria-label="다음 페이지">
-            <Icon name="arrow" size={14} />
-          </button>
-        </nav>
+        {total > 0 && (
+          <nav className="cm-pagination" aria-label="페이지">
+            {pages > 1 && (
+              <button type="button" aria-label="이전 페이지" disabled={current === 1} onClick={() => goTo(current - 1)}>
+                <Icon name="back" size={14} />
+              </button>
+            )}
+            {pageButtons(current, pages).map((number) => (
+              <button
+                key={number}
+                type="button"
+                aria-current={number === current ? "page" : undefined}
+                onClick={() => goTo(number)}
+              >
+                {number}
+              </button>
+            ))}
+            {pages > 1 && (
+              <button type="button" aria-label="다음 페이지" disabled={current === pages} onClick={() => goTo(current + 1)}>
+                <Icon name="arrow" size={14} />
+              </button>
+            )}
+          </nav>
+        )}
       </div>
     </>
   );

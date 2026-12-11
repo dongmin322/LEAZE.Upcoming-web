@@ -1141,6 +1141,10 @@
   .cm-pagination button:hover {
     background: var(--paper-warm);
   }
+  .cm-pagination button:disabled {
+    opacity: 0.4;
+    pointer-events: none;
+  }
   .cm-pagination button[aria-current] {
     border-color: var(--leaf);
     background: var(--leaf);
