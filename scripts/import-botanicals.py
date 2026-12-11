@@ -1,9 +1,11 @@
 """Build the plant encyclopedia data and images from the botanical source pack.
 
-    python scripts/import-botanicals.py <Plant-Stories.md> <JPG folder> <원물별_주의사항.csv>
+    python scripts/import-botanicals.py <Plant-Stories.md> <encyclopedia JPG folder> <recipe JPG folder> <원물별_주의사항.csv>
 
-Writes app/botanicals.json (one entry per plant, in the file's order) and
-public/botanicals/<id>.jpg (downscaled for the web). Re-run it when the source changes.
+Writes app/botanicals.json (one entry per plant, in the file's order) and two image sets,
+downscaled for the web: public/botanicals/<id>.jpg from the encyclopedia folder
+(179.39x211.67 art) and public/botanicals/card/<id>.jpg from the recipe folder
+(216.3x200.26 art, the recipe page's plant picker). Re-run it when the source changes.
 """
 
 import csv
@@ -15,7 +17,8 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
-IMAGE_SIZE = (480, 640)  # source art is 3:4 (1086x1448)
+# Width 480; heights keep each source ratio (encyclopedia 1076x1270, recipe 1298x1202).
+IMAGE_SIZES = {"": (480, 566), "card": (480, 444)}
 AROMA = ["floral", "citrus", "fruity", "herbGreen", "spice", "woodyRoasted", "sweet"]
 TASTE = ["sweetness", "acidity", "bitterness", "astringency", "body"]
 
@@ -84,19 +87,22 @@ def attach_cautions(plants: list[dict], csv_path: Path) -> None:
 
 
 def main() -> None:
-    source_md, source_jpg, source_csv = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
+    source_md, source_csv = Path(sys.argv[1]), Path(sys.argv[4])
+    sources = {"": Path(sys.argv[2]), "card": Path(sys.argv[3])}
     plants = parse(source_md.read_text(encoding="utf-8"))
     ids = [plant["id"] for plant in plants]
     assert len(set(ids)) == len(ids), "duplicate plant ids"
     attach_cautions(plants, source_csv)
 
     out_dir = ROOT / "public" / "botanicals"
-    out_dir.mkdir(parents=True, exist_ok=True)
     for plant in plants:
-        with Image.open(source_jpg / plant.pop("sourceImage")) as image:
-            image.convert("RGB").resize(IMAGE_SIZE, Image.Resampling.LANCZOS).save(
-                out_dir / f"{plant['id']}.jpg", "JPEG", quality=80, optimize=True, progressive=True
-            )
+        source_name = plant.pop("sourceImage")
+        for subdir, size in IMAGE_SIZES.items():
+            (out_dir / subdir).mkdir(parents=True, exist_ok=True)
+            with Image.open(sources[subdir] / source_name) as image:
+                image.convert("RGB").resize(size, Image.Resampling.LANCZOS).save(
+                    out_dir / subdir / f"{plant['id']}.jpg", "JPEG", quality=80, optimize=True, progressive=True
+                )
 
     (ROOT / "app" / "botanicals.json").write_text(
         json.dumps(plants, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"

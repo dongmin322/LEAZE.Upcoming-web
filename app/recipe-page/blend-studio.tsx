@@ -401,6 +401,7 @@ export default function BlendStudio({
                       <PlantImage
                         id={plant.id}
                         name={plant.name}
+                        variant="card"
                         className="absolute inset-0 size-full transition-transform duration-300 group-hover:scale-[1.025]"
                       />
                       <span

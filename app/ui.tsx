@@ -112,16 +112,27 @@ export function ImagePlaceholder({ label, className = "" }: { label: string; cla
 // Path to a file in public/, with the GitHub Pages base path in front.
 export const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH}${path}`;
 
-export function PlantImage({ id, name, className = "" }: { id: string; name: string; className?: string }) {
+// variant "card": the recipe picker's wider art (public/botanicals/card); default: encyclopedia art.
+export function PlantImage({
+  id,
+  name,
+  className = "",
+  variant,
+}: {
+  id: string;
+  name: string;
+  className?: string;
+  variant?: "card";
+}) {
   return (
     // Static export: next/image would not optimise these anyway (images.unoptimized).
     // eslint-disable-next-line @next/next/no-img-element
     <img
       className={`plant-photo ${className}`}
-      src={asset(`/botanicals/${id}.jpg`)}
+      src={asset(`/botanicals/${variant ? `${variant}/` : ""}${id}.jpg`)}
       alt={`${name} 세밀화`}
       width={480}
-      height={640}
+      height={variant ? 444 : 566}
       loading="lazy"
       decoding="async"
     />
