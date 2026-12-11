@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { Icon, ImagePlaceholder, PageHero } from "../ui";
+import { categories as plantCategories } from "../catalog";
+import { Icon, ImagePlaceholder, PageHero, PlantImage } from "../ui";
 import {
   blendColor,
   blendKey,
@@ -19,13 +20,8 @@ import {
 } from "./blending";
 import { applyChange, loadNotes, readPhoto } from "./library";
 
-const categories = [
-  { id: "all", label: "ALL", name: "전체" },
-  { id: "flower", label: "FLOWER", name: "꽃" },
-  { id: "herb", label: "HERB", name: "허브" },
-  { id: "fruit", label: "FRUIT", name: "열매" },
-  { id: "spice", label: "SPICE", name: "향신료" },
-] as const;
+// The encyclopedia's categories, shown in Korean like the plant encyclopedia page.
+const categories = plantCategories.map((name) => ({ id: name === "전체" ? "all" : name, name }));
 
 const tasteDetails = {
   sweetness: "차를 마실 때 느껴지는 달콤함의 정도입니다.",
@@ -155,7 +151,7 @@ export default function BlendStudio({
   const [order, setOrder] = useState(plants);
   const [selectedIds, setSelectedIds] = useState(defaultIds);
   const [amounts, setAmounts] = useState<Record<string, number>>(() => amountMap(defaultIds));
-  const [category, setCategory] = useState<(typeof categories)[number]["id"]>("all");
+  const [category, setCategory] = useState("all");
   const [query, setQuery] = useState("");
   const [showAll, setShowAll] = useState(false);
   const [activePreset, setActivePreset] = useState<PresetCard | null>(null);
@@ -338,11 +334,10 @@ export default function BlendStudio({
           </div>
           <div className="mt-5 flex flex-wrap items-center justify-between gap-3 px-[2%]">
             <div className="flex max-w-full flex-wrap items-center gap-1.5" role="group" aria-label="식물 분류">
-              {categories.map(({ id, label, name }) => (
+              {categories.map(({ id, name }) => (
                 <button
                   type="button"
                   key={id}
-                  aria-label={`${name} (${label})`}
                   aria-pressed={id === category}
                   onClick={() => setCategory(id)}
                   className={`rounded-full px-3.5 py-1.5 text-[10px] tracking-[.07em] sm:px-5 ${id === category ? "bg-[#e7d4bb] font-semibold text-ink" : "text-muted hover:bg-[#e8ddca]"}`}
@@ -352,7 +347,7 @@ export default function BlendStudio({
                       ·
                     </span>
                   )}
-                  {label}
+                  {name}
                 </button>
               ))}
             </div>
@@ -403,9 +398,11 @@ export default function BlendStudio({
                     className={`group min-w-0 overflow-hidden rounded-[6px] border text-center transition-all hover:-translate-y-0.5 hover:border-[#9c9875] hover:shadow-sm ${added ? "border-[#b6af8d] bg-[#f5ecde]" : "border-[#dfd4c1] bg-[#f1e7d6]/55"}`}
                   >
                     <div className="relative isolate grid aspect-[1.08] w-full place-items-center overflow-hidden bg-[#e9deca]/65">
-                      <div className="absolute inset-[8%] grid place-items-center transition-transform duration-300 group-hover:scale-[1.025]">
-                        <ImagePlaceholder label="이미지" />
-                      </div>
+                      <PlantImage
+                        id={plant.id}
+                        name={plant.name}
+                        className="absolute inset-0 size-full transition-transform duration-300 group-hover:scale-[1.025]"
+                      />
                       <span
                         className={`absolute top-2 right-2 grid size-[21px] place-items-center rounded-full border ${added ? "border-olive bg-olive text-cream" : "border-[#b2a489] bg-[#f5ecde]/65 text-muted"}`}
                       >
@@ -477,8 +474,8 @@ export default function BlendStudio({
                 <ul className="mt-2 divide-y divide-[#dbcfb8] border-t border-[#dbcfb8]">
                   {selected.map((plant) => (
                     <li key={plant.id} className="flex items-center gap-2 py-2">
-                      <div className="relative grid size-12 shrink-0 place-items-center">
-                        <ImagePlaceholder label="" />
+                      <div className="size-12 shrink-0 overflow-hidden rounded">
+                        <PlantImage id={plant.id} name={plant.name} />
                       </div>
                       <div className="min-w-0 flex-1">
                         <span className="block truncate font-serif text-[13px] font-medium">{plant.name}</span>

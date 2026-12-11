@@ -10,6 +10,7 @@ import {
   type PlantCard,
   type PresetCard,
 } from "./blending";
+import { legacyIds } from "./blend-data";
 
 const storageKey = "herba-blend-library";
 const noteLimit = 30;
@@ -41,7 +42,15 @@ function isNote(value: unknown): value is LibraryNote {
 export function loadNotes(): LibraryNote[] {
   try {
     const value: unknown = JSON.parse(localStorage.getItem(storageKey) ?? "[]");
-    return Array.isArray(value) ? value.filter(isNote).slice(0, noteLimit) : [];
+    if (!Array.isArray(value)) return [];
+    // Notes saved before the studio moved to the encyclopedia list use the old ids.
+    return value
+      .filter(isNote)
+      .slice(0, noteLimit)
+      .map((note) => {
+        const plantIds = note.plantIds.map((id) => legacyIds[id] ?? id);
+        return { ...note, plantIds, key: blendKey(plantIds, note.presetId) };
+      });
   } catch {
     return [];
   }

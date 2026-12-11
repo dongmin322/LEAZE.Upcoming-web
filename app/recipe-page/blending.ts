@@ -25,7 +25,7 @@ export type PlantCard = {
   id: string;
   name: string;
   english: string;
-  category: "flower" | "herb" | "fruit" | "spice";
+  category: string;
   taste: string;
   aroma: string;
   nuance: string;
@@ -61,7 +61,7 @@ export const maximumBlendAmount = 5;
 export const defaultBlendAmount = 4;
 export const photoLimit = 5 * 1024 * 1024;
 export const photoTypes = ["image/jpeg", "image/png", "image/webp"];
-export const defaultPlantNames = ["Chamomile", "Lemon Balm", "Lemongrass"];
+export const defaultPlantNames = ["German chamomile", "Lemon balm", "Lemongrass"];
 
 export function distributeAmounts(count: number, total = defaultBlendAmount) {
   if (count < 1) return [];
