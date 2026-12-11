@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Icon, ImagePlaceholder, PageHero, routes } from "../ui";
+import { Icon, PageHero, routes } from "../ui";
 import CommunityFeed from "./community-feed";
-import { SideTitle } from "./parts";
+import { PostImage, SideTitle } from "./parts";
 
 export const metadata: Metadata = { title: "커뮤니티" };
 
@@ -43,7 +43,7 @@ export default function CommunityPage() {
         <aside className="cm-sidebar">
           <section className="cm-side-card cm-challenge" aria-labelledby="challenge-title">
             <SideTitle id="challenge-title">이번 주 함께하기</SideTitle>
-            <ImagePlaceholder label="챌린지 이미지" className="cm-challenge-photo" />
+            <PostImage id="challenge-window-garden" title="햇살 머문 창가 허브 정원" className="cm-challenge-photo" />
             <h3>나의 창가 정원을 소개해 주세요</h3>
             <p>
               지금, 당신의 창가에는 어떤 식물이 있나요?
