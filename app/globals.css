@@ -2768,3 +2768,15 @@
     -webkit-line-clamp: 3;
   }
 }
+
+/* Community post illustrations (public/community/<post id>.jpg). */
+.post-photo {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  background: #efe5d2;
+}
+.cm-featured-visual .post-photo,
+.cmd-photo .post-photo {
+  height: 100%;
+}

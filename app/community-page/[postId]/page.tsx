@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Icon, ImagePlaceholder, routes } from "../../ui";
-import { PostMeta, Reactions, SideTitle } from "../parts";
+import { Icon, routes } from "../../ui";
+import { PostImage, PostMeta, Reactions, SideTitle } from "../parts";
 import { allPosts, getPost } from "../posts";
 import Comments from "./comments";
 
@@ -51,7 +51,7 @@ export default async function PostPage({ params }: Props) {
             <Icon name="leaf" size={24} />
           </h1>
           <div className="cmd-photo">
-            <ImagePlaceholder label="게시글 이미지" />
+            <PostImage id={post.id} title={post.title} />
           </div>
           <div className="cmd-body">
             {post.body.map((paragraph) => (

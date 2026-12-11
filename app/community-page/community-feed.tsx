@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Icon, ImagePlaceholder, routes } from "../ui";
-import { PostMeta, Reactions } from "./parts";
+import { Icon, routes } from "../ui";
+import { PostImage, PostMeta, Reactions } from "./parts";
 import { categories, featuredPost as featured, posts, type Category } from "./posts";
 
 const postHref = (id: string) => `${routes.community}/${id}`;
@@ -88,7 +88,7 @@ export default function CommunityFeed() {
                   <Icon name="leaf" size={22} />
                 </h2>
                 <div className="cm-featured-visual">
-                  <ImagePlaceholder label="게시글 이미지" />
+                  <PostImage id={featured.id} title={featured.title} />
                   <p>
                     지난봄에 심은 로즈마리가
                     <br />
@@ -116,7 +116,7 @@ export default function CommunityFeed() {
           {visiblePosts.map((post) => (
             <article className="cm-row" key={post.id}>
               <div className="cm-avatar" aria-hidden="true" />
-              <ImagePlaceholder label="이미지" className="cm-row-photo" />
+              <PostImage id={post.id} title={post.title} className="cm-row-photo" />
               <div className="cm-row-copy">
                 <div className="cm-post-top">
                   <PostMeta {...post} />

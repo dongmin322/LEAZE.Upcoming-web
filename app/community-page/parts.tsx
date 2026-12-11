@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
-import { Icon } from "../ui";
+import { asset, Icon } from "../ui";
 
 export function Reactions({ likes, comments }: { likes: number; comments: number }) {
   const [liked, setLiked] = useState(false);
@@ -54,5 +54,14 @@ export function SideTitle({
       </h2>
       {more && <Link href={more}>더보기 ›</Link>}
     </div>
+  );
+}
+
+// Illustration for a sample post: public/community/<post id>.jpg.
+export function PostImage({ id, title, className = "" }: { id: string; title: string; className?: string }) {
+  return (
+    // Static export: next/image would not optimise these anyway (images.unoptimized).
+    // eslint-disable-next-line @next/next/no-img-element
+    <img className={`post-photo ${className}`} src={asset(`/community/${id}.jpg`)} alt={`${title} 일러스트`} loading="lazy" decoding="async" />
   );
 }
