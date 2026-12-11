@@ -6,6 +6,7 @@ import { photoLimit, photoTypes, recipeStory, type PlantCard, type RecipeDetails
 import { readPhoto } from "./library";
 
 // Optional survey asked in the save popup. Answers are stored with the note.
+// `brew` (the checkbox under the survey) records interest in a real tea for later planning.
 export const survey = [
   { id: "time", question: "이 블렌딩은 언제 마시고 싶나요?", options: ["아침", "오후", "저녁", "잠들기 전"] },
   { id: "mood", question: "어떤 기분일 때 어울릴까요?", options: ["차분하고 싶을 때", "상쾌하고 싶을 때", "지쳤을 때", "설레는 날"] },
@@ -171,6 +172,20 @@ export default function SaveForm({
             </div>
           </fieldset>
         ))}
+        <label className="mt-1 flex cursor-pointer items-start gap-2.5 rounded-md border border-rule bg-[#f8eedc] px-3 py-2.5 has-checked:border-olive has-checked:bg-[#e9e3cf]">
+          <input
+            type="checkbox"
+            checked={answers.brew === "yes"}
+            onChange={(event) =>
+              setAnswers(({ brew: _, ...rest }) => (event.target.checked ? { ...rest, brew: "yes" } : rest))
+            }
+            className="mt-0.5 size-4 shrink-0 accent-[#4d5538]"
+          />
+          <span className="grid gap-0.5 text-xs">
+            이 한 잔을 실제로 우려 보고 싶다
+            <small className="text-[10px] text-muted">아직 판매하지 않으며, 체크는 취향의 기록으로만 남는다</small>
+          </span>
+        </label>
       </Part>
 
       {error && (
