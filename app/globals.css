@@ -1009,7 +1009,9 @@
     position: absolute;
     top: 0;
     left: 0;
-    width: min(280px, 56%);
+    /* Shrink to the longest line so the right edge sits as close to the text as the bottom. */
+    width: fit-content;
+    max-width: min(280px, 56%);
     isolation: isolate;
     padding: 0 12px 10px 0;
     color: #6f665c;
@@ -1352,7 +1354,7 @@
       height: 34px;
     }
     .cm-featured-visual p {
-      width: 62%;
+      max-width: 62%;
       font-size: 11px;
     }
     .cm-row {
