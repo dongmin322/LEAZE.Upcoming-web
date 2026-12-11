@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { SideTitle } from "../community-page/parts";
 import { plants } from "../recipe-page/blend-data";
-import { blendColor } from "../recipe-page/blending";
+import { blendColor, recipeStory } from "../recipe-page/blending";
 import { loadNotes } from "../recipe-page/library";
 import { Icon, ImagePlaceholder, routes } from "../ui";
 import { sharedRecipes } from "./shared-recipes";
@@ -20,6 +20,7 @@ type ShelfItem = {
   amounts: number[];
   cover: { photo: string } | { color: true } | null;
   likes?: number;
+  memo?: string;
 };
 
 export default function LibraryShelf() {
@@ -37,6 +38,7 @@ export default function LibraryShelf() {
             author: null,
             plantIds: note.plantIds,
             amounts: note.amounts,
+            memo: note.memo,
             cover:
               note.coverMode === "photo" && note.photo
                 ? { photo: note.photo }
@@ -136,6 +138,7 @@ export default function LibraryShelf() {
 function ShelfCard({ item }: { item: ShelfItem }) {
   const recipePlants = item.plantIds.flatMap((id) => plants.find((plant) => plant.id === id) ?? []);
   const total = item.amounts.reduce((sum, amount) => sum + amount, 0);
+  const story = recipeStory(item.memo, recipePlants);
   return (
     <li className="plant-card lb-card">
       <div className="lb-cover">
@@ -159,6 +162,14 @@ function ShelfCard({ item }: { item: ShelfItem }) {
       <div className="lb-card-copy">
         <h3>{item.title}</h3>
         <p>{recipePlants.map(({ name }) => name).join(" · ")}</p>
+        <div className="lb-story">
+          {story.memo && <p className="lb-memo">{story.memo}</p>}
+          <ul>
+            {story.plants.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+        </div>
         <div className="lb-card-meta">
           <span className="lb-amount">
             <Icon name="drop" size={12} />

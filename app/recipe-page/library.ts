@@ -138,10 +138,9 @@ export function applyChange(
       next.title = title;
       next.memo = memo;
       next.survey = survey;
-      if (photo) {
-        next.photo = photo;
-        next.coverMode = "photo";
-      }
+      // No photo attached: the cover shows the blend's tea color instead.
+      next.photo = photo ?? next.photo;
+      next.coverMode = photo ? "photo" : "color";
     }
   } else {
     next.coverMode = change.mode;

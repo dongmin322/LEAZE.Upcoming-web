@@ -2743,3 +2743,28 @@
     line-height: 1.3;
   }
 }
+
+/* Recipe content on library cards: the visitor's story, then each plant's basics. */
+@layer components {
+  .lb-story {
+    display: grid;
+    gap: 6px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--rule);
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+    word-break: keep-all;
+  }
+  .lb-card-copy .lb-memo {
+    display: -webkit-box;
+    margin-top: 0;
+    overflow: hidden;
+    color: var(--ink);
+    font-size: 12px;
+    white-space: pre-line;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+}

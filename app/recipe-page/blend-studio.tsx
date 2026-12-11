@@ -19,7 +19,7 @@ import {
   type PresetCard,
 } from "./blending";
 import { applyChange, loadNotes, readPhoto } from "./library";
-import SaveSteps from "./save-steps";
+import SaveForm from "./save-form";
 
 // The encyclopedia's categories, shown in Korean like the plant encyclopedia page.
 const categories = plantCategories.map((name) => ({ id: name === "전체" ? "all" : name, name }));
@@ -941,8 +941,10 @@ export default function BlendStudio({
 
       {saving && (
         <Modal label="Save recipe" title="레시피 저장하기" onClose={() => setSaving(null)}>
-          <SaveSteps
+          <SaveForm
             defaultTitle={saving.preset?.title ?? blendTitle(getPlants(saving.ids))}
+            plants={getPlants(saving.ids)}
+            color={blendColor(getPlants(saving.ids), saving.amounts)}
             onCancel={() => setSaving(null)}
             onSave={(details) => {
               const done = persist(

@@ -59,6 +59,14 @@ export type LibraryNote = {
   survey?: Record<string, string>;
 };
 
+// A recipe's content: the visitor's own story first (if any), then each plant's basics.
+export function recipeStory(memo: string | undefined, plants: Pick<PlantCard, "name" | "taste" | "aroma">[]) {
+  return {
+    memo: memo?.trim() || null,
+    plants: plants.map((plant) => `${plant.name} · ${plant.taste}, ${plant.aroma}`),
+  };
+}
+
 export type RecipeDetails = {
   title: string;
   memo: string;
