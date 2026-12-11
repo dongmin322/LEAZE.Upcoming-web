@@ -923,12 +923,14 @@
     overflow: hidden;
   }
 
+  /* Every profile circle. No one can add a profile photo yet, so all show the default tea bag;
+     a real photo would go in as an <img> or inline background-image. */
   .cm-avatar {
     width: 36px;
     height: 36px;
     flex: none;
     border-radius: 50%;
-    background: #eae2d3;
+    background: #e7ddcd url("./images/default-avatar.jpg") center / cover no-repeat;
   }
   .cm-avatar-lg {
     width: 42px;
