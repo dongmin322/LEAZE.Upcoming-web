@@ -2329,6 +2329,38 @@
   --hero-color: #f2dcbb;
 }
 
+/* Heroes with a photo (heroPhoto in ui.tsx, public/hero, 1500x400 with an empty left side for
+   the copy). --hero-shade is the photo's left-edge color: a gradient of it keeps the copy readable
+   where the photo is cropped, and a full tint covers the photo when the copy sits over it (≤800px). */
+.hero-photo {
+  --hero-shade: #1c1b10;
+  background-color: var(--hero-shade);
+  background-image: linear-gradient(90deg, var(--hero-shade) 22%, transparent 56%), var(--hero-photo);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+@media (max-width: 800px) {
+  .hero-photo {
+    background-image:
+      linear-gradient(color-mix(in srgb, var(--hero-shade) 72%, transparent) 0 100%),
+      var(--hero-photo);
+  }
+}
+.hero-photo[data-tone="community"] {
+  --hero-shade: #f4ead9;
+  color: #2f2b22;
+}
+.hero-photo[data-tone="community"] .hero-copy .eyebrow {
+  color: #6d6150;
+}
+.hero-photo[data-tone="community"] .hero-script {
+  color: #8a6a4c;
+}
+.hero-photo[data-tone="community"] .hero-description {
+  color: #4a443a;
+}
+
 /* Botanical illustrations (public/botanicals, 3:4 on a cream ground). */
 .plant-photo {
   display: block;

@@ -292,6 +292,7 @@ export default function BlendStudio({
       <PageHero
         id="recipe-hero-title"
         tone="recipe"
+        photo="recipe"
         eyebrow="Blend studio"
         script="Find your own ratio"
         title={

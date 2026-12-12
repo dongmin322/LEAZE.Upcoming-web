@@ -24,6 +24,7 @@ export default function CommunityPage() {
       <PageHero
         id="community-hero-title"
         tone="community"
+        photo="community"
         eyebrow="Our green corner"
         script="Share your green days"
         title={

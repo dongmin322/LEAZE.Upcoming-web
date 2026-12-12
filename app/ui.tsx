@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 // Brand name for every page. Page titles get " · LEAZE" from the template in app/layout.tsx.
 export const brand = "LEAZE";
@@ -116,6 +116,10 @@ export function ImagePlaceholder({ label, className = "" }: { label: string; cla
 // Path to a file in public/, with the GitHub Pages base path in front.
 export const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH}${path}`;
 
+// Inline style for a .hero-photo hero: public/hero/<name>.jpg.
+export const heroPhoto = (name: string) =>
+  ({ "--hero-photo": `url(${asset(`/hero/${name}.jpg`)})` }) as CSSProperties;
+
 // variant "card": the recipe picker's wider art (public/botanicals/card); default: encyclopedia art.
 export function PlantImage({
   id,
@@ -184,9 +188,11 @@ export function SectionIntro({
 
 // Hero for the GNB pages, matching the home page hero (.hero in globals.css) at a shorter height.
 // `tone` picks the page's background color (.hero-sub[data-tone] in globals.css).
+// `photo` (public/hero/<photo>.jpg) fills the hero instead of the image box (.hero-photo).
 export function PageHero({
   id,
   tone,
+  photo,
   eyebrow,
   script,
   title,
@@ -194,13 +200,19 @@ export function PageHero({
 }: {
   id: string;
   tone: "recipe" | "herb" | "community" | "library";
+  photo?: string;
   eyebrow: string;
   script: string;
   title: ReactNode;
   children: ReactNode;
 }) {
   return (
-    <section className="hero hero-sub" data-tone={tone} aria-labelledby={id}>
+    <section
+      className={`hero hero-sub${photo ? " hero-photo" : ""}`}
+      data-tone={tone}
+      style={photo ? heroPhoto(photo) : undefined}
+      aria-labelledby={id}
+    >
       <div className="shell hero-inner">
         <div className="hero-copy">
           <p className="eyebrow" lang="en">
@@ -212,7 +224,7 @@ export function PageHero({
           <h1 id={id}>{title}</h1>
           <p className="hero-description">{children}</p>
         </div>
-        <ImagePlaceholder label="히어로 이미지" className="hero-image" />
+        {!photo && <ImagePlaceholder label="히어로 이미지" className="hero-image" />}
       </div>
     </section>
   );

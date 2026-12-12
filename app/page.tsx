@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { stories } from "./catalog";
 import HerbSection from "./herb-section";
-import { Icon, ImagePlaceholder, routes, SectionIntro, TextLink } from "./ui";
+import { heroPhoto, Icon, ImagePlaceholder, routes, SectionIntro, TextLink } from "./ui";
 
 const recipeSteps: { title: string; detail: ReactNode }[] = [
   {
@@ -39,7 +39,7 @@ const recipeSteps: { title: string; detail: ReactNode }[] = [
 export default function Home() {
   return (
     <main>
-      <section className="hero" aria-labelledby="hero-title">
+      <section className="hero hero-photo" style={heroPhoto("main")} aria-labelledby="hero-title">
         <div className="shell hero-inner">
           <div className="hero-copy">
             <p className="eyebrow" lang="en">
@@ -61,7 +61,6 @@ export default function Home() {
               일상 속, 식물이 건네는 특별한 이야기가 시작됩니다.
             </p>
           </div>
-          <ImagePlaceholder label="히어로 이미지" className="hero-image" />
         </div>
       </section>
 
