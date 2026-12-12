@@ -1,7 +1,13 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
-import { stories } from "./catalog";
+import { PostImage } from "./community-page/parts";
+import { feedOrder } from "./community-page/pagination";
+import { allPosts } from "./community-page/posts";
 import HerbSection from "./herb-section";
-import { heroPhoto, Icon, ImagePlaceholder, routes, SectionIntro, TextLink } from "./ui";
+import { heroPhoto, Icon, routes, SectionIntro, TextLink } from "./ui";
+
+// The community feed's first four posts (same order as page 1), each opening its post page.
+const stories = feedOrder(allPosts).slice(0, 4);
 
 const recipeSteps: { title: string; detail: ReactNode }[] = [
   {
@@ -126,14 +132,14 @@ export default function Home() {
             </div>
             <div className="story-grid">
               {stories.map((story) => (
-                <article id={story.id} key={story.id} className="story-card">
+                <Link key={story.id} href={`${routes.community}/${story.id}`} className="story-card">
                   <div className="story-media">
-                    <ImagePlaceholder label="리뷰 이미지" />
+                    <PostImage id={story.id} title={story.title} />
                     <span className="story-tag">{story.category}</span>
                   </div>
                   <div className="story-copy">
                     <h3>{story.title}</h3>
-                    <p>{story.description}</p>
+                    <p>{story.excerpt}</p>
                     <div className="story-stats">
                       <span>
                         <Icon name="heart" size={15} />
@@ -147,7 +153,7 @@ export default function Home() {
                       </span>
                     </div>
                   </div>
-                </article>
+                </Link>
               ))}
             </div>
           </div>

@@ -520,8 +520,15 @@
     position: relative;
     aspect-ratio: 1.18 / 1;
   }
-  .story-media .image-placeholder {
-    background: #e8e0d1;
+  .story-media .post-photo {
+    height: 100%;
+  }
+  .story-card {
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+  }
+  .story-card:hover {
+    border-color: #c4b090;
+    box-shadow: 0 4px 10px #68563e1f;
   }
   .story-tag {
     position: absolute;
@@ -547,6 +554,10 @@
     word-break: keep-all;
   }
   .story-copy p {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
     margin-top: 5px;
     color: #726253;
     font-size: 11px;

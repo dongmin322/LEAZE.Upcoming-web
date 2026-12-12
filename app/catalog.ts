@@ -18,38 +18,3 @@ export type Plant = (typeof plants)[number];
 export function filterPlants(category: Category) {
   return plants.filter((plant) => category === "전체" || plant.category === category);
 }
-
-export const stories = [
-  {
-    id: "garden-afternoon",
-    category: "일상",
-    title: "햇살을 머금은 정원의 오후",
-    description: "부드러운 카모마일 향이 머무는 평온한 티타임.",
-    likes: 124,
-    comments: 18,
-  },
-  {
-    id: "rainy-day-blend",
-    category: "레시피",
-    title: "비 오는 날의 허브 블렌딩",
-    description: "비 오는 날, 마음을 채우는 따뜻한 향의 조합.",
-    likes: 89,
-    comments: 12,
-  },
-  {
-    id: "small-changes",
-    category: "이야기",
-    title: "식물이 알려준 작은 변화",
-    description: "식물이 건네는 다정한 일상의 이야기.",
-    likes: 210,
-    comments: 25,
-  },
-  {
-    id: "green-desk",
-    category: "나의 기록",
-    title: "초록이 있는 책상 풍경",
-    description: "식물과 책이 함께하는 나만의 작은 공간.",
-    likes: 97,
-    comments: 14,
-  },
-];
