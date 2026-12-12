@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import "./globals.css";
 import Header from "./header";
+import PageViews from "./page-views";
 import { brand, helpItems, routes, Wordmark } from "./ui";
 
 export const metadata: Metadata = {
@@ -82,6 +83,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Header />
         {children}
         <Footer />
+        <PageViews />
       </body>
     </html>
   );

@@ -110,6 +110,16 @@ export default function MemberDashboard() {
         </p>
       )}
 
+      {me?.suspension && (
+        <p className="doc-draft mb-notice" role="note">
+          <b>{me.suspension.permanent ? "이용 정지" : "활동 정지"}</b>{" "}
+          {me.suspension.permanent
+            ? "이 계정은 커뮤니티 이용이 영구 정지됐어요."
+            : `${new Date(me.suspension.until).toLocaleDateString("ko-KR")}까지 글·댓글·좋아요를 쓸 수 없어요.`}
+          {me.suspension.reason && ` 사유: ${me.suspension.reason}`} 이의가 있으면 문의하기로 알려 주세요.
+        </p>
+      )}
+
       {notice && (
         <p className="doc-draft mb-notice" role="status">
           {notice}

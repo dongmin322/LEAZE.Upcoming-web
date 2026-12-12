@@ -32,6 +32,11 @@ jobs:
       - run: npm ci
       - name: Audit production dependencies
         run: npm audit --omit=dev --audit-level=high
+      # Encyclopedia edits saved in the admin console (leaze-api) go into app/botanicals.json before the build.
+      - name: Apply encyclopedia edits
+        run: node scripts/apply-botanical-edits.mjs
+        env:
+          NEXT_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL }}
       - run: npm run build
         env:
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}

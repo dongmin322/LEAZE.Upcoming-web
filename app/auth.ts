@@ -11,7 +11,7 @@ const tokenKey = "herba-auth-token";
 const nextKey = "herba-login-next";
 
 // email is null without an email login; google says whether a Google account is linked;
-// joinedAt (ms) is null until signup is finished.
+// joinedAt (ms) is null until signup is finished. suspension is set while an admin has suspended or banned the account.
 export type Me = {
   id: string;
   name: string;
@@ -21,6 +21,7 @@ export type Me = {
   admin: boolean;
   signedUp: boolean;
   joinedAt: number | null;
+  suspension: { until: number; permanent: boolean; reason: string } | null;
 };
 
 export const getToken = () => {
