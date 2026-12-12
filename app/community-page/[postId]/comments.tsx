@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import { loadMe } from "../../auth";
 import { Icon } from "../../ui";
 import type { Comment } from "../posts";
 
@@ -40,15 +41,20 @@ export default function Comments({
   const [text, setText] = useState("");
   const [notice, setNotice] = useState("");
 
+  // New comments carry the member's nickname; visitors who are not logged in are "나".
+  const [author, setAuthor] = useState("나");
   useEffect(() => {
     setLocal(loadLocal(postId));
   }, [postId]);
+  useEffect(() => {
+    loadMe().then((me) => me?.signedUp && setAuthor(me.name));
+  }, []);
 
   function submit(event: FormEvent) {
     event.preventDefault();
     const value = text.trim();
     if (!value) return;
-    const next = [...local, { author: "나", time: "방금", text: value.slice(0, maxLength) }];
+    const next = [...local, { author, time: "방금", text: value.slice(0, maxLength) }];
     try {
       localStorage.setItem(storageKey(postId), JSON.stringify(next));
       setNotice("");

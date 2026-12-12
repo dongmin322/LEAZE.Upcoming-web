@@ -10,7 +10,8 @@ const api = process.env.NEXT_PUBLIC_API_URL ?? "";
 const tokenKey = "herba-auth-token";
 const nextKey = "herba-login-next";
 
-export type Me = { id: string; name: string; signedUp: boolean };
+// email is null for Google accounts; joinedAt (ms) is null until signup is finished.
+export type Me = { id: string; name: string; email: string | null; signedUp: boolean; joinedAt: number | null };
 
 export const getToken = () => {
   try {
