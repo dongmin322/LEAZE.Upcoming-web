@@ -654,6 +654,14 @@
   }
 }
 
+/* The header shows its menu links from 801px up, so the menu button is only for narrow screens. */
+@media (min-width: 801px) {
+  .menu-button,
+  .menu-panel {
+    display: none;
+  }
+}
+
 @media (max-width: 800px) {
   .header-inner {
     grid-template-columns: 1fr auto;

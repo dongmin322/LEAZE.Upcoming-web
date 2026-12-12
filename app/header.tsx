@@ -72,12 +72,13 @@ export default function Header() {
               >
                 <Icon name="profile" size={23} />
               </Link>
+              {/* Only on narrow screens, where the menu links above are hidden (globals.css .menu-button). */}
               <button
                 type="button"
                 aria-label={panel === "menu" ? "메뉴 닫기" : "메뉴 열기"}
                 aria-expanded={panel === "menu"}
                 aria-controls="header-menu"
-                className="icon-button"
+                className="icon-button menu-button"
                 onClick={() => setPanel(panel === "menu" ? null : "menu")}
               >
                 <Icon name={panel === "menu" ? "close" : "menu"} size={23} />
