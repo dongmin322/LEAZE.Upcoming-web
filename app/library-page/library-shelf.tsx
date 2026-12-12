@@ -6,7 +6,7 @@ import { SideTitle } from "../community-page/parts";
 import { plants } from "../recipe-page/blend-data";
 import { blendColor, recipeStory } from "../recipe-page/blending";
 import { loadNotes, syncLibrary } from "../recipe-page/library";
-import { Icon, ImagePlaceholder, routes } from "../ui";
+import { asset, Icon, routes } from "../ui";
 import { sharedRecipes } from "./shared-recipes";
 
 const tabs = ["전체", "내 레시피", "이웃의 레시피"] as const;
@@ -123,7 +123,14 @@ export default function LibraryShelf() {
 
         <section className="cm-side-card cm-challenge" aria-labelledby="library-note-title">
           <SideTitle id="library-note-title">서재 안내</SideTitle>
-          <ImagePlaceholder label="안내 이미지" className="cm-challenge-photo" />
+          {/* eslint-disable-next-line @next/next/no-img-element -- static export, images are unoptimized anyway */}
+          <img
+            src={asset("/library/library-guide.jpg")}
+            alt="라벤더, 캐모마일, 레몬밤을 그린 세 장의 레시피 카드"
+            className="post-photo cm-challenge-photo"
+            loading="lazy"
+            decoding="async"
+          />
           <p>
             로그인하면 내 레시피가 계정에 함께 저장돼요.
             <br />
