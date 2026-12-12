@@ -1,5 +1,5 @@
 // Stories written with the write form, stored by the leaze-api Worker (NEXT_PUBLIC_API_URL).
-// Anyone can read them; writing needs Google login (../auth.ts), and "mine" means the
+// Anyone can read them; writing needs login (../auth.ts), and "mine" means the
 // signed-in account wrote the post, which decides whether edit and delete show.
 
 import { apiCall, loadMe } from "../auth";

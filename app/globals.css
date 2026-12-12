@@ -3048,6 +3048,19 @@
     text-decoration: underline;
     text-underline-offset: 3px;
   }
+  .auth-or {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .auth-or::before,
+  .auth-or::after {
+    content: "";
+    flex: 1;
+    border-top: 1px solid var(--rule);
+  }
   .auth-error {
     color: #9a3b2c;
     font-size: 12px;

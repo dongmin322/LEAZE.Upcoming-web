@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { InputHTMLAttributes, ReactNode } from "react";
 import { asset } from "./ui";
 
 // Shared frame for the login (ME-01-001) and signup (ME-01-002) screens: a sunlit herb photo
@@ -45,5 +45,25 @@ export function GoogleButton({ label, onClick, disabled }: { label: string; onCl
       </svg>
       {label}
     </button>
+  );
+}
+
+// A labelled input whose error sits right under it (화면 상태 정의: 입력 오류).
+export function AuthField({
+  label,
+  error,
+  id,
+  ...input
+}: { label: string; error?: string; id: string } & InputHTMLAttributes<HTMLInputElement>) {
+  return (
+    <label className="auth-field">
+      <span>{label}</span>
+      <input {...input} aria-invalid={!!error} aria-describedby={error ? `${id}-error` : undefined} />
+      {error && (
+        <small id={`${id}-error`} className="auth-error">
+          {error}
+        </small>
+      )}
+    </label>
   );
 }

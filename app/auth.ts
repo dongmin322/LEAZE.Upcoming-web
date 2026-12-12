@@ -1,4 +1,4 @@
-// Login with Google through the leaze-api Worker (NEXT_PUBLIC_API_URL).
+// Login with Google or email + password through the leaze-api Worker (NEXT_PUBLIC_API_URL).
 // The site and the API are different sites, so a cookie would be blocked as third-party:
 // the Worker hands back a short-lived token (1 day) that lives in localStorage and goes out
 // as a Bearer header. Anything that can run script on this site could read it, so never
@@ -67,17 +67,29 @@ export function takeNext() {
 
 export type Signup = { name: string; age: boolean; terms: boolean; privacy: boolean };
 
-// Throws with `field` ("name" | "consent") so the form can put the message under that input.
-export async function signup(form: Signup) {
-  const response = await fetch(`${api}/api/me/signup`, {
+// Throws with `field` ("email" | "password" | "name" | "consent", or "") so a form can put the message under that input.
+async function formCall(path: string, body: object) {
+  const token = getToken();
+  const response = await fetch(api + path, {
     method: "POST",
-    headers: { "Content-Type": "application/json", Authorization: `Bearer ${getToken() ?? ""}` },
-    body: JSON.stringify(form),
+    headers: { "Content-Type": "application/json", ...(token && { Authorization: `Bearer ${token}` }) },
+    body: JSON.stringify(body),
   }).catch(() => null);
   if (!response) throw Object.assign(new Error("서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요."), { field: "" });
-  if (response.ok) return;
   const data = await response.json().catch(() => ({}));
-  throw Object.assign(new Error(data.error ?? "가입하지 못했어요."), { field: data.field ?? "" });
+  if (!response.ok) throw Object.assign(new Error(data.error ?? "요청을 처리하지 못했어요."), { field: data.field ?? "" });
+  return data;
+}
+
+// Finishes signup for a Google account (nickname and consents).
+export const signup = (form: Signup) => formCall("/api/me/signup", form).then(() => {});
+
+// Email accounts: signup and login both hand back the same kind of token as Google login.
+export async function register(form: Signup & { email: string; password: string }) {
+  setToken((await formCall("/api/auth/register", form)).token);
+}
+export async function emailLogin(email: string, password: string) {
+  setToken((await formCall("/api/auth/login", { email, password })).token);
 }
 
 export async function loadMe(): Promise<Me | null> {

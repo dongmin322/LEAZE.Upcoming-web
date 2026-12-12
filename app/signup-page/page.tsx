@@ -5,7 +5,7 @@ import SignupScreen from "./signup-screen";
 
 export const metadata: Metadata = { title: "회원가입", robots: { index: false } };
 
-// ME-01-002 회원가입: Google account, then nickname and the required consents (F-21). ?next= is kept.
+// ME-01-002 회원가입: email + password with nickname and consents in one form, or Google then nickname and consents (F-21). ?next= is kept.
 export default function SignupPage() {
   return (
     <AuthScreen
