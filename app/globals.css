@@ -3218,16 +3218,48 @@
 
 /* Admin console (app/admin-page). */
 @layer components {
-  .ac-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+  /* Console menu: a column on the left, a row of tabs on narrow screens. */
+  .ac-layout {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
   }
-  .ac-head h1 {
-    font: 500 26px / 1.3 var(--font-serif);
+  .ac-main {
+    min-width: 0;
+  }
+  .ac-nav {
+    position: sticky;
+    top: 16px;
+    padding-block: 24px;
+  }
+  .ac-nav h1 {
+    margin-bottom: 14px;
+    font: 500 22px / 1.3 var(--font-serif);
     letter-spacing: -0.04em;
+  }
+  .ac-nav ul {
+    display: grid;
+    gap: 4px;
+  }
+  .ac-nav button {
+    width: 100%;
+    padding: 9px 12px;
+    border-left: 3px solid transparent;
+    border-radius: 0 4px 4px 0;
+    color: var(--muted);
+    font-size: 14px;
+    text-align: left;
+  }
+  .ac-nav button:hover {
+    background: #ece4d2;
+    color: var(--ink);
+  }
+  .ac-nav button[aria-current="page"] {
+    border-left-color: #464d34;
+    background: #ece4d2;
+    color: var(--ink);
+    font-weight: 600;
   }
   .ac-toolbar {
     display: flex;
@@ -3511,6 +3543,27 @@
     text-align: right;
   }
   @media (max-width: 900px) {
+    .ac-layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+    .ac-nav {
+      position: static;
+      padding-bottom: 0;
+    }
+    .ac-nav ul {
+      display: flex;
+      overflow-x: auto;
+    }
+    .ac-nav button {
+      border-left: 0;
+      border-bottom: 3px solid transparent;
+      border-radius: 4px 4px 0 0;
+      white-space: nowrap;
+    }
+    .ac-nav button[aria-current="page"] {
+      border-bottom-color: #464d34;
+    }
     .ac-split,
     .ac-grid {
       grid-template-columns: minmax(0, 1fr);

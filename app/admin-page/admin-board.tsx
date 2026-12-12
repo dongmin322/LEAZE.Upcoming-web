@@ -50,17 +50,20 @@ export default function AdminBoard() {
   };
 
   return (
-    <div className="shell mb-content">
-      <div className="ac-head">
+    <div className="shell ac-layout">
+      <nav className="ac-nav" aria-label="관리 메뉴">
         <h1>관리 콘솔</h1>
-        <div className="filters" role="group" aria-label="관리 메뉴">
+        <ul>
           {tabs.map(([id, label]) => (
-            <button key={id} type="button" aria-pressed={tab === id} onClick={() => open(id)}>
-              {label}
-            </button>
+            <li key={id}>
+              <button type="button" aria-current={tab === id ? "page" : undefined} onClick={() => open(id)}>
+                {label}
+              </button>
+            </li>
           ))}
-        </div>
-      </div>
+        </ul>
+      </nav>
+      <div className="mb-content ac-main">
       {status && (
         <p className="doc-draft mb-notice" role="status">
           {status}
@@ -70,6 +73,7 @@ export default function AdminBoard() {
       {tab === "members" && <AdminMembers say={setStatus} />}
       {tab === "plants" && <AdminPlants say={setStatus} />}
       {tab === "reports" && <AdminReports say={setStatus} />}
+      </div>
     </div>
   );
 }

@@ -15,8 +15,8 @@ export default function Header() {
   const typed = query.trim().length > 0;
   const results = runSearch(scope, query);
 
-  // Login and signup screens keep only the logo (기획서 GNB 규칙).
-  const bare = [routes.login, routes.signup].some((route) => pathname.startsWith(route));
+  // Login and signup screens keep only the logo (기획서 GNB 규칙); so does the admin console, which has its own menu.
+  const bare = [routes.login, routes.signup, routes.admin].some((route) => pathname.startsWith(route));
   // A stored token is enough to choose the profile link; the member page checks it for real.
   const [signedIn, setSignedIn] = useState(false);
 
