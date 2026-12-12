@@ -9,6 +9,7 @@ export const metadata: Metadata = { title: "로그인", robots: { index: false }
 export default function LoginPage() {
   return (
     <AuthScreen
+      image="login"
       eyebrow="A little nature, every day"
       title="다시, 식물의 이야기로"
       description={

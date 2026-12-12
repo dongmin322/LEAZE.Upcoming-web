@@ -1,15 +1,17 @@
 import type { InputHTMLAttributes, ReactNode } from "react";
 import { asset } from "./ui";
 
-// Shared frame for the login (ME-01-001) and signup (ME-01-002) screens: a sunlit herb photo
-// behind a paper card, as in the screen mockups. The header shows only the logo here (header.tsx).
+// Shared frame for the login (ME-01-001) and signup (ME-01-002) screens: a watercolor backdrop
+// (public/auth/<image>.jpg) behind a paper card. The header shows only the logo here (header.tsx).
 export function AuthScreen({
   eyebrow,
   title,
   description,
   cardTitle,
+  image,
   children,
 }: {
+  image: "login" | "signup";
   eyebrow: string;
   title: ReactNode;
   description: ReactNode;
@@ -17,7 +19,7 @@ export function AuthScreen({
   children: ReactNode;
 }) {
   return (
-    <main className="auth-page" style={{ backgroundImage: `url(${asset("/community/challenge-window-garden.jpg")})` }}>
+    <main className="auth-page" style={{ backgroundImage: `url(${asset(`/auth/${image}.jpg`)})` }}>
       <div className="auth-inner">
         <p className="eyebrow" lang="en">
           {eyebrow}

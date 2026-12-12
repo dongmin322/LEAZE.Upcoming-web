@@ -9,6 +9,7 @@ export const metadata: Metadata = { title: "회원가입", robots: { index: fals
 export default function SignupPage() {
   return (
     <AuthScreen
+      image="signup"
       eyebrow="Join us"
       title={
         <>
