@@ -3,12 +3,13 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Icon, routes } from "../ui";
-import { loadMyPosts, type MyPost } from "./my-posts";
+import { loadPosts, type MyPost } from "./my-posts";
 import { feedOrder, pageButtons, pageCount, pageRange } from "./pagination";
 import { PostMeta, PostVisual, Reactions } from "./parts";
 import { allPosts, categories, type Category, type Post } from "./posts";
 
-// Posts written in this browser open on the single ?id= page that offers edit and delete.
+// Posts stored on the server have no build-time page, so they open on the single ?id= page
+// (which offers edit and delete when this browser wrote them).
 const postHref = (post: Post) =>
   "mine" in post ? `${routes.communityMine}?id=${post.id}` : `${routes.community}/${post.id}`;
 
@@ -23,12 +24,15 @@ export default function CommunityFeed() {
   const [category, setCategory] = useState<Category>("전체");
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
-  // This browser's own posts come from localStorage, so read them after mount.
+  // Visitors' posts come from the API after mount; if it is unreachable the samples still show.
   const [mine, setMine] = useState<MyPost[]>([]);
-  useEffect(() => setMine(loadMyPosts()), []);
+  const [loadError, setLoadError] = useState("");
+  useEffect(() => {
+    loadPosts().then(setMine, (reason: Error) => setLoadError(reason.message));
+  }, []);
   const term = query.trim().toLowerCase();
 
-  // Newest first (own posts are always newer than the samples, which are already in order),
+  // Newest first (visitors' posts are always newer than the samples, which are already in order),
   // then the most-liked post moves to the top as the featured post of page 1.
   const ordered = feedOrder(
     [...mine, ...allPosts].filter((post) =>
@@ -148,6 +152,8 @@ export default function CommunityFeed() {
               </div>
             </article>
           ))}
+
+          {loadError && <p className="cm-empty" role="status">{loadError}</p>}
 
           {total === 0 && (
             <p className="cm-empty">조건에 맞는 이야기가 없습니다.</p>

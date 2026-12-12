@@ -9,15 +9,15 @@ import { categories } from "../posts";
 
 const blank: Draft = { category: "일상", title: "", body: "", tags: "" };
 
-// Posts are saved in this browser (see my-posts.ts). With ?edit=<id> the form edits that post.
+// Posts are saved on the server (see my-posts.ts). With ?edit=<id> the form edits that post.
 export default function WriteForm() {
   const router = useRouter();
   const editId = useSearchParams().get("edit");
   const [draft, setDraft] = useState<Draft>(blank);
   const [error, setError] = useState("");
+  const [saving, setSaving] = useState(false);
   useEffect(() => {
-    const saved = editId ? loadDraft(editId) : null;
-    if (saved) setDraft(saved);
+    if (editId) loadDraft(editId).then((saved) => saved && setDraft(saved));
   }, [editId]);
   const set = (field: keyof Draft) => (event: { target: { value: string } }) =>
     setDraft((current) => ({ ...current, [field]: event.target.value }));
@@ -25,13 +25,15 @@ export default function WriteForm() {
   return (
     <form
       className="hp-form"
-      onSubmit={(event) => {
+      onSubmit={async (event) => {
         event.preventDefault();
+        setSaving(true);
         try {
-          saveMyPost(draft, editId ?? undefined);
-          router.push(editId ? `${routes.communityMine}?id=${editId}` : routes.community);
+          const id = await saveMyPost(draft, editId ?? undefined);
+          router.push(`${routes.communityMine}?id=${id}`);
         } catch (reason) {
           setError(reason instanceof Error ? reason.message : "이야기를 저장하지 못했어요.");
+          setSaving(false);
         }
       }}
     >
@@ -82,11 +84,11 @@ export default function WriteForm() {
               <Link href={routes.communityRules} className="doc-inline-link">
                 함께 지키는 약속
               </Link>
-              을 확인해 주세요. 이야기는 이 브라우저에 저장돼요.
+              을 확인해 주세요. 올린 이야기는 모두에게 보이고, 수정·삭제는 글을 쓴 이 브라우저에서만 할 수 있어요.
             </>
           )}
         </p>
-        <button type="submit" className="cm-button">
+        <button type="submit" className="cm-button" disabled={saving}>
           <Icon name="pen" size={15} />
           {editId ? "수정 완료" : "이야기 올리기"}
         </button>

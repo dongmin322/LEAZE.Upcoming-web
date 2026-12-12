@@ -5,22 +5,26 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Icon, routes } from "../../ui";
 import Comments from "../[postId]/comments";
-import { deleteMyPost, loadMyPosts, type MyPost } from "../my-posts";
+import { deleteMyPost, loadPost, type MyPost } from "../my-posts";
 import { PostArticle } from "../parts";
 
 export default function MyPostView() {
   const id = useSearchParams().get("id");
   const router = useRouter();
-  // undefined while reading localStorage, null when this browser has no such post.
+  // undefined while loading, null when the server has no such post.
   const [post, setPost] = useState<MyPost | null | undefined>(undefined);
-  useEffect(() => setPost(loadMyPosts().find((item) => item.id === id) ?? null), [id]);
+  const [error, setError] = useState("");
+  useEffect(() => {
+    if (id) loadPost(id).then(setPost);
+    else setPost(null);
+  }, [id]);
 
   if (post === undefined) return null;
   if (post === null)
     return (
       <div className="shell cmd-layout">
         <p className="cm-empty">
-          이 브라우저에서 찾을 수 없는 이야기예요. 삭제되었거나 다른 기기에서 쓴 글일 수 있어요.{" "}
+          찾을 수 없는 이야기예요. 삭제되었거나 서버에 연결하지 못했을 수 있어요.{" "}
           <Link href={routes.community} className="doc-inline-link">
             커뮤니티로 돌아가기
           </Link>
@@ -39,6 +43,7 @@ export default function MyPostView() {
       <PostArticle
         post={post}
         actions={
+          post.mine && (
           <>
             <Link href={`${routes.communityWrite}?edit=${post.id}`} className="cmd-action">
               <Icon name="pen" size={14} />
@@ -47,18 +52,25 @@ export default function MyPostView() {
             <button
               type="button"
               className="cmd-action cmd-action-danger"
-              onClick={() => {
+              onClick={async () => {
                 if (!window.confirm("이 이야기를 삭제할까요? 삭제한 글은 되돌릴 수 없어요.")) return;
-                deleteMyPost(post.id);
-                router.push(routes.community);
+                try {
+                  await deleteMyPost(post.id);
+                  router.push(routes.community);
+                } catch (reason) {
+                  setError(reason instanceof Error ? reason.message : "삭제하지 못했어요.");
+                }
               }}
             >
               <Icon name="close" size={14} />
               삭제
             </button>
           </>
+          )
         }
       />
+
+      {error && <p className="cm-empty" role="status">{error}</p>}
 
       <Comments postId={post.id} total={post.comments} recent={post.recentComments} />
 

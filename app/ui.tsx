@@ -17,7 +17,7 @@ export const routes = {
   privacy: "/privacy-page",
   communityWrite: "/community-page/write",
   communityRules: "/community-page/rules",
-  communityMine: "/community-page/my", // ?id=<post id>: a post written in this browser
+  communityMine: "/community-page/my", // ?id=<post id>: a post stored on the server
 };
 
 // Help center sections. Reached only from the footer (not the GNB): the footer opens each

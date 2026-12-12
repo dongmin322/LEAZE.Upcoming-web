@@ -4,20 +4,21 @@ import { brand } from "../ui";
 
 export const metadata: Metadata = { title: "개인정보처리방침" };
 
-// Written to match what the static site actually does today: no accounts, no server,
-// notes in localStorage, fonts from Google Fonts. Update it when that changes.
+// Written to match what the site actually does today: no accounts, community posts on the
+// leaze-api Worker (Cloudflare), other notes in localStorage, fonts from Google Fonts. Update it when that changes.
 const sections: [string, string[]][] = [
   [
     "1. 수집하는 정보",
     [
-      `${brand}는 현재 회원 가입을 받지 않으며, 이름·이메일 등 개인을 알아볼 수 있는 정보를 서버로 수집하지 않습니다.`,
+      `${brand}는 현재 회원 가입을 받지 않으며, 이름·이메일 등 개인을 알아볼 수 있는 정보를 수집하지 않습니다.`,
+      "커뮤니티에 올린 이야기(분류, 제목, 내용, 태그, 올린 시각)는 모든 방문자가 볼 수 있도록 서버에 저장됩니다. 이야기에 개인정보를 적지 말아 주세요.",
       "문의하기 양식은 아직 접수 기능이 없어, 입력한 내용은 어디에도 전송되거나 저장되지 않습니다.",
     ],
   ],
   [
     "2. 브라우저에 저장되는 정보",
     [
-      "서재에 저장한 레시피, 원물 비율, 표지 사진, 커뮤니티에 올린 이야기와 댓글은 이용자의 브라우저 저장 공간(localStorage)에만 보관됩니다.",
+      "서재에 저장한 레시피, 원물 비율, 표지 사진, 커뮤니티 댓글, 내가 쓴 이야기의 수정 열쇠는 이용자의 브라우저 저장 공간(localStorage)에만 보관됩니다.",
       "이 정보는 서비스 운영자도 볼 수 없으며, 브라우저 설정에서 사이트 데이터를 지우면 바로 삭제됩니다.",
     ],
   ],
@@ -26,11 +27,15 @@ const sections: [string, string[]][] = [
     [
       "글꼴은 Google Fonts에서 불러옵니다. 이 과정에서 접속 IP 주소 등 기본 접속 정보가 Google에 전달될 수 있습니다.",
       "사이트는 GitHub Pages로 제공되며, GitHub가 서비스 운영을 위해 접속 기록을 처리할 수 있습니다.",
+      "커뮤니티 이야기는 Cloudflare(해외 사업자)의 서버에 저장되며, 과도한 요청을 막기 위해 접속 IP 주소가 잠시 처리될 수 있습니다.",
     ],
   ],
   [
     "4. 이용자의 권리",
-    ["브라우저에 저장된 정보는 이용자가 언제든 직접 확인하고 삭제할 수 있습니다."],
+    [
+      "브라우저에 저장된 정보는 이용자가 언제든 직접 확인하고 삭제할 수 있습니다.",
+      "올린 이야기는 글을 쓴 브라우저에서 언제든 수정하거나 삭제할 수 있습니다. 브라우저 데이터를 지우면 수정 열쇠도 함께 지워져, 그 이야기는 더 이상 수정하거나 삭제할 수 없습니다.",
+    ],
   ],
   [
     "5. 방침의 변경",

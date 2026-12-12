@@ -1,33 +1,52 @@
-// Stories written with the write form. GitHub Pages has no server, so they live in this
-// browser's localStorage; "mine" means "written in this browser", which is what decides
-// whether a post shows edit and delete.
+// Stories written with the write form, stored by the leaze-api Worker (NEXT_PUBLIC_API_URL).
+// Writing needs no login: the server answers each new post with an edit key, which this browser
+// keeps in localStorage. "mine" means "this browser holds the key", which decides edit and delete.
 
 import { timeAgo } from "./pagination";
-import { categories, type Post } from "./posts";
+import { type Post } from "./posts";
 
-const storageKey = "herba-community-posts";
-const postLimit = 50;
+const api = process.env.NEXT_PUBLIC_API_URL ?? "";
+const keysStorage = "herba-community-keys";
 
-export type MyPost = Post & { mine: true; createdAt: number };
+export type MyPost = Post & { mine: boolean; createdAt: number };
 export type Draft = { category: Post["category"]; title: string; body: string; tags: string };
+type Stored = { id: string; created_at: number } & Draft;
 
-function fromDraft(draft: Draft, id: string, createdAt: number): MyPost {
-  const body = draft.body
+function readKeys(): Record<string, string> {
+  try {
+    const value: unknown = JSON.parse(localStorage.getItem(keysStorage) ?? "{}");
+    return value && typeof value === "object" ? (value as Record<string, string>) : {};
+  } catch {
+    return {};
+  }
+}
+
+function writeKeys(keys: Record<string, string>) {
+  try {
+    localStorage.setItem(keysStorage, JSON.stringify(keys));
+  } catch {
+    throw new Error("브라우저 저장 공간이 부족해 수정 열쇠를 저장하지 못했습니다.");
+  }
+}
+
+function toPost(stored: Stored, keys: Record<string, string>): MyPost {
+  const mine = stored.id in keys;
+  const body = stored.body
     .split(/\n\s*\n|\n/)
     .map((line) => line.trim())
     .filter(Boolean);
   return {
-    mine: true,
-    id,
-    createdAt,
-    author: "나",
-    authorNote: "이 브라우저에서 쓴 이야기",
-    time: timeAgo(createdAt),
-    category: draft.category,
-    title: draft.title.trim(),
+    mine,
+    id: stored.id,
+    createdAt: stored.created_at,
+    author: mine ? "나" : "이웃",
+    authorNote: mine ? "이 브라우저에서 쓴 이야기" : "LEAZE 커뮤니티",
+    time: timeAgo(stored.created_at),
+    category: stored.category,
+    title: stored.title,
     excerpt: body.join(" ").slice(0, 120),
     body,
-    tags: draft.tags
+    tags: stored.tags
       .split(/[\s,#]+/)
       .map((tag) => tag.trim())
       .filter(Boolean)
@@ -38,64 +57,58 @@ function fromDraft(draft: Draft, id: string, createdAt: number): MyPost {
   };
 }
 
-// Stored data can be edited by anyone with the browser open, so keep only well-formed posts.
-function isStored(value: unknown): value is { id: string; createdAt: number; draft: Draft } {
-  if (!value || typeof value !== "object") return false;
-  const item = value as Record<string, unknown>;
-  const draft = item.draft as Record<string, unknown> | undefined;
-  return (
-    typeof item.id === "string" &&
-    typeof item.createdAt === "number" &&
-    !!draft &&
-    categories.includes(draft.category as Post["category"]) &&
-    draft.category !== "전체" &&
-    typeof draft.title === "string" &&
-    typeof draft.body === "string" &&
-    typeof draft.tags === "string"
-  );
+async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
+  let response: Response;
+  try {
+    response = await fetch(api + path, {
+      ...init,
+      headers: { "Content-Type": "application/json", ...init.headers },
+    });
+  } catch {
+    throw new Error("서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.");
+  }
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error ?? "요청을 처리하지 못했어요.");
+  return data as T;
 }
 
-function read() {
-  try {
-    const value: unknown = JSON.parse(localStorage.getItem(storageKey) ?? "[]");
-    return Array.isArray(value) ? value.filter(isStored).slice(0, postLimit) : [];
-  } catch {
-    return [];
-  }
-}
-
-function write(items: ReturnType<typeof read>) {
-  try {
-    localStorage.setItem(storageKey, JSON.stringify(items));
-  } catch {
-    throw new Error("브라우저 저장 공간이 부족해 저장하지 못했습니다.");
-  }
-}
+const auth = (id: string) => ({ Authorization: `Bearer ${readKeys()[id] ?? ""}` });
 
 // Newest first.
-export function loadMyPosts(): MyPost[] {
-  return read()
-    .sort((a, b) => b.createdAt - a.createdAt)
-    .map(({ id, createdAt, draft }) => fromDraft(draft, id, createdAt));
+export async function loadPosts(): Promise<MyPost[]> {
+  const keys = readKeys();
+  return (await call<Stored[]>("/api/posts")).map((stored) => toPost(stored, keys));
 }
 
-export function loadDraft(id: string) {
-  return read().find((item) => item.id === id)?.draft ?? null;
-}
-
-export function saveMyPost(draft: Draft, id?: string) {
-  const items = read();
-  const existing = items.find((item) => item.id === id);
-  if (existing) {
-    existing.draft = draft;
-  } else {
-    if (items.length >= postLimit) throw new Error("이 브라우저에 저장할 수 있는 이야기 수를 넘었어요.");
-    items.push({ id: `my-${crypto.randomUUID()}`, createdAt: Date.now(), draft });
+export async function loadPost(id: string): Promise<MyPost | null> {
+  try {
+    return toPost(await call<Stored>(`/api/posts/${encodeURIComponent(id)}`), readKeys());
+  } catch {
+    return null;
   }
-  write(items);
 }
 
-export function deleteMyPost(id: string) {
-  write(read().filter((item) => item.id !== id));
+// Only a post this browser can edit fills the form.
+export async function loadDraft(id: string): Promise<Draft | null> {
+  if (!(id in readKeys())) return null;
+  const post = await call<Stored>(`/api/posts/${encodeURIComponent(id)}`).catch(() => null);
+  return post && { category: post.category, title: post.title, body: post.body, tags: post.tags };
+}
+
+// Returns the post id.
+export async function saveMyPost(draft: Draft, id?: string): Promise<string> {
+  if (id) {
+    await call(`/api/posts/${encodeURIComponent(id)}`, { method: "PUT", headers: auth(id), body: JSON.stringify(draft) });
+    return id;
+  }
+  const created = await call<{ id: string; editKey: string }>("/api/posts", { method: "POST", body: JSON.stringify(draft) });
+  writeKeys({ ...readKeys(), [created.id]: created.editKey });
+  return created.id;
+}
+
+export async function deleteMyPost(id: string) {
+  await call(`/api/posts/${encodeURIComponent(id)}`, { method: "DELETE", headers: auth(id) });
+  const { [id]: _removed, ...rest } = readKeys();
+  writeKeys(rest);
   localStorage.removeItem(`herba-community-comments:${id}`); // see [postId]/comments.tsx
 }
