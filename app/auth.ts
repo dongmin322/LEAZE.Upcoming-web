@@ -8,9 +8,9 @@ import { routes } from "./ui";
 
 const api = process.env.NEXT_PUBLIC_API_URL ?? "";
 const tokenKey = "herba-auth-token";
-const returnKey = "herba-login-return";
+const nextKey = "herba-login-next";
 
-export type Me = { id: string; name: string };
+export type Me = { id: string; name: string; signedUp: boolean };
 
 export const getToken = () => {
   try {
@@ -43,18 +43,41 @@ export async function apiCall<T>(path: string, init: RequestInit = {}): Promise<
   return data as T;
 }
 
-// Sends the visitor to Google and, after login, back to the page they were on (see login-page).
-export function startLogin() {
-  sessionStorage.setItem(returnKey, location.pathname + location.search);
+// `next` is a site route (no base path) to come back to, e.g. "/community-page/write".
+// Only a same-site path is accepted, so a crafted ?next= cannot send anyone elsewhere.
+export const safeNext = (next: string | null | undefined) =>
+  next?.startsWith("/") && !next.startsWith("//") && !next.startsWith("/\\") ? next : null;
+
+// Screens that need login send the visitor here (화면 상태 정의: 로그인 필요 → /login?next=).
+export const loginHref = (next: string) => `${routes.login}?next=${encodeURIComponent(next)}`;
+export const signupHref = (next: string) => `${routes.signup}?next=${encodeURIComponent(next)}`;
+
+// Google login leaves the site, so `next` waits in sessionStorage until the Worker sends the browser back.
+export function startLogin(next: string | null) {
+  sessionStorage.setItem(nextKey, safeNext(next) ?? routes.community);
   const back = `${location.origin}${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${routes.login}/`;
   location.href = `${api}/api/auth/google/start?return=${encodeURIComponent(back)}`;
 }
 
-// Only a same-site path is accepted, so the stored value cannot send anyone elsewhere.
-export function takeReturnPath() {
-  const path = sessionStorage.getItem(returnKey);
-  sessionStorage.removeItem(returnKey);
-  return path?.startsWith("/") && !path.startsWith("//") ? path : null;
+export function takeNext() {
+  const next = sessionStorage.getItem(nextKey);
+  sessionStorage.removeItem(nextKey);
+  return safeNext(next) ?? routes.community;
+}
+
+export type Signup = { name: string; age: boolean; terms: boolean; privacy: boolean };
+
+// Throws with `field` ("name" | "consent") so the form can put the message under that input.
+export async function signup(form: Signup) {
+  const response = await fetch(`${api}/api/me/signup`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${getToken() ?? ""}` },
+    body: JSON.stringify(form),
+  }).catch(() => null);
+  if (!response) throw Object.assign(new Error("서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요."), { field: "" });
+  if (response.ok) return;
+  const data = await response.json().catch(() => ({}));
+  throw Object.assign(new Error(data.error ?? "가입하지 못했어요."), { field: data.field ?? "" });
 }
 
 export async function loadMe(): Promise<Me | null> {

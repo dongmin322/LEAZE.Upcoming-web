@@ -3,8 +3,7 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import type { Me } from "../../auth";
-import LoginCard from "../../login-card";
+import { loadMe, loginHref, signupHref } from "../../auth";
 import { Icon, ImagePlaceholder, routes } from "../../ui";
 import { loadDraft, saveMyPost, type Draft } from "../my-posts";
 import { categories } from "../posts";
@@ -18,19 +17,26 @@ export default function WriteForm() {
   const [draft, setDraft] = useState<Draft>(blank);
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
-  // undefined while checking login; the form shows only to a signed-in visitor.
-  const [me, setMe] = useState<Me | null>();
+  // The form shows only to a member; others go to login or signup and come back here (?next=).
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const here = editId ? `${routes.communityWrite}?edit=${editId}` : routes.communityWrite;
+    loadMe().then((me) => {
+      if (!me) router.replace(loginHref(here));
+      else if (!me.signedUp) router.replace(signupHref(here));
+      else setReady(true);
+    });
+  }, [editId, router]);
   useEffect(() => {
     if (editId) loadDraft(editId).then((saved) => saved && setDraft(saved));
   }, [editId]);
   const set = (field: keyof Draft) => (event: { target: { value: string } }) =>
     setDraft((current) => ({ ...current, [field]: event.target.value }));
 
-  if (!me) return <LoginCard onChange={setMe} />;
+  if (!ready) return null;
 
   return (
     <>
-      <LoginCard onChange={setMe} />
       <form
         className="hp-form"
         onSubmit={async (event) => {

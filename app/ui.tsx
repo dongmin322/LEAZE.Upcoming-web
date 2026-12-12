@@ -18,7 +18,8 @@ export const routes = {
   communityWrite: "/community-page/write",
   communityRules: "/community-page/rules",
   communityMine: "/community-page/my", // ?id=<post id>: a post stored on the server
-  login: "/login-page", // Google login returns here with #token=...
+  login: "/login-page", // ME-01-001, ?next=<route>; Google login also returns here with #token=...
+  signup: "/signup-page", // ME-01-002, ?next=<route>
 };
 
 // Help center sections. Reached only from the footer (not the GNB): the footer opens each
