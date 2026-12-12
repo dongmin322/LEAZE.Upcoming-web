@@ -243,7 +243,7 @@ export default function MemberDashboard() {
               <dt>이메일 로그인</dt>
               <dd>
                 {me && !me.email ? (
-                  <button type="button" className="doc-inline-link" onClick={() => setAddingEmail(!addingEmail)}>
+                  <button type="button" className="doc-inline-link no-underline" onClick={() => setAddingEmail(!addingEmail)}>
                     추가하기
                   </button>
                 ) : (
@@ -307,7 +307,7 @@ export default function MemberDashboard() {
           )}
           {me?.admin && (
             <p className="mb-caption">
-              <Link href={routes.admin} className="doc-inline-link">
+              <Link href={routes.admin} className="doc-inline-link no-underline">
                 고객문의
               </Link>
             </p>
