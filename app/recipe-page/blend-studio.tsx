@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { categories as plantCategories } from "../catalog";
-import { Icon, ImagePlaceholder, PageHero, PlantImage } from "../ui";
+import { Icon, PageHero, PlantImage } from "../ui";
 import {
   blendColor,
   blendKey,
@@ -806,13 +806,10 @@ export default function BlendStudio({
                       alt={`${preset.title}에 추가한 사진`}
                       className="absolute inset-0 -z-20 size-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.04]"
                     />
-                  ) : note?.coverMode === "color" ? (
-                    <div className="absolute inset-0 -z-20">
-                      <TeaColor color={blendColor(recipePlants, note.amounts)} />
-                    </div>
                   ) : (
-                    <div className="absolute inset-0 -z-20 bg-[#e7dac4] text-ink">
-                      <ImagePlaceholder label="레시피 이미지" />
+                    // No photo: the blend's tea color (수색) fills the cover.
+                    <div className="absolute inset-0 -z-20">
+                      <TeaColor color={blendColor(recipePlants, note?.amounts)} />
                     </div>
                   )}
                   <div className="absolute inset-0 -z-10 bg-linear-to-t from-[#1f180f] from-2% via-[#241b12]/15 via-50% to-transparent" />

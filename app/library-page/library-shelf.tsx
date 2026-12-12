@@ -125,7 +125,7 @@ export default function LibraryShelf() {
           <SideTitle id="library-note-title">서재 안내</SideTitle>
           <ImagePlaceholder label="안내 이미지" className="cm-challenge-photo" />
           <p>
-            내 레시피는 이 브라우저에 저장돼요.
+            로그인하면 내 레시피가 계정에 함께 저장돼요.
             <br />
             표지와 비율은 레시피 페이지의
             <br />
@@ -148,14 +148,13 @@ function ShelfCard({ item }: { item: ShelfItem }) {
           // Covers are JPEG data URLs the recipe page made; next/image cannot optimise them.
           // eslint-disable-next-line @next/next/no-img-element
           <img src={item.cover.photo} alt={`${item.title} 표지`} />
-        ) : item.cover ? (
+        ) : (
+          // No photo: the blend's tea color (수색) fills the cover.
           <span
             className="lb-color"
             style={{ background: blendColor(recipePlants, item.amounts) }}
             aria-hidden="true"
           />
-        ) : (
-          <ImagePlaceholder label="레시피 표지" />
         )}
         <span className="lb-owner" data-mine={item.author === null || undefined}>
           {item.author ?? "내 레시피"}
