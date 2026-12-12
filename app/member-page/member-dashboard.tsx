@@ -308,7 +308,7 @@ export default function MemberDashboard() {
           {me?.admin && (
             <p className="mb-caption">
               <Link href={routes.admin} className="doc-inline-link">
-                관리자 페이지 (신고·문의)
+                고객문의
               </Link>
             </p>
           )}
