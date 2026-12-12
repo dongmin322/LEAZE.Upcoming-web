@@ -35,6 +35,8 @@ jobs:
       - run: npm run build
         env:
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          # Worker address from Settings > Secrets and variables > Actions > Variables. Public: never put a secret here.
+          NEXT_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL }}
       - name: Check exported site (blocks deploy on 404 links, leaked files or missing CSP)
         run: node scripts/check-export.mjs out
         env:
