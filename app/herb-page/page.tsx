@@ -12,6 +12,7 @@ export default function HerbPage() {
       <PageHero
         id="herb-hero-title"
         tone="herb"
+        photo="herb"
         eyebrow="Plant encyclopedia"
         script="Know every leaf"
         title={

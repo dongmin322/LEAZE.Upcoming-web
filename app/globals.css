@@ -2344,7 +2344,7 @@
    the copy). --hero-shade is the photo's left-edge color: a gradient of it keeps the copy readable
    where the photo is cropped, and a full tint covers the photo when the copy sits over it (≤800px). */
 .hero-photo {
-  --hero-shade: #1c1b10;
+  --hero-shade: #6b6531;
   background-color: var(--hero-shade);
   background-image: linear-gradient(90deg, var(--hero-shade) 22%, transparent 56%), var(--hero-photo);
   background-position: center;
@@ -2358,8 +2358,21 @@
       var(--hero-photo);
   }
 }
+.hero-photo[data-tone="recipe"] {
+  --hero-shade: #4d4719;
+}
+.hero-photo[data-tone="herb"] {
+  --hero-shade: #575022;
+}
+.hero-photo[data-tone="library"] {
+  --hero-shade: #544f22;
+}
+/* The recipe green would sink into the olive photo: use the home hero's gold. */
+.hero-photo[data-tone="recipe"] .hero-script {
+  color: #e0c698;
+}
 .hero-photo[data-tone="community"] {
-  --hero-shade: #f4ead9;
+  --hero-shade: #f8e7ce;
   color: #2f2b22;
 }
 .hero-photo[data-tone="community"] .hero-copy .eyebrow {

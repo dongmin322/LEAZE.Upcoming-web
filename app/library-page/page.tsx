@@ -11,6 +11,7 @@ export default function LibraryPage() {
       <PageHero
         id="library-hero-title"
         tone="library"
+        photo="library"
         eyebrow="Our shared library"
         script="Collected with care"
         title={
