@@ -320,7 +320,7 @@ export default function MemberDashboard() {
             {notifications.map((label) => (
               <li key={label}>
                 <label>
-                  <input type="checkbox" disabled />
+                  <input type="checkbox" />
                   {label}
                 </label>
               </li>
