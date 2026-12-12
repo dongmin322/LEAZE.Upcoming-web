@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { SideTitle } from "../community-page/parts";
 import { plants } from "../recipe-page/blend-data";
 import { blendColor, recipeStory } from "../recipe-page/blending";
-import { loadNotes } from "../recipe-page/library";
+import { loadNotes, syncLibrary } from "../recipe-page/library";
 import { Icon, ImagePlaceholder, routes } from "../ui";
 import { sharedRecipes } from "./shared-recipes";
 
@@ -25,10 +25,11 @@ type ShelfItem = {
 
 export default function LibraryShelf() {
   const [tab, setTab] = useState<Tab>("전체");
-  // Own notes live in this browser's localStorage (see recipe-page/library.ts), so read them after mount.
+  // Own notes live in this browser's localStorage (see recipe-page/library.ts), so read them after mount,
+  // and again once a member's notes have been synced from the account.
   const [mine, setMine] = useState<ShelfItem[] | null>(null);
-  useEffect(
-    () =>
+  useEffect(() => {
+    const show = () =>
       setMine(
         loadNotes()
           .filter((note) => note.saved)
@@ -46,9 +47,10 @@ export default function LibraryShelf() {
                   ? { color: true }
                   : null,
           })),
-      ),
-    [],
-  );
+      );
+    show();
+    syncLibrary().then(show);
+  }, []);
   const shared: ShelfItem[] = sharedRecipes.map((recipe) => ({ ...recipe, cover: null }));
 
   const all = [...(mine ?? []), ...shared];

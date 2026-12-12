@@ -2,18 +2,19 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { loadMe, type Me } from "../auth";
-import { loadPosts, type MyPost } from "../community-page/my-posts";
+import { addEmailLogin, apiCall, loadMe, startLink, updateProfile, type Me } from "../auth";
+import { loadPosts, loadReactions, type MyPost } from "../community-page/my-posts";
+import { timeAgo } from "../community-page/pagination";
 import { SideTitle } from "../community-page/parts";
 import { allPosts } from "../community-page/posts";
 import { plants } from "../recipe-page/blend-data";
 import type { LibraryNote } from "../recipe-page/blending";
-import { loadNotes } from "../recipe-page/library";
+import { loadNotes, syncLibrary } from "../recipe-page/library";
 import { Icon, routes } from "../ui";
 
-// Signed-in members see their own nickname, email, join date and stories. Visitors who are not
-// logged in see this SAMPLE MEMBER, one of the community's sample authors. Recipe numbers are
-// always real (this browser's saved notes).
+// Signed-in members see their own profile, stories, comments and likes, and can edit the profile and link
+// a second login (email or Google). Visitors who are not logged in see this SAMPLE MEMBER, one of the
+// community's sample authors. Recipe numbers are always real (saved notes, synced for members).
 const sample = {
   name: "초록서랍",
   intro: "식물과 함께하는 평범한 하루",
@@ -27,6 +28,11 @@ const day = (ms: number | null) => {
   return `${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, "0")}.${String(date.getDate()).padStart(2, "0")}`;
 };
 
+type MyComment = { id: string; post_id: string; body: string; created_at: number };
+const sampleIds = new Set(allPosts.map((post) => post.id));
+const postLink = (id: string) =>
+  sampleIds.has(id) ? `${routes.community}/${id}` : `${routes.communityMine}?id=${encodeURIComponent(id)}`;
+
 const notifications = ["내 글에 댓글이 달리면 알림", "이웃이 새 레시피를 공유하면 알림", "이벤트·소식 메일 받기"];
 
 export default function MemberDashboard() {
@@ -35,27 +41,48 @@ export default function MemberDashboard() {
   // undefined while checking login; null = not logged in (or signup unfinished): show the sample.
   const [me, setMe] = useState<Me | null>();
   const [stories, setStories] = useState<MyPost[]>([]);
-  useEffect(() => {
-    setNotes(loadNotes().filter((note) => note.saved));
+  const [comments, setComments] = useState<MyComment[]>([]);
+  const [likesOf, setLikesOf] = useState<Record<string, number>>({});
+  const [notice, setNotice] = useState("");
+  const [editing, setEditing] = useState(false);
+  const [addingEmail, setAddingEmail] = useState(false);
+
+  const refreshMe = () =>
     loadMe().then((value) => {
       const member = value?.signedUp ? value : null;
       setMe(member);
-      if (member) loadPosts().then((posts) => setStories(posts.filter((post) => post.mine)), () => {});
+      return member;
+    });
+  useEffect(() => {
+    // Back from linking Google: #linked=1 or #error=...; read once and clear it from the address bar.
+    const hash = new URLSearchParams(location.hash.slice(1));
+    if (hash.has("linked") || hash.has("error")) {
+      setNotice(hash.get("error") ?? "구글 계정을 연결했어요. 이제 구글로도 로그인할 수 있어요.");
+      history.replaceState(null, "", location.pathname);
+    }
+    setNotes(loadNotes().filter((note) => note.saved));
+    refreshMe().then((member) => {
+      if (!member) return;
+      syncLibrary().then(() => setNotes(loadNotes().filter((note) => note.saved)));
+      loadPosts().then((posts) => setStories(posts.filter((post) => post.mine)), () => {});
+      apiCall<MyComment[]>("/api/me/comments").then(setComments, () => {});
+      loadReactions().then((all) => setLikesOf(all.likes));
     });
   }, []);
   if (me === undefined) return null; // no flash of the sample member before the real one
 
   const member = me
-    ? { name: me.name, intro: "", joined: day(me.joinedAt), email: me.email ?? "구글 계정으로 로그인" }
+    ? { name: me.name, intro: me.intro, joined: day(me.joinedAt), email: me.email ?? "없음 (구글로 로그인)" }
     : sample;
   const myPosts = me
-    ? stories.map((post) => ({ ...post, href: `${routes.communityMine}?id=${encodeURIComponent(post.id)}` }))
-    : allPosts.filter((post) => post.author === member.name).map((post) => ({ ...post, href: `${routes.community}/${post.id}` }));
-  // Comments still live only in each browser, so only the sample member has some to list.
+    ? stories.map((post) => ({ ...post, likes: likesOf[post.id] ?? 0, href: postLink(post.id) }))
+    : allPosts.filter((post) => post.author === member.name).map((post) => ({ ...post, href: postLink(post.id) }));
   const myComments = me
-    ? []
+    ? comments.map((comment) => ({ key: comment.id, href: postLink(comment.post_id), text: comment.body, time: timeAgo(comment.created_at) }))
     : allPosts.flatMap((post) =>
-        post.recentComments.filter((comment) => comment.author === member.name).map((comment) => ({ post, comment })),
+        post.recentComments
+          .filter((comment) => comment.author === member.name)
+          .map((comment) => ({ key: `${post.id}-${comment.time}`, href: postLink(post.id), text: comment.text, time: comment.time })),
       );
   const likes = myPosts.reduce((sum, post) => sum + post.likes, 0);
 
@@ -83,17 +110,60 @@ export default function MemberDashboard() {
         </p>
       )}
 
+      {notice && (
+        <p className="doc-draft mb-notice" role="status">
+          {notice}
+        </p>
+      )}
+
       <section className="cm-side-card mb-profile" aria-labelledby="member-name">
         <div className="cm-avatar mb-avatar" aria-hidden="true" />
-        <div>
-          <h2 id="member-name">{member.name}</h2>
-          {member.intro && <p>{member.intro}</p>}
-          <span className="mb-joined">가입일 {member.joined}</span>
-        </div>
-        <button type="button" className="mb-edit" disabled title="로그인 기능 준비 중">
-          <Icon name="pen" size={14} />
-          프로필 수정
-        </button>
+        {me && editing ? (
+          <form
+            className="mb-profile-form"
+            onSubmit={async (event) => {
+              event.preventDefault();
+              const form = new FormData(event.currentTarget);
+              try {
+                await updateProfile({ name: String(form.get("name")).trim(), intro: String(form.get("intro")).trim() });
+                await refreshMe();
+                setEditing(false);
+                setNotice("프로필을 바꿨어요. 내가 쓴 이야기와 댓글에도 새 닉네임이 보여요.");
+              } catch (error) {
+                setNotice(error instanceof Error ? error.message : "프로필을 바꾸지 못했어요.");
+              }
+            }}
+          >
+            <label>
+              <span>닉네임</span>
+              <input name="name" defaultValue={me.name} required minLength={2} maxLength={12} autoComplete="nickname" />
+            </label>
+            <label>
+              <span>한 줄 소개</span>
+              <input name="intro" defaultValue={me.intro} maxLength={40} placeholder="예: 식물과 함께하는 평범한 하루" />
+            </label>
+            <div className="login-actions">
+              <button type="submit" className="cmd-action">
+                저장
+              </button>
+              <button type="button" className="cmd-action" onClick={() => setEditing(false)}>
+                취소
+              </button>
+            </div>
+          </form>
+        ) : (
+          <div>
+            <h2 id="member-name">{member.name}</h2>
+            {member.intro && <p>{member.intro}</p>}
+            <span className="mb-joined">가입일 {member.joined}</span>
+          </div>
+        )}
+        {!editing && (
+          <button type="button" className="mb-edit" disabled={!me} title={me ? undefined : "로그인하면 바꿀 수 있어요"} onClick={() => setEditing(true)}>
+            <Icon name="pen" size={14} />
+            프로필 수정
+          </button>
+        )}
       </section>
 
       <ul className="mb-kpis" aria-label="활동 요약">
@@ -152,10 +222,10 @@ export default function MemberDashboard() {
                 <time>{post.time}</time>
               </li>
             ))}
-            {myComments.map(({ post, comment }) => (
-              <li key={`${post.id}-${comment.time}`}>
+            {myComments.map((comment) => (
+              <li key={comment.key}>
                 <span className="hp-tag">댓글</span>
-                <Link href={`${routes.community}/${post.id}`}>{comment.text}</Link>
+                <Link href={comment.href}>{comment.text}</Link>
                 <time>{comment.time}</time>
               </li>
             ))}
@@ -170,14 +240,78 @@ export default function MemberDashboard() {
               <dd>{member.name}</dd>
             </div>
             <div>
-              <dt>이메일</dt>
-              <dd>{member.email}</dd>
+              <dt>이메일 로그인</dt>
+              <dd>
+                {me && !me.email ? (
+                  <button type="button" className="doc-inline-link" onClick={() => setAddingEmail(!addingEmail)}>
+                    추가하기
+                  </button>
+                ) : (
+                  member.email
+                )}
+              </dd>
             </div>
+            {me && (
+              <div>
+                <dt>구글 로그인</dt>
+                <dd>
+                  {me.google ? (
+                    "연결됨"
+                  ) : (
+                    <button
+                      type="button"
+                      className="doc-inline-link"
+                      onClick={() => startLink().catch((error: Error) => setNotice(error.message))}
+                    >
+                      구글 계정 연결
+                    </button>
+                  )}
+                </dd>
+              </div>
+            )}
             <div>
               <dt>가입일</dt>
               <dd>{member.joined}</dd>
             </div>
           </dl>
+          {me && addingEmail && (
+            <form
+              className="mb-profile-form"
+              onSubmit={async (event) => {
+                event.preventDefault();
+                const form = new FormData(event.currentTarget);
+                try {
+                  await addEmailLogin(String(form.get("email")).trim(), String(form.get("password")));
+                  await refreshMe();
+                  setAddingEmail(false);
+                  setNotice("이메일 로그인을 추가했어요. 이제 이메일과 비밀번호로도 로그인할 수 있어요.");
+                } catch (error) {
+                  setNotice(error instanceof Error ? error.message : "이메일 로그인을 추가하지 못했어요.");
+                }
+              }}
+            >
+              <label>
+                <span>이메일</span>
+                <input name="email" type="email" required autoComplete="email" />
+              </label>
+              <label>
+                <span>비밀번호 (영문·숫자 8자 이상)</span>
+                <input name="password" type="password" required minLength={8} maxLength={64} autoComplete="new-password" />
+              </label>
+              <div className="login-actions">
+                <button type="submit" className="cmd-action">
+                  추가
+                </button>
+              </div>
+            </form>
+          )}
+          {me?.admin && (
+            <p className="mb-caption">
+              <Link href={routes.admin} className="doc-inline-link">
+                관리자 페이지 (신고·문의)
+              </Link>
+            </p>
+          )}
         </section>
 
         <section className="cm-side-card" aria-labelledby="member-settings-title">

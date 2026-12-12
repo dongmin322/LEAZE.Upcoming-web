@@ -18,7 +18,7 @@ import {
   type PlantCard,
   type PresetCard,
 } from "./blending";
-import { applyChange, loadNotes, readPhoto } from "./library";
+import { applyChange, loadNotes, readPhoto, syncLibrary } from "./library";
 import SaveForm from "./save-form";
 
 // The encyclopedia's categories, shown in Korean like the plant encyclopedia page.
@@ -169,6 +169,7 @@ export default function BlendStudio({
   useEffect(() => {
     setOrder(shuffled(plants));
     setNotes(loadNotes());
+    syncLibrary().then(() => setNotes(loadNotes()));
   }, [plants]);
   useEffect(() => {
     if (!notice) return;

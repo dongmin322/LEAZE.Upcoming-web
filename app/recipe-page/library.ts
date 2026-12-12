@@ -1,5 +1,5 @@
-// "서재" storage. The Figma Make prototype saved notes through a server
-// API; GitHub Pages is static, so notes live in this browser's localStorage.
+// "서재" storage. Notes live in this browser's localStorage; for a logged-in member every change is
+// also sent to the leaze-api Worker, and syncLibrary() pulls the account's notes into a new device.
 
 import {
   blendKey,
@@ -12,6 +12,7 @@ import {
   type RecipeDetails,
 } from "./blending";
 import { legacyIds } from "./blend-data";
+import { apiCall, getToken } from "../auth";
 
 const storageKey = "herba-blend-library";
 const noteLimit = 30;
@@ -68,6 +69,30 @@ function storeNotes(notes: LibraryNote[]) {
   } catch {
     throw new Error("브라우저 저장 공간이 부족해 저장하지 못했습니다.");
   }
+  pushNotes(notes);
+}
+
+// ponytail: fire-and-forget; a failed push (offline, too many photos) is retried by the next save or sync.
+function pushNotes(notes: LibraryNote[]) {
+  if (getToken()) apiCall("/api/me/library", { method: "PUT", body: JSON.stringify({ notes }) }).catch(() => {});
+}
+
+// Merges the account's notes with this browser's: the account's version wins for the same recipe, and
+// recipes only this browser has are added and sent up. Visitors who are not logged in skip it.
+// ponytail: a recipe deleted on one device comes back from another device that still has it; track deletions if that bites.
+export async function syncLibrary() {
+  if (!getToken()) return;
+  const remote = await apiCall<{ notes: unknown }>("/api/me/library").catch(() => null);
+  if (!remote) return;
+  const server = Array.isArray(remote.notes) ? remote.notes.filter(isNote) : [];
+  const local = loadNotes();
+  const merged = [...server, ...local.filter((note) => !server.some((item) => item.key === note.key))].slice(0, noteLimit);
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(merged));
+  } catch {
+    return;
+  }
+  if (merged.length !== server.length || remote.notes === null) pushNotes(merged);
 }
 
 // Downscale the photo so several covers fit in localStorage.

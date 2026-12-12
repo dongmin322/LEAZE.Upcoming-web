@@ -1,21 +1,34 @@
 "use client";
 
 import { useState } from "react";
+import { apiCall } from "../auth";
 import { Icon } from "../ui";
 
 const topics = ["이용 문의", "오류 신고", "제안하기", "기타"];
 
-// GitHub Pages has no server to receive messages, so the form only checks its input
-// and says so. Wire `onSubmit` to a mail or form service when one exists.
+// Inquiries go to the leaze-api Worker; the admin reads them on the admin page and replies by email by hand.
 export default function ContactForm() {
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState("");
+  const [sending, setSending] = useState(false);
 
   return (
     <form
       className="hp-form"
-      onSubmit={(event) => {
+      onSubmit={async (event) => {
         event.preventDefault();
-        setSent(true);
+        const form = event.currentTarget;
+        setSending(true);
+        try {
+          await apiCall("/api/inquiries", {
+            method: "POST",
+            body: JSON.stringify(Object.fromEntries(new FormData(form))),
+          });
+          form.reset();
+          setStatus("문의가 접수됐어요. 확인 후 적어 주신 이메일로 답변드릴게요.");
+        } catch (error) {
+          setStatus(error instanceof Error ? error.message : "문의를 보내지 못했어요.");
+        }
+        setSending(false);
       }}
     >
       <label>
@@ -40,11 +53,9 @@ export default function ContactForm() {
       </label>
       <div className="hp-form-wide hp-form-foot">
         <p role="status">
-          {sent
-            ? "문의 접수 기능을 준비하고 있어요. 그동안은 커뮤니티 ‘질문’ 게시판을 이용해 주세요."
-            : "문의 접수 기능을 준비하고 있어요. 입력한 내용은 전송되지 않아요."}
+          {status || "보낸 문의와 이메일은 답변을 위해서만 쓰고, 처리가 끝나면 삭제해요."}
         </p>
-        <button type="submit" className="cm-button">
+        <button type="submit" className="cm-button" disabled={sending}>
           <Icon name="pen" size={15} />
           문의 보내기
         </button>

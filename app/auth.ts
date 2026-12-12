@@ -6,12 +6,22 @@
 
 import { routes } from "./ui";
 
-const api = process.env.NEXT_PUBLIC_API_URL ?? "";
+export const api = process.env.NEXT_PUBLIC_API_URL ?? "";
 const tokenKey = "herba-auth-token";
 const nextKey = "herba-login-next";
 
-// email is null for Google accounts; joinedAt (ms) is null until signup is finished.
-export type Me = { id: string; name: string; email: string | null; signedUp: boolean; joinedAt: number | null };
+// email is null without an email login; google says whether a Google account is linked;
+// joinedAt (ms) is null until signup is finished.
+export type Me = {
+  id: string;
+  name: string;
+  email: string | null;
+  intro: string;
+  google: boolean;
+  admin: boolean;
+  signedUp: boolean;
+  joinedAt: number | null;
+};
 
 export const getToken = () => {
   try {
@@ -54,10 +64,16 @@ export const loginHref = (next: string) => `${routes.login}?next=${encodeURIComp
 export const signupHref = (next: string) => `${routes.signup}?next=${encodeURIComponent(next)}`;
 
 // Google login leaves the site, so `next` waits in sessionStorage until the Worker sends the browser back.
+const siteUrl = (route: string) => `${location.origin}${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${route}/`;
 export function startLogin(next: string | null) {
   sessionStorage.setItem(nextKey, safeNext(next) ?? routes.community);
-  const back = `${location.origin}${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${routes.login}/`;
-  location.href = `${api}/api/auth/google/start?return=${encodeURIComponent(back)}`;
+  location.href = `${api}/api/auth/google/start?return=${encodeURIComponent(siteUrl(routes.login))}`;
+}
+
+// Links Google to the signed-in member. Google sends the browser back to the member page with #linked=1 or #error=.
+export async function startLink() {
+  const { ticket } = await apiCall<{ ticket: string }>("/api/auth/google/link", { method: "POST" });
+  location.href = `${api}/api/auth/google/start?return=${encodeURIComponent(siteUrl(routes.member))}&link=${ticket}`;
 }
 
 export function takeNext() {
@@ -92,6 +108,10 @@ export async function register(form: Signup & { email: string; password: string 
 export async function emailLogin(email: string, password: string) {
   setToken((await formCall("/api/auth/login", { email, password })).token);
 }
+
+export const updateProfile = (profile: { name: string; intro: string }) =>
+  apiCall("/api/me", { method: "PUT", body: JSON.stringify(profile) });
+export const addEmailLogin = (email: string, password: string) => formCall("/api/me/email", { email, password });
 
 export async function loadMe(): Promise<Me | null> {
   if (!getToken()) return null;

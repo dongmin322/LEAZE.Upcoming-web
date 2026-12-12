@@ -1,86 +1,61 @@
 "use client";
 
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
-import { loadMe } from "../../auth";
+import { loadMe, loginHref, type Me } from "../../auth";
 import { Icon } from "../../ui";
+import { addComment, deleteComment, loadComments, type ServerComment } from "../my-posts";
+import { timeAgo } from "../pagination";
+import { ReportButton } from "../parts";
 import type { Comment } from "../posts";
 
 const maxLength = 300;
-const storageKey = (postId: string) => `herba-community-comments:${postId}`;
 
-// Comments typed here stay in this browser only (the site has no server).
-function loadLocal(postId: string): Comment[] {
-  try {
-    const value: unknown = JSON.parse(localStorage.getItem(storageKey(postId)) ?? "[]");
-    if (!Array.isArray(value)) return [];
-    return value
-      .filter(
-        (item): item is Comment =>
-          !!item &&
-          typeof item.author === "string" &&
-          typeof item.time === "string" &&
-          typeof item.text === "string",
-      )
-      .map((item) => ({ ...item, text: item.text.slice(0, maxLength) }))
-      .slice(-50);
-  } catch {
-    return [];
-  }
-}
-
-export default function Comments({
-  postId,
-  total,
-  recent,
-}: {
-  postId: string;
-  total: number;
-  recent: Comment[];
-}) {
-  const [local, setLocal] = useState<Comment[]>([]);
+// `recent` and `total` are a sample post's built-in comments; members' comments are stored by the Worker
+// and everyone sees them. Writing needs login; the author or an admin can delete, anyone logged in can report.
+export default function Comments({ postId, total, recent }: { postId: string; total: number; recent: Comment[] }) {
+  const pathname = usePathname();
+  const router = useRouter();
+  const [comments, setComments] = useState<ServerComment[]>([]);
+  const [me, setMe] = useState<Me | null>(null);
   const [text, setText] = useState("");
   const [notice, setNotice] = useState("");
+  const [sending, setSending] = useState(false);
 
-  // New comments carry the member's nickname; visitors who are not logged in are "나".
-  const [author, setAuthor] = useState("나");
+  const refresh = () => loadComments(postId).then(setComments, () => setNotice("댓글을 불러오지 못했어요."));
   useEffect(() => {
-    setLocal(loadLocal(postId));
+    loadComments(postId).then(setComments, () => setNotice("댓글을 불러오지 못했어요."));
+    loadMe().then((value) => setMe(value?.signedUp ? value : null));
   }, [postId]);
-  useEffect(() => {
-    loadMe().then((me) => me?.signedUp && setAuthor(me.name));
-  }, []);
 
-  function submit(event: FormEvent) {
+  async function submit(event: FormEvent) {
     event.preventDefault();
     const value = text.trim();
     if (!value) return;
-    const next = [...local, { author, time: "방금", text: value.slice(0, maxLength) }];
+    setSending(true);
     try {
-      localStorage.setItem(storageKey(postId), JSON.stringify(next));
+      await addComment(postId, value.slice(0, maxLength));
+      setText("");
       setNotice("");
-    } catch {
-      setNotice("브라우저 저장 공간이 부족해 이 화면에만 표시돼요.");
+      await refresh();
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : "댓글을 등록하지 못했어요.");
     }
-    setLocal(next);
-    setText("");
+    setSending(false);
   }
-
-  const shown = [...recent, ...local];
 
   return (
     <section className="cm-side-card cmd-comments" aria-labelledby="comments-title">
       <div className="cm-side-title">
         <h2 id="comments-title">
           <Icon name="message" size={18} />
-          댓글 <span className="cmd-count">{total + local.length}</span>
+          댓글 <span className="cmd-count">{total + comments.length}</span>
         </h2>
       </div>
-      {total > recent.length && (
-        <p className="cmd-comments-note">최근 댓글 {recent.length}개를 보여드려요.</p>
-      )}
+      {total > recent.length && <p className="cmd-comments-note">예시 댓글은 최근 {recent.length}개를 보여드려요.</p>}
       <ul className="cmd-comment-list">
-        {shown.map((comment, index) => (
-          <li key={`${comment.author}-${index}`}>
+        {recent.map((comment, index) => (
+          <li key={`sample-${index}`}>
             <div className="cm-avatar" aria-hidden="true" />
             <div>
               <div className="cm-meta">
@@ -91,34 +66,70 @@ export default function Comments({
             </div>
           </li>
         ))}
+        {comments.map((comment) => (
+          <li key={comment.id}>
+            <div className="cm-avatar" aria-hidden="true" />
+            <div>
+              <div className="cm-meta">
+                <b>{comment.author}</b>
+                <span>{timeAgo(comment.created_at)}</span>
+                {me && (me.id === comment.author_id || me.admin) ? (
+                  <button
+                    type="button"
+                    className="cmd-report"
+                    onClick={async () => {
+                      if (!window.confirm("이 댓글을 삭제할까요?")) return;
+                      await deleteComment(comment.id).then(refresh, (error: Error) => setNotice(error.message));
+                    }}
+                  >
+                    삭제
+                  </button>
+                ) : (
+                  me && <ReportButton kind="comment" targetId={comment.id} />
+                )}
+              </div>
+              <p>{comment.body}</p>
+            </div>
+          </li>
+        ))}
       </ul>
-      <form className="cmd-comment-form" onSubmit={submit}>
-        <label htmlFor="comment-text" className="sr-only">
-          댓글 쓰기
-        </label>
-        <textarea
-          id="comment-text"
-          value={text}
-          maxLength={maxLength}
-          rows={3}
-          placeholder="따뜻한 이야기를 나눠 주세요."
-          onChange={(event) => setText(event.target.value)}
-        />
-        <div className="cmd-form-bottom">
-          <span>
-            {text.length} / {maxLength} · 댓글은 이 브라우저에만 저장돼요
-          </span>
-          <button type="submit" className="cm-button" disabled={!text.trim()}>
-            <Icon name="pen" size={14} />
-            등록
+      {me ? (
+        <form className="cmd-comment-form" onSubmit={submit}>
+          <label htmlFor="comment-text" className="sr-only">
+            댓글 쓰기
+          </label>
+          <textarea
+            id="comment-text"
+            value={text}
+            maxLength={maxLength}
+            rows={3}
+            placeholder="따뜻한 이야기를 나눠 주세요."
+            onChange={(event) => setText(event.target.value)}
+          />
+          <div className="cmd-form-bottom">
+            <span>
+              {text.length} / {maxLength} · {me.name}(으)로 등록돼요
+            </span>
+            <button type="submit" className="cm-button" disabled={!text.trim() || sending}>
+              <Icon name="pen" size={14} />
+              등록
+            </button>
+          </div>
+        </form>
+      ) : (
+        <p className="cmd-comments-note">
+          {/* location.search keeps ?id= on the member-post page. */}
+          <button type="button" className="doc-inline-link" onClick={() => router.push(loginHref(pathname + location.search))}>
+            로그인
           </button>
-        </div>
-        {notice && (
-          <p role="status" className="cmd-comments-note">
-            {notice}
-          </p>
-        )}
-      </form>
+          하면 댓글을 남길 수 있어요.
+        </p>
+      )}
+      {notice && (
+        <p role="status" className="cmd-comments-note">
+          {notice}
+        </p>
+      )}
     </section>
   );
 }

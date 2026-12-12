@@ -125,7 +125,7 @@ export default function CommunityFeed() {
                       <li key={tag}>#{tag}</li>
                     ))}
                   </ul>
-                  <Reactions likes={featured.likes} comments={featured.comments} />
+                  <Reactions postId={featured.id} likes={featured.likes} comments={featured.comments} />
                 </div>
               </div>
             </article>
@@ -148,7 +148,7 @@ export default function CommunityFeed() {
                   </Link>
                 </h3>
                 <p>{post.excerpt}</p>
-                <Reactions likes={post.likes} comments={post.comments} />
+                <Reactions postId={post.id} likes={post.likes} comments={post.comments} />
               </div>
             </article>
           ))}

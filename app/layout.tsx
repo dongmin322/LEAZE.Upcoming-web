@@ -16,7 +16,8 @@ const contentSecurityPolicy = [
   "script-src 'self' 'unsafe-inline'",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com",
-  "img-src 'self' data: blob:",
+  // Members' post photos are served by the Worker API.
+  `img-src 'self' data: blob: ${process.env.NEXT_PUBLIC_API_URL ?? ""}`.trim(),
   // The Worker API (NEXT_PUBLIC_API_URL, set at build time) is the only other origin pages may call.
   `connect-src 'self' ${process.env.NEXT_PUBLIC_API_URL ?? ""}`.trim(),
   "object-src 'none'",

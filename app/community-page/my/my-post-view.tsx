@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import { loadMe } from "../../auth";
 import { Icon, routes } from "../../ui";
 import Comments from "../[postId]/comments";
 import { deleteMyPost, loadPost, type MyPost } from "../my-posts";
@@ -14,6 +15,11 @@ export default function MyPostView() {
   // undefined while loading, null when the server has no such post.
   const [post, setPost] = useState<MyPost | null | undefined>(undefined);
   const [error, setError] = useState("");
+  // Admins may delete any post (moderation), but only the author edits it.
+  const [admin, setAdmin] = useState(false);
+  useEffect(() => {
+    loadMe().then((me) => setAdmin(!!me?.admin));
+  }, []);
   useEffect(() => {
     if (id) loadPost(id).then(setPost);
     else setPost(null);
@@ -43,12 +49,14 @@ export default function MyPostView() {
       <PostArticle
         post={post}
         actions={
-          post.mine && (
+          (post.mine || admin) && (
           <>
-            <Link href={`${routes.communityWrite}?edit=${post.id}`} className="cmd-action">
-              <Icon name="pen" size={14} />
-              수정
-            </Link>
+            {post.mine && (
+              <Link href={`${routes.communityWrite}?edit=${post.id}`} className="cmd-action">
+                <Icon name="pen" size={14} />
+                수정
+              </Link>
+            )}
             <button
               type="button"
               className="cmd-action cmd-action-danger"

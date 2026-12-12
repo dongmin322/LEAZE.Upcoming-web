@@ -4,11 +4,11 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { loadMe, loginHref, signupHref } from "../../auth";
-import { Icon, ImagePlaceholder, routes } from "../../ui";
-import { loadDraft, saveMyPost, type Draft } from "../my-posts";
+import { Icon, routes } from "../../ui";
+import { imageUrl, loadDraft, saveMyPost, uploadImage, type Draft } from "../my-posts";
 import { categories } from "../posts";
 
-const blank: Draft = { category: "일상", title: "", body: "", tags: "" };
+const blank: Draft = { category: "일상", title: "", body: "", tags: "", image_id: null };
 
 // Posts are saved on the server (see my-posts.ts) and need login. With ?edit=<id> the form edits that post.
 export default function WriteForm() {
@@ -17,6 +17,7 @@ export default function WriteForm() {
   const [draft, setDraft] = useState<Draft>(blank);
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(false);
   // The form shows only to a member; others go to login or signup and come back here (?next=).
   const [ready, setReady] = useState(false);
   useEffect(() => {
@@ -87,8 +88,42 @@ export default function WriteForm() {
           />
         </label>
         <div className="hp-form-wide">
-          <span className="doc-label">사진</span>
-          <ImagePlaceholder label="사진 첨부 (준비 중)" className="doc-upload" />
+          <span className="doc-label">사진 (1장, 선택)</span>
+          {draft.image_id ? (
+            <div className="write-photo">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={imageUrl(draft.image_id)} alt="첨부한 사진" />
+              <button type="button" className="cmd-action" onClick={() => setDraft((current) => ({ ...current, image_id: null }))}>
+                <Icon name="close" size={14} />
+                사진 빼기
+              </button>
+            </div>
+          ) : (
+            <label className="doc-upload write-upload">
+              <Icon name="image" size={20} />
+              {uploading ? "사진을 올리는 중이에요..." : "사진 고르기 (JPEG·PNG, 긴 변 960px로 줄여 올려요)"}
+              <input
+                type="file"
+                accept="image/*"
+                className="sr-only"
+                disabled={uploading}
+                onChange={async (event) => {
+                  const file = event.target.files?.[0];
+                  event.target.value = "";
+                  if (!file) return;
+                  setUploading(true);
+                  setError("");
+                  try {
+                    const id = await uploadImage(file);
+                    setDraft((current) => ({ ...current, image_id: id }));
+                  } catch (reason) {
+                    setError(reason instanceof Error ? reason.message : "사진을 올리지 못했어요.");
+                  }
+                  setUploading(false);
+                }}
+              />
+            </label>
+          )}
         </div>
         <div className="hp-form-wide hp-form-foot">
           <p role="status">
@@ -102,7 +137,7 @@ export default function WriteForm() {
               </>
             )}
           </p>
-          <button type="submit" className="cm-button" disabled={saving}>
+          <button type="submit" className="cm-button" disabled={saving || uploading}>
             <Icon name="pen" size={15} />
             {editId ? "수정 완료" : "이야기 올리기"}
           </button>

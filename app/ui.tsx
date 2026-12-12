@@ -20,6 +20,7 @@ export const routes = {
   communityMine: "/community-page/my", // ?id=<post id>: a post stored on the server
   login: "/login-page", // ME-01-001, ?next=<route>; Google login also returns here with #token=...
   signup: "/signup-page", // ME-01-002, ?next=<route>
+  admin: "/admin-page", // reports and inquiries; the Worker lets only admins read them
 };
 
 // Help center sections. Reached only from the footer (not the GNB): the footer opens each
