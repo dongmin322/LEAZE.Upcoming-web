@@ -2803,7 +2803,7 @@
   height: 100%;
 }
 
-/* Edit/delete on a post written in this browser (community-page/my). */
+/* Edit/delete on the signed-in visitor's own post (community-page/my). */
 @layer components {
   .cmd-actions {
     display: flex;
@@ -2827,5 +2827,20 @@
   .cmd-action-danger:hover {
     border-color: #c2806f;
     color: #9a3b2c;
+  }
+}
+
+/* Login state and its actions (login-card.tsx): member page and write page. */
+@layer components {
+  .login-card {
+    display: grid;
+    gap: 12px;
+    justify-items: start;
+    margin-bottom: 24px;
+  }
+  .login-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
   }
 }

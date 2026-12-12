@@ -50,7 +50,7 @@ export default function MemberDashboard() {
   return (
     <div className="shell mb-content">
       <p className="doc-draft mb-notice" role="note">
-        <b>예시 회원</b> 로그인 기능을 준비하고 있어요. 레시피 수치는 이 브라우저에 저장된 실제 기록이에요.
+        <b>예시 회원</b> 아래 대시보드는 예시 회원의 모습이에요. 레시피 수치는 이 브라우저에 저장된 실제 기록이에요.
       </p>
 
       <section className="cm-side-card mb-profile" aria-labelledby="member-name">

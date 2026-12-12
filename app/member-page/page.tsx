@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import LoginCard from "../login-card";
 import { ImagePlaceholder } from "../ui";
 import MemberDashboard from "./member-dashboard";
 
@@ -23,6 +24,9 @@ export default function MemberPage() {
           <ImagePlaceholder label="히어로 이미지" className="cm-hero-image" />
         </div>
       </section>
+      <div className="shell">
+        <LoginCard />
+      </div>
       <MemberDashboard />
     </main>
   );

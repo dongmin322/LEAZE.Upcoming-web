@@ -18,6 +18,7 @@ export const routes = {
   communityWrite: "/community-page/write",
   communityRules: "/community-page/rules",
   communityMine: "/community-page/my", // ?id=<post id>: a post stored on the server
+  login: "/login-page", // Google login returns here with #token=...
 };
 
 // Help center sections. Reached only from the footer (not the GNB): the footer opens each
