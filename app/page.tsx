@@ -4,7 +4,7 @@ import { PostImage } from "./community-page/parts";
 import { feedOrder } from "./community-page/pagination";
 import { allPosts } from "./community-page/posts";
 import HerbSection from "./herb-section";
-import { heroPhoto, Icon, routes, SectionIntro, TextLink } from "./ui";
+import { asset, heroPhoto, Icon, routes, SectionIntro, TextLink } from "./ui";
 
 // The community feed's first four posts (same order as page 1), each opening its post page.
 const stories = feedOrder(allPosts).slice(0, 4);
@@ -91,21 +91,36 @@ export default function Home() {
             <br />
             레시피를 만들어보세요.
           </SectionIntro>
-          <ol className="recipe-steps">
-            {recipeSteps.map((step, index) => (
-              <li className="recipe-step" key={step.title}>
-                <span className="step-number">0{index + 1}</span>
-                <h3>{step.title}</h3>
-                <p>{step.detail}</p>
-                <div className="recipe-art" aria-hidden="true" />
-                {index < recipeSteps.length - 1 && (
-                  <span className="step-arrow">
-                    <Icon name="chevron" size={16} />
-                  </span>
-                )}
-              </li>
-            ))}
-          </ol>
+          {/* Step texts on the first row; under them a plant card (01) and one scene spanning 02 and 03. */}
+          <div className="recipe-steps">
+            <ol>
+              {recipeSteps.map((step, index) => (
+                <li className="recipe-step" key={step.title}>
+                  <span className="step-number">0{index + 1}</span>
+                  <h3>{step.title}</h3>
+                  <p>{step.detail}</p>
+                </li>
+              ))}
+            </ol>
+            <div className="recipe-art recipe-art-plant" aria-hidden="true">
+              <div className="recipe-plant-card">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={asset("/home/step-plant.jpg")} alt="" />
+                <b>카모마일</b>
+                <small>편안함</small>
+              </div>
+              <span className="step-arrow">
+                <Icon name="chevron" size={16} />
+              </span>
+            </div>
+            <div className="recipe-art recipe-art-scene" aria-hidden="true">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={asset("/home/step-blend.jpg")} alt="" />
+              <span className="step-arrow">
+                <Icon name="chevron" size={16} />
+              </span>
+            </div>
+          </div>
         </div>
       </section>
 

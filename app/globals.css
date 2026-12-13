@@ -315,21 +315,18 @@
   }
 
   .recipe-steps {
-    /* Set to var(--rule) to show the step guides while editing. */
-    --recipe-step-guide: transparent;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
+    column-gap: 14px;
+    row-gap: 10px;
+    align-items: start;
+  }
+  .recipe-steps > ol {
+    display: contents;
   }
   .recipe-step {
-    position: relative;
-    display: grid;
-    grid-template-rows: auto auto 1fr auto;
     min-width: 0;
-    min-height: 275px;
-    padding: 17px 17px 6px;
-    border: 1px dashed var(--recipe-step-guide);
-    border-radius: 6px;
+    padding: 17px 17px 0;
   }
   .step-number {
     display: grid;
@@ -355,14 +352,63 @@
     word-break: keep-all;
   }
   .recipe-art {
-    height: clamp(106px, 11vw, 158px);
-    margin: 4px -8px 0;
+    position: relative;
+    grid-row: 2;
+    align-self: stretch;
+  }
+  .recipe-art img {
+    display: block;
+    width: 100%;
+  }
+  /* 01: a plant card */
+  .recipe-art-plant {
+    grid-column: 1;
+    padding-left: 17px;
+  }
+  .recipe-plant-card {
+    display: grid;
+    justify-items: center;
+    width: min(100%, 190px);
+    padding-bottom: 10px;
+    border: 1px solid #e3d6c0;
+    border-radius: 6px;
+    background: #fbf1e1;
+    box-shadow: 0 6px 14px rgb(80 60 30 / 8%);
+  }
+  .recipe-plant-card img {
+    aspect-ratio: 1;
+    border-radius: 6px 6px 0 0;
+  }
+  .recipe-plant-card b {
+    margin-top: 6px;
+    font: 600 14px / 1.4 var(--font-serif);
+  }
+  .recipe-plant-card small {
+    color: var(--muted);
+    font-size: 11px;
+  }
+  .recipe-art-plant .step-arrow {
+    right: -19px;
+  }
+  /* 02 and 03: one scene across both columns, its paper background fading into the page */
+  .recipe-art-scene {
+    grid-column: 2 / 4;
+    align-self: center;
+  }
+  .recipe-art-scene img {
+    mix-blend-mode: multiply;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent), linear-gradient(transparent, #000 12%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent), linear-gradient(transparent, #000 12%);
+    mask-composite: intersect;
+  }
+  .recipe-art-scene .step-arrow {
+    left: calc(50% - 11px);
   }
   .step-arrow {
     position: absolute;
     z-index: 1;
-    top: 54%;
-    right: -19px;
+    top: 45%;
     display: grid;
     width: 23px;
     height: 23px;
@@ -651,8 +697,10 @@
 
 @media (max-width: 1050px) {
   .recipe-step {
-    min-height: 237px;
     padding-inline: 12px;
+  }
+  .recipe-art-plant {
+    padding-left: 12px;
   }
   .section-layout {
     grid-template-columns: minmax(182px, 0.37fr) minmax(0, 1fr);
@@ -738,25 +786,27 @@
   .section {
     padding-block: 31px;
   }
+  /* One column: 01, its plant card, 02, 03, then the scene. */
   .recipe-steps {
     grid-template-columns: 1fr;
     gap: 9px;
   }
   .recipe-step {
-    grid-template-columns: minmax(0, 1fr) minmax(90px, 43%);
-    grid-template-rows: auto auto 1fr;
-    min-height: 140px;
-    padding: 12px 12px 10px;
+    padding: 8px 12px 0;
+  }
+  .recipe-step:first-child {
+    order: -2;
+  }
+  .recipe-art-plant {
+    order: -1;
   }
   .recipe-step h3 {
     margin-top: 6px;
   }
-  .recipe-art {
-    grid-column: 2;
-    grid-row: 1 / 4;
-    align-self: center;
-    height: 105px;
-    margin: 0 -2px 0 0;
+  .recipe-art,
+  .recipe-art-scene {
+    grid-row: auto;
+    grid-column: 1;
   }
   .step-arrow {
     display: none;
