@@ -105,7 +105,7 @@ export default function Home() {
             <div className="recipe-art recipe-art-plant" aria-hidden="true">
               <div className="recipe-plant-card">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={asset("/home/step-plant.jpg")} alt="" />
+                <img src={asset("/home/step-plant.webp")} alt="" />
                 <b>카모마일</b>
                 <small>편안함</small>
               </div>
