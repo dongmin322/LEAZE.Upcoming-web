@@ -370,10 +370,10 @@
     justify-items: center;
     width: min(100%, 190px);
     padding-bottom: 10px;
-    border: 1px solid #e3d6c0;
+    /* Same paper as the section, so only a faint line marks the card. */
+    border: 1px solid color-mix(in srgb, var(--rule) 55%, transparent);
     border-radius: 6px;
-    background: #fbf1e1;
-    box-shadow: 0 6px 14px rgb(80 60 30 / 8%);
+    background: var(--paper);
   }
   .recipe-plant-card img {
     aspect-ratio: 1;
