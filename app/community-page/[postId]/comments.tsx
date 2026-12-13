@@ -73,7 +73,7 @@ export default function Comments({ postId, total, recent }: { postId: string; to
               <div className="cm-meta">
                 <b>{comment.author}</b>
                 <span>{timeAgo(comment.created_at)}</span>
-                {me && (me.id === comment.author_id || me.admin) ? (
+                {me && (me.id === comment.author_id || me.adminOpen) ? (
                   <button
                     type="button"
                     className="cmd-report"

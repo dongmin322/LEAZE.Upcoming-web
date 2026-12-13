@@ -19,6 +19,7 @@ export type Me = {
   intro: string;
   google: boolean;
   admin: boolean;
+  adminOpen: boolean; // the admin console's access code was entered in this login (2 hours)
   signedUp: boolean;
   joinedAt: number | null;
   suspension: { until: number; permanent: boolean; reason: string } | null;

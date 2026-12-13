@@ -18,7 +18,7 @@ export default function MyPostView() {
   // Admins may delete any post (moderation), but only the author edits it.
   const [admin, setAdmin] = useState(false);
   useEffect(() => {
-    loadMe().then((me) => setAdmin(!!me?.admin));
+    loadMe().then((me) => setAdmin(!!me?.adminOpen));
   }, []);
   useEffect(() => {
     if (id) loadPost(id).then(setPost);
