@@ -315,11 +315,17 @@ export default function MemberDashboard() {
               </div>
             </form>
           )}
-          {me?.admin && (
+          {me && (
             <p className="mb-caption">
-              <Link href={routes.admin} className="doc-inline-link no-underline">
-                관리 콘솔
-              </Link>
+              {me.admin ? (
+                <Link href={routes.admin} className="doc-inline-link no-underline">
+                  관리 콘솔
+                </Link>
+              ) : (
+                <Link href={`${routes.help}/contact`} className="doc-inline-link no-underline">
+                  고객문의
+                </Link>
+              )}
             </p>
           )}
         </section>
