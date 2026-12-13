@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { SideTitle } from "../community-page/parts";
-import { Icon, ImagePlaceholder, routes } from "../ui";
+import { Icon, routes } from "../ui";
 import HelpNav from "./help-nav";
 
 // Shared frame for the help hub and its detail screens (notice, faq, guide, contact).
@@ -9,7 +9,7 @@ export default function HelpLayout({ children }: { children: ReactNode }) {
   return (
     <main className="cm-page">
       <section className="cm-hero" aria-labelledby="help-hero-title">
-        <div className="shell cm-hero-inner">
+        <div className="shell cm-hero-inner hp-hero-inner">
           <div className="cm-hero-copy">
             <p className="eyebrow" lang="en">
               Help center
@@ -21,7 +21,6 @@ export default function HelpLayout({ children }: { children: ReactNode }) {
             </p>
             <p>새 소식과 자주 묻는 질문, 이용 방법을 모아두었어요.</p>
           </div>
-          <ImagePlaceholder label="히어로 이미지" className="cm-hero-image" />
         </div>
       </section>
 

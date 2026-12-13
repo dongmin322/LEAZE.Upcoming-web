@@ -2212,6 +2212,12 @@
 
 /* Help hub and detail screens */
 @layer components {
+  /* No photo here: the copy sits alone in the middle. */
+  .cm-hero-inner.hp-hero-inner {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
   .hp-hero-title {
     margin-top: 12px;
     font: 500 clamp(32px, 3.3vw, 46px) / 1.25 var(--font-serif);
