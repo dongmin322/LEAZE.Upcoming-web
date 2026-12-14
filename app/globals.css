@@ -852,11 +852,13 @@
     border-bottom: 1px solid var(--rule);
     background: #faf6ed;
   }
+  /* No hero image: the copy sits alone in the middle. */
   .cm-hero-inner {
     display: grid;
-    grid-template-columns: minmax(280px, 0.42fr) minmax(0, 1fr);
-    align-items: stretch;
+    grid-template-columns: 1fr;
+    justify-items: center;
     min-height: 260px;
+    text-align: center;
   }
   .cm-hero-copy {
     position: relative;
@@ -874,10 +876,6 @@
     margin-top: 14px;
     color: var(--muted);
     font-size: 13px;
-  }
-  .cm-hero .cm-hero-image {
-    margin-right: calc(-1 * clamp(24px, 5vw, 72px));
-    border-left: 1px solid var(--rule);
   }
 
   .cm-content {
@@ -1390,17 +1388,10 @@
 
   @media (max-width: 560px) {
     .cm-hero-inner {
-      grid-template-columns: 1fr;
       min-height: 0;
     }
     .cm-hero-copy {
-      padding-block: 36px 20px;
-    }
-    .cm-hero .cm-hero-image {
-      height: 140px;
-      margin: 0 0 24px;
-      border: 1px solid var(--rule);
-      border-radius: 5px;
+      padding-block: 36px;
     }
     .cm-toolbar .filters {
       flex-wrap: nowrap;
@@ -2258,12 +2249,6 @@
 
 /* Help hub and detail screens */
 @layer components {
-  /* No photo here: the copy sits alone in the middle. */
-  .cm-hero-inner.hp-hero-inner {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    text-align: center;
-  }
   .hp-hero-title {
     margin-top: 12px;
     font: 500 clamp(32px, 3.3vw, 46px) / 1.25 var(--font-serif);

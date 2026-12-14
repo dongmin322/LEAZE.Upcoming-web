@@ -9,7 +9,7 @@ export default function HelpLayout({ children }: { children: ReactNode }) {
   return (
     <main className="cm-page">
       <section className="cm-hero" aria-labelledby="help-hero-title">
-        <div className="shell cm-hero-inner hp-hero-inner">
+        <div className="shell cm-hero-inner">
           <div className="cm-hero-copy">
             <p className="eyebrow" lang="en">
               Help center
