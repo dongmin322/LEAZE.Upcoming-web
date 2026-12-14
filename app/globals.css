@@ -879,10 +879,6 @@
     margin-right: calc(-1 * clamp(24px, 5vw, 72px));
     border-left: 1px solid var(--rule);
   }
-  /* A public/hero illustration (heroPhoto), cropped to the scene on its right-hand side. */
-  .hero-art {
-    background: var(--hero-photo) right center / cover no-repeat #eae2d3;
-  }
 
   .cm-content {
     display: grid;
@@ -2156,17 +2152,13 @@
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    padding: 0 0 16px;
+    padding: 16px 0;
     overflow: hidden;
     border: 1px solid #dfd5c4;
     border-radius: 5px;
     background: #f9f3e8;
   }
-  .hp-guide .hp-guide-image {
-    height: 110px;
-    margin-bottom: 12px;
-  }
-  .hp-guide li > :not(.hp-guide-image) {
+  .hp-guide li > * {
     margin-inline: 14px;
   }
   .hp-guide h3 {

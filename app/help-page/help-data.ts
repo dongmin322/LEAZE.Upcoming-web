@@ -67,7 +67,6 @@ export const guides = [
     title: "식물 도감에서 향을 고르기",
     body: "분류 필터와 검색으로 마음에 드는 식물을 찾고, 향의 결과 맛의 균형을 비교해 보세요.",
     href: routes.herb,
-    photo: "herb",
     action: "식물 도감",
   },
   {
@@ -75,7 +74,6 @@ export const guides = [
     title: "레시피에서 블렌딩하기",
     body: "식물을 2~5종 고르고 비율을 조절하면 예상되는 찻물 색과 맛의 밸런스를 바로 볼 수 있어요.",
     href: routes.recipe,
-    photo: "recipe",
     action: "레시피",
   },
   {
@@ -83,7 +81,6 @@ export const guides = [
     title: "서재에 저장하기",
     body: "완성한 레시피를 저장하고 표지를 꾸며 보세요. 이웃이 공유한 레시피도 서재에서 만날 수 있어요.",
     href: routes.library,
-    photo: "library",
     action: "서재",
   },
   {
@@ -91,7 +88,6 @@ export const guides = [
     title: "커뮤니티에서 나누기",
     body: "식물과 함께한 하루, 궁금한 점, 레시피 후기를 이웃과 나눠 보세요.",
     href: routes.community,
-    photo: "community",
     action: "커뮤니티",
   },
 ];
