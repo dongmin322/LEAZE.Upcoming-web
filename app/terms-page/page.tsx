@@ -43,7 +43,7 @@ const articles: [string, string[]][] = [
 
 export default function TermsPage() {
   return (
-    <DocPage eyebrow="Terms of service" title="이용약관" description={`${brand}를 이용하기 전에 꼭 확인해 주세요.`}>
+    <DocPage photo="recipe" eyebrow="Terms of service" title="이용약관" description={`${brand}를 이용하기 전에 꼭 확인해 주세요.`}>
       <DraftNotice updated="2026.12.11" />
       {articles.map(([title, clauses], index) => (
         <DocSection key={title} id={`terms-${index + 1}`} title={title}>

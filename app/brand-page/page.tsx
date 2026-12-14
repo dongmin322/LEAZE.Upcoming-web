@@ -31,6 +31,7 @@ export default function BrandPage() {
   return (
     <DocPage
       eyebrow="Brand"
+      photo="main"
       title={
         <>
           식물과 이야기가

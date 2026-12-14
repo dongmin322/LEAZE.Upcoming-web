@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Icon, ImagePlaceholder } from "../ui";
+import { heroPhoto, Icon } from "../ui";
 import { faqs, guides, notices } from "./help-data";
 
 // Section heading; `as="h1"` on detail screens. On the hub, `href` makes the title open the full screen.
@@ -82,7 +82,7 @@ export function GuideCards() {
     <ol className="hp-guide">
       {guides.map((guide) => (
         <li key={guide.step}>
-          <ImagePlaceholder label="가이드 이미지" className="hp-guide-image" />
+          <div className="hp-guide-image hero-art" style={heroPhoto(guide.photo)} aria-hidden="true" />
           <span className="step-number">{guide.step}</span>
           <h3>{guide.title}</h3>
           <p>{guide.body}</p>

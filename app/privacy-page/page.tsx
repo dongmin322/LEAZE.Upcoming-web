@@ -57,6 +57,7 @@ export default function PrivacyPage() {
   return (
     <DocPage
       eyebrow="Privacy policy"
+      photo="library"
       title="개인정보처리방침"
       description="어떤 정보가 어디에 저장되는지 투명하게 알려드려요."
     >

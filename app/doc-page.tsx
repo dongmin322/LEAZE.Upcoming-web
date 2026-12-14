@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { ImagePlaceholder } from "./ui";
+import { heroPhoto } from "./ui";
 
 // Frame for pages outside the GNB (Our Story, terms, privacy, community write/rules):
 // the light hero used by the help page, then a single reading column.
@@ -7,11 +7,14 @@ export default function DocPage({
   eyebrow,
   title,
   description,
+  photo = "community",
   children,
 }: {
   eyebrow: string;
   title: ReactNode;
   description: string;
+  // Art from public/hero/<photo>.jpg, shown from its right-hand side.
+  photo?: string;
   children: ReactNode;
 }) {
   return (
@@ -25,7 +28,7 @@ export default function DocPage({
             <h1 id="doc-title">{title}</h1>
             <p>{description}</p>
           </div>
-          <ImagePlaceholder label="히어로 이미지" className="cm-hero-image" />
+          <div className="cm-hero-image hero-art" style={heroPhoto(photo)} aria-hidden="true" />
         </div>
       </section>
       <div className="shell doc-body">{children}</div>
